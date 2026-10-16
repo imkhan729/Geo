@@ -25,7 +25,6 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="rating" content="general" />
   <meta name="revisit-after" content="7 days" />
-  <meta name="google-adsense-account" content="ca-pub-6438644207209483" />
   <meta name="msvalidate.01" content="E0D90E8F27DE42939B95E0528659FECA" />
 
   <link rel="canonical" href="https://freegeotagger.com/" />
@@ -62,34 +61,6 @@
     // Sends the page_view for the initial load. Because this is a SPA, subsequent
     // client-side route changes send their own page_view (client/src/lib/analytics.ts).
     gtag('config', 'G-BWMMC6PP63');
-  </script>
-
-  <!-- Google AdSense Auto ads — loaded after the page is interactive so it stays off the
-       critical render path (improves FCP/LCP on mobile). Ownership is verified via the
-       google-adsense-account meta tag above and /ads.txt, both independent of load timing. -->
-  <script>
-    (function () {
-      var loaded = false;
-      function loadAdSense() {
-        if (loaded) return;
-        loaded = true;
-        var s = document.createElement('script');
-        s.async = true;
-        s.crossOrigin = 'anonymous';
-        s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6438644207209483';
-        document.head.appendChild(s);
-      }
-      // Load shortly after the page finishes loading, or on the first user interaction —
-      // whichever comes first.
-      if (document.readyState === 'complete') {
-        setTimeout(loadAdSense, 1500);
-      } else {
-        window.addEventListener('load', function () { setTimeout(loadAdSense, 1500); }, { once: true });
-      }
-      ['scroll', 'pointerdown', 'keydown', 'touchstart'].forEach(function (evt) {
-        window.addEventListener(evt, loadAdSense, { once: true, passive: true });
-      });
-    })();
   </script>
 
   <!-- Open Graph -->
