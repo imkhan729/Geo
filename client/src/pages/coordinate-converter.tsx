@@ -36,6 +36,7 @@ import {
 } from "lucide-react";
 import { SEO_CONFIG, injectPageSchema } from "@/lib/seo";
 import { AdsterraLeaderboard, AdsterraNative } from "@/components/adsterra";
+import { MoreTools } from "@/components/more-tools";
 import {
   decimalToDms,
   dmsToDecimal,
@@ -391,11 +392,11 @@ export default function CoordinateConverter() {
                 Free GPS Utility
               </Badge>
               <Badge variant="outline" className="text-muted-foreground">
-                100% Client-Side
+                Runs in your browser
               </Badge>
             </div>
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight mb-4">
-              GPS Coordinate Converter Online Free
+              GPS Coordinate Converter: DMS ⇄ Decimal Degrees
             </h1>
             <p className="text-lg text-muted-foreground leading-relaxed">
               Convert coordinates instantly between Decimal Degrees (DD), Degrees Minutes Seconds (DMS), Degrees Decimal Minutes (DDM), and Geohash. Inspect points on the interactive map and send them directly to the photo geotagger.
@@ -986,6 +987,7 @@ export default function CoordinateConverter() {
           </div>
 
           {/* Reserved Monetization Placement (CLS Protected) */}
+        <MoreTools currentPath="/coordinate-converter" />
           <div className="mt-10">
             <AdsterraLeaderboard />
           </div>

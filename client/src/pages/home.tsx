@@ -43,6 +43,7 @@ import { CoordinatePanel } from "@/components/tool/coordinate-panel";
 import { MapSkeleton } from "@/components/tool/map-skeleton";
 import { BatchActions } from "@/components/tool/batch-actions";
 import { AdsterraLeaderboard, AdsterraNative } from "@/components/adsterra";
+import { MoreTools } from "@/components/more-tools";
 
 const ToolComparisonTable = lazy(() =>
   import("@/components/tool-comparison-table").then((m) => ({
@@ -98,7 +99,7 @@ export const HOME_FAQS = [
   },
   {
     q: "Is FreeGeoTagger really free?",
-    a: "Yes. FreeGeoTagger is 100% free with no accounts, subscriptions, watermarks, or file limits. You can process single photos or batches at no charge.",
+    a: "Yes. FreeGeoTagger is free with no account, subscription or watermark, and no daily cap. Each photo can be up to 20 MB, and HEIC photos are saved as JPG.",
   },
   {
     q: "Are my photos uploaded to your servers?",
@@ -122,7 +123,7 @@ export const HOME_FAQS = [
   },
   {
     q: "Can I remove GPS metadata from a photo later?",
-    a: "Yes. You can wipe location metadata before sharing photos publicly. FreeGeoTagger provides free guides explaining how to strip EXIF data on Windows, macOS, iPhone, and Android.",
+    a: "Yes. Use our free Remove GPS tool to strip location metadata in your browser before sharing, or follow our guides for iPhone, Android, Windows and Mac.",
   },
   {
     q: "How do I find where an existing photo was taken?",
@@ -206,7 +207,7 @@ export default function Home() {
       "@type": "WebPage",
       name: "Free Geotagger – Add GPS Location to Photos Online | FreeGeoTagger",
       url: "https://freegeotagger.com/",
-      description: "Add GPS location data to photos instantly — free, private and browser-based. No uploads, no accounts, no limits.",
+      description: "Add GPS location data to photos instantly — free, private and browser-based. No uploads, no account, no daily cap. Up to 20 MB per photo.",
       inLanguage: "en-US",
       isPartOf: { "@type": "WebSite", name: "FreeGeoTagger", url: "https://freegeotagger.com" },
       dateModified: "2026-09-11",
@@ -559,15 +560,15 @@ export default function Home() {
             <div className="text-center mb-8 max-w-3xl mx-auto">
               <div className="inline-flex items-center gap-2 mb-4 px-3.5 py-1 rounded-full border border-primary/25 bg-primary/10 text-primary text-xs font-semibold font-display shadow-sm">
                 <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                Free Forever · No Account Required · 100% Client-Side Privacy
+                Free · No account, no daily cap · Up to 20 MB per photo · HEIC saved as JPG
               </div>
 
               <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 leading-[1.15] tracking-tight text-foreground">
-                Free Geotagger — <span className="gradient-text">Add GPS Location to Photos Online</span>
+                Geotag Photos Online – <span className="gradient-text">Free GeoTagger</span>
               </h1>
 
               <p className="text-base sm:text-lg md:text-xl text-muted-foreground mb-4 max-w-2xl mx-auto leading-relaxed">
-                Add, edit, or remove GPS coordinates in your photos directly in your browser. 100% private — your images never leave your device.
+                Add or change the GPS location in your photos, right in your browser. Your photos never leave your device. Need to strip location instead? <Link href="/remove-gps-from-photo" className="text-primary underline-offset-2 hover:underline">Remove GPS</Link>.
               </p>
 
               {/* Trust signals row */}
@@ -757,6 +758,7 @@ export default function Home() {
         </div>
 
         {/* Adsterra leaderboard (728×90 desktop / 300×250 mobile) — below the tool */}
+        <MoreTools currentPath="/" />
         <div className="container mx-auto px-4 max-w-5xl">
           <AdsterraLeaderboard />
         </div>
@@ -936,7 +938,7 @@ export default function Home() {
                     Drop multiple images into the uploader, set your desired location once on the map or via search, and click <strong className="text-foreground">Apply to All Photos</strong>. You can then fine-tune individual pins or download the whole collection as a clean ZIP file.
                   </p>
                   <div className="pt-2">
-                    <Link href="/blog/how-to-bulk-geotag-photos">
+                    <Link href="/batch-geotag-photos">
                       <a className="inline-flex items-center gap-1.5 text-primary hover:underline font-medium text-sm">
                         Read our complete guide to bulk photo geotagging <ArrowRight className="h-4 w-4" />
                       </a>
@@ -1076,7 +1078,7 @@ export default function Home() {
                   <span className="text-sm font-semibold font-display uppercase tracking-wider">Privacy Architecture</span>
                 </div>
                 <h2 className="font-display text-3xl md:text-4xl font-bold mb-3 text-foreground">
-                  100% Client-Side Privacy by Design
+                  Photos Never Leave Your Device
                 </h2>
                 <p className="text-muted-foreground max-w-lg mx-auto leading-relaxed">
                   Your photos are sensitive. FreeGeoTagger was built from the ground up so your images never leave your device.
@@ -1087,8 +1089,8 @@ export default function Home() {
                 {[
                   { icon: Upload, label: "No image uploads", sub: "Files stay on your device" },
                   { icon: HardDrive, label: "No cloud storage", sub: "Zero server interaction" },
-                  { icon: Eye, label: "No tracking", sub: "No analytics on images" },
-                  { icon: UserX, label: "No account needed", sub: "Use instantly, anonymously" },
+                  { icon: Eye, label: "Photos never uploaded", sub: "Analytics and ads may set cookies" },
+                  { icon: UserX, label: "No account needed", sub: "Use instantly, no sign-up" },
                 ].map(({ icon: Icon, label, sub }) => (
                   <Card key={label} className="group relative h-full overflow-hidden rounded-2xl border border-primary/15 bg-gradient-to-br from-primary/8 via-card to-transparent p-5 text-center shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-primary/45 hover:shadow-lg">
                     <div className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-primary transition-transform duration-200 group-hover:scale-x-100" />
@@ -1128,7 +1130,7 @@ export default function Home() {
               {[
                 { icon: HomeIcon, title: "Real Estate Agents", desc: "Tag property listing photos with precise coordinates for MLS feeds and local buyer discovery.", link: "/blog/how-to-geotag-photos-for-real-estate" },
                 { icon: Building, title: "Small Businesses & Local SEO", desc: "Embed accurate business coordinates into photos before uploading to Google Business Profile.", link: "/blog/how-to-geotag-photos-for-google-business-profile" },
-                { icon: Camera, title: "Photographers", desc: "Organize shoots by location, maintain Lightroom archives, and geotag DSLR/mirrorless shots.", link: "/blog/how-to-bulk-geotag-photos" },
+                { icon: Camera, title: "Photographers", desc: "Organize shoots by location, maintain Lightroom archives, and geotag DSLR/mirrorless shots.", link: "/batch-geotag-photos" },
                 { icon: Globe, title: "Surveyors & Field Teams", desc: "Document infrastructure inspections, construction progress, and environmental survey points.", link: null },
                 { icon: Newspaper, title: "Journalists & Researchers", desc: "Provide transparent geographic context for field photography and investigative reporting.", link: null },
                 { icon: Smartphone, title: "Smartphone Users", desc: "Fix iPhone or Android photos that lost coordinates due to airplane mode or messaging apps.", link: "/blog/how-to-add-gps-to-iphone-photos" },
@@ -1177,7 +1179,7 @@ export default function Home() {
               {[
                 { title: "GPS Photo Finder", href: "/gps-finder", desc: "Extract and view existing GPS coordinates on an interactive map.", icon: Search, label: "Free tool" },
                 { title: "EXIF Metadata Viewer", href: "/exif-viewer", desc: "Inspect camera settings, ISO, exposure, lens details, and raw EXIF tags.", icon: FileCheck, label: "Free tool" },
-                { title: "Bulk Geotagging Guide", href: "/blog/how-to-bulk-geotag-photos", desc: "Learn batch workflows for tagging hundreds of photos simultaneously.", icon: Layers, label: "Guide" },
+                { title: "Bulk Geotagging Guide", href: "/batch-geotag-photos", desc: "Learn batch workflows for tagging hundreds of photos simultaneously.", icon: Layers, label: "Guide" },
                 { title: "Add GPS to iPhone Photos", href: "/blog/how-to-add-gps-to-iphone-photos", desc: "Step-by-step tutorial for iOS camera photos and AirDrop files.", icon: Smartphone, label: "Guide" },
                 { title: "Add GPS to Android Photos", href: "/blog/how-to-geotag-photos-android", desc: "Easy guide for geotagging photos on Android smartphones.", icon: Smartphone, label: "Guide" },
                 { title: "What Is EXIF GPS Metadata?", href: "/blog/what-is-exif-gps-metadata", desc: "Deep dive into EXIF tags, coordinate formats, and standards.", icon: Tag, label: "Explainer" },

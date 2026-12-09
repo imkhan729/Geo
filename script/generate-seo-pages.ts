@@ -16,6 +16,7 @@ const seoByPath = new Map(
 /** Publication dates for Article schema. Google requires datePublished (and strongly
  *  prefers dateModified) for Article rich results. Keyed by canonical path. */
 const POST_DATES: Record<string, { published: string; modified: string }> = {
+  "/what-is-geotagging": { published: "2026-12-09", modified: "2026-12-09" },
   "/blog/how-to-add-gps-to-iphone-photos": { published: "2026-03-22", modified: "2026-07-26" },
   "/blog/what-is-exif-gps-metadata": { published: "2026-03-25", modified: "2026-07-26" },
   "/blog/how-to-geotag-photos-for-real-estate": { published: "2026-03-28", modified: "2026-07-26" },
@@ -24,7 +25,6 @@ const POST_DATES: Record<string, { published: string; modified: string }> = {
   "/blog/best-free-photo-geotagging-tools": { published: "2026-04-03", modified: "2026-07-26" },
   "/blog/how-to-remove-gps-data-from-photos": { published: "2026-07-08", modified: "2026-07-26" },
   "/blog/how-to-fix-wrong-gps-location-on-photos": { published: "2026-07-10", modified: "2026-07-26" },
-  "/blog/how-to-bulk-geotag-photos": { published: "2026-07-12", modified: "2026-07-26" },
 };
 
 const AUTHOR = { "@type": "Person", name: "Jimmy Dickinson", url: `${SITE_URL}/about` };
@@ -36,6 +36,7 @@ const PUBLISHER = {
 };
 
 const isBlogPost = (p: string) => p.startsWith("/blog/");
+const isArticle = (p: string) => isBlogPost(p) || p === "/what-is-geotagging";
 
 type RouteMeta = {
   path: string;
@@ -56,27 +57,28 @@ type RouteMeta = {
 /** Site-wide links. Mirrors what the real React footer renders on every page, so the
  *  prerendered nav does not under-represent the rendered site's internal linking. */
 const commonLinks = [
-  { href: "/", label: "Geotag Photos Free" },
-  { href: "/gps-finder", label: "GPS Finder" },
-  { href: "/exif-viewer", label: "EXIF Viewer" },
-  { href: "/remove-gps-from-photo", label: "Remove GPS" },
-  { href: "/coordinate-converter", label: "Coordinate Converter" },
-  { href: "/batch-geotag-photos", label: "Batch Geotag Photos" },
-  { href: "/blog", label: "Photo Geotagging Blog" },
+  { href: "/", label: "Geotag photos online free" },
+  { href: "/remove-gps-from-photo", label: "Remove GPS from photos" },
+  { href: "/batch-geotag-photos", label: "Bulk geotag photos" },
+  { href: "/exif-viewer", label: "View EXIF data and GPS" },
+  { href: "/gps-finder", label: "Find where a photo was taken" },
+  { href: "/coordinate-converter", label: "Convert GPS coordinates" },
+  { href: "/what-is-geotagging", label: "What is geotagging?" },
+  { href: "/blog/how-to-geotag-photos-for-google-business-profile", label: "Geotag photos for Google Business Profile" },
+  { href: "/blog", label: "Geotagging guides" },
   { href: "/about", label: "About FreeGeoTagger" },
   { href: "/contact", label: "Contact" },
 ];
 
 const blogLinks = [
-  { href: "/blog/how-to-add-gps-to-iphone-photos", label: "How to Add GPS to iPhone Photos" },
-  { href: "/blog/how-to-geotag-photos-android", label: "How to Add GPS to Android Photos" },
+  { href: "/blog/how-to-add-gps-to-iphone-photos", label: "How to Geotag Photos on iPhone" },
+  { href: "/blog/how-to-geotag-photos-android", label: "How to Geotag Photos on Android" },
   { href: "/blog/what-is-exif-gps-metadata", label: "What Is EXIF GPS Metadata" },
   { href: "/blog/how-to-geotag-photos-for-real-estate", label: "Geotag Photos for Real Estate" },
   { href: "/blog/how-to-geotag-photos-for-google-business-profile", label: "Geotag Photos for Google Business Profile" },
   { href: "/blog/best-free-photo-geotagging-tools", label: "Best Free Photo Geotagging Tools" },
   { href: "/blog/how-to-remove-gps-data-from-photos", label: "Remove GPS Data from Photos" },
   { href: "/blog/how-to-fix-wrong-gps-location-on-photos", label: "Fix Wrong GPS Location on Photos" },
-  { href: "/blog/how-to-bulk-geotag-photos", label: "Bulk Geotag Photos" },
 ];
 
 const BLOG_DIR = "client/src/pages/blog";
@@ -98,7 +100,7 @@ const homeFaqs: Array<{ q: string; a: string }> = [
   },
   {
     q: "Is FreeGeoTagger really free?",
-    a: "Yes. FreeGeoTagger is 100% free with no accounts, subscriptions, watermarks, or file limits. You can process single photos or batches at no charge.",
+    a: "Yes. FreeGeoTagger is free with no account, subscription or watermark, and no daily cap. Each photo can be up to 20 MB, and HEIC photos are saved as JPG.",
   },
   {
     q: "Are my photos uploaded to your servers?",
@@ -122,7 +124,7 @@ const homeFaqs: Array<{ q: string; a: string }> = [
   },
   {
     q: "Can I remove GPS metadata from a photo later?",
-    a: "Yes. You can wipe location metadata before sharing photos publicly. FreeGeoTagger provides free guides explaining how to strip EXIF data on Windows, macOS, iPhone, and Android.",
+    a: "Yes. Use our free Remove GPS tool to strip location metadata in your browser before sharing, or follow our guides for iPhone, Android, Windows and Mac.",
   },
   {
     q: "How do I find where an existing photo was taken?",
@@ -171,8 +173,8 @@ const exifViewerFaqs: Array<{ q: string; a: string }> = [
 ];
 
 const exifViewerContentHtml = `
-<h1>EXIF Viewer — Inspect Camera Settings, EXIF Tags &amp; GPS Metadata Online</h1>
-<p>FreeGeoTagger's free online <strong>EXIF Viewer</strong> lets you inspect complete technical metadata embedded within digital photographs directly in your web browser. Discover camera hardware make and model, optical lens specifications, focal length, aperture f-stop, shutter speed, ISO sensitivity, capture timestamps, color space profiles, and embedded GPS coordinates with <strong>100% client-side privacy and zero server uploads</strong>.</p>
+<h1>EXIF Viewer – Check Photo Metadata and GPS Location</h1>
+<p>FreeGeoTagger's free online <strong>EXIF Viewer</strong> lets you inspect complete technical metadata embedded within digital photographs directly in your web browser. Discover camera hardware make and model, optical lens specifications, focal length, aperture f-stop, shutter speed, ISO sensitivity, capture timestamps, color space profiles, and embedded GPS coordinates with <strong>in-browser processing, photos never uploaded and zero server uploads</strong>.</p>
 <p>Unlike conventional online metadata viewers that transmit your sensitive family photos, real estate assets, or confidential investigative evidence to third-party web servers, FreeGeoTagger parses EXIF, TIFF, XMP, and IPTC headers strictly in-memory inside your device's browser sandbox. Your pictures are never uploaded, stored, logged, or indexed by any remote server.</p>
 
 <h2>How to View Photo EXIF Metadata in 3 Simple Steps</h2>
@@ -369,7 +371,7 @@ const exifViewerContentHtml = `
 <li><strong>Missing or Incorrect GPS Data?</strong> Use our primary <a href="/">Free Photo Geotagger</a> to place a pinpoint on an interactive map or search any address to inject verified coordinates into your photos.</li>
 <li><strong>Want to Inspect Location Coordinates Exclusively?</strong> Check out our dedicated <a href="/gps-finder">GPS Photo Finder</a> to visualize geographical coordinates with zero distraction.</li>
 <li><strong>Need to Remove Sensitive Location Markers?</strong> Read our comprehensive tutorial on <a href="/blog/how-to-remove-gps-data-from-photos">how to remove GPS data from photos</a> before sharing your files on public forums or classified ads.</li>
-<li><strong>Managing Large Photo Libraries?</strong> Discover batch geotagging workflows with our guide on <a href="/blog/how-to-bulk-geotag-photos">how to bulk geotag photos</a> efficiently.</li>
+<li><strong>Managing Large Photo Libraries?</strong> Discover batch geotagging workflows with our guide on <a href="/batch-geotag-photos">how to bulk geotag photos</a> efficiently.</li>
 </ul>
 
 <h2>Frequently Asked Questions</h2>
@@ -405,8 +407,8 @@ const removeGpsFaqs: Array<{ q: string; a: string }> = [
 ];
 
 const removeGpsContentHtml = `
-<h1>Remove GPS from Photo — Strip Location Metadata Online Free</h1>
-<p>FreeGeoTagger's free online <strong>Remove GPS Tool</strong> lets you strip embedded latitude, longitude, altitude, and satellite tracking coordinates from photographs directly in your web browser. Safeguard your home address, daily routines, and family privacy before sharing photos online with <strong>100% client-side security and zero server uploads</strong>.</p>
+<h1>Remove GPS Location from Photos</h1>
+<p>FreeGeoTagger's free online <strong>Remove GPS Tool</strong> lets you strip embedded latitude, longitude, altitude, and satellite tracking coordinates from photographs directly in your web browser. Safeguard your home address, daily routines, and family privacy before sharing photos online with <strong>in-browser processing and zero server uploads</strong>.</p>
 <p>Unlike generic online scrubbers that force you to upload your sensitive pictures to remote cloud databases, FreeGeoTagger cleans EXIF, TIFF, XMP, and IPTC headers strictly in-memory on your personal device. Your original photographs are never uploaded, stored, logged, or indexed by any remote server.</p>
 
 <h2>How to Remove GPS Data from Photos in 3 Simple Steps</h2>
@@ -554,7 +556,7 @@ const coordinateConverterFaqs: Array<{ q: string; a: string }> = [
 ];
 
 const coordinateConverterContentHtml = `
-<h1>GPS Coordinate Converter Online Free — DD to DMS &amp; Map Utility</h1>
+<h1>GPS Coordinate Converter: DMS ⇄ Decimal Degrees</h1>
 <p>FreeGeoTagger's free online <strong>GPS Coordinate Converter</strong> provides instant, high-precision conversion between <strong>Decimal Degrees (DD)</strong>, <strong>Degrees Minutes Seconds (DMS)</strong>, <strong>Degrees Decimal Minutes (DDM)</strong>, and <strong>Base32 Geohash</strong>. Inspect any global coordinate on an interactive Leaflet map, parse messy coordinate strings automatically, and transfer verified coordinates directly into our photo geotagging engine with zero server uploads.</p>
 <p>Whether you are copying coordinates from Google Maps, cross-referencing aerial drone surveys, preparing listing assets for real estate portals, or writing EXIF geolocation tags to photography archives, our tool provides seamless format transformation with mathematical precision.</p>
 
@@ -679,7 +681,7 @@ ${coordinateConverterFaqs.map((f) => `<h3>${escapeHtml(f.q)}</h3>\n<p>${escapeHt
 const batchGeotagFaqs = [
   {
     q: "How many photos can I batch geotag at once?",
-    a: "FreeGeoTagger processes all images entirely within your browser's local memory, allowing you to comfortably batch geotag 50 to 100+ photos in a single session depending on your device RAM. Because files are never uploaded to a remote server, processing is instantaneous and 100% private.",
+    a: "FreeGeoTagger processes all images entirely within your browser's local memory, allowing you to comfortably batch geotag 50 to 100+ photos in a single session depending on your device RAM. Because files are never uploaded to a remote server, processing is instantaneous and never uploaded.",
   },
   {
     q: "How does CSV coordinate mapping work?",
@@ -704,7 +706,7 @@ const batchGeotagFaqs = [
 ];
 
 const batchGeotagContentHtml = `
-<h1>Batch Geotag Photos Online Free — Bulk GPS Image Tagger</h1>
+<h1>Bulk Geotag Photos – Add GPS to Many Photos at Once</h1>
 <p>FreeGeoTagger's <strong>Batch Photo Geotagger</strong> provides a high-throughput, privacy-first workflow for adding GPS coordinates to dozens or hundreds of images simultaneously. Designed for real estate professionals, drone operators, GIS surveyors, field contractors, and travel photographers, our tool allows you to assign unified group coordinates, map custom coordinates via CSV spreadsheets, and export cleanly packaged ZIP archives entirely inside your web browser.</p>
 <p>Unlike server-side cloud services that limit upload quantities, compress your images, or expose private field photos to remote storage, FreeGeoTagger operates with a strict <strong>Zero-Upload Privacy Invariant</strong>. Your photos never leave your device RAM, guaranteeing maximum data security, client confidentiality, and instantaneous local processing.</p>
 
@@ -780,7 +782,7 @@ const batchGeotagContentHtml = `
 <li><strong>Inspect Camera Metadata:</strong> View complete camera, lens, exposure, and color space tags with our <a href="/exif-viewer">Online EXIF Viewer</a>.</li>
 <li><strong>Strip Location Data:</strong> Clean sensitive coordinates before publishing online using <a href="/remove-gps-from-photo">Remove GPS from Photo</a>.</li>
 <li><strong>Format Conversion:</strong> Convert coordinates between DD, DMS, and DDM in our <a href="/coordinate-converter">GPS Coordinate Converter</a>.</li>
-<li><strong>In-Depth Tutorial:</strong> Read our complete guide on <a href="/blog/how-to-bulk-geotag-photos">how to bulk geotag photos for events, listings, and travel</a>.</li>
+<li><strong>In-Depth Tutorial:</strong> Read our complete guide on <a href="/batch-geotag-photos">how to bulk geotag photos for events, listings, and travel</a>.</li>
 </ul>
 
 <h2>Frequently Asked Questions</h2>
@@ -790,9 +792,9 @@ ${batchGeotagFaqs.map((f) => `<h3>${escapeHtml(f.q)}</h3>\n<p>${escapeHtml(f.a)}
 
 // ── Rich homepage content (mirrors the in-app landing page sections) ──
 const homeContentHtml = `
-<h1>Free Geotagger — Add GPS Location to Photos Online</h1>
+<h1>Geotag Photos Online – Free GeoTagger</h1>
 <p>FreeGeoTagger is a free, privacy-first web application to <strong>add GPS coordinates to photos</strong> directly in your browser — no software to install, no account required, and zero file uploads. Upload a single photo or a whole batch, select a location on the interactive map or search any address worldwide, and download your images with verified GPS metadata embedded in standard EXIF headers.</p>
-<p>Your photos never leave your device. All image parsing, EXIF metadata editing, and file downloads execute locally in your browser using modern client-side JavaScript. Your images are never transmitted to any server, keeping personal memories, client projects, and location details 100% private.</p>
+<p>Your photos never leave your device. All image parsing, EXIF metadata editing, and file downloads execute locally in your browser using modern client-side JavaScript. Your images are never transmitted to any server, keeping personal memories, client projects, and location details never uploaded.</p>
 
 <h2>How to Geotag Photos in 3 Steps</h2>
 <p>Adding GPS coordinates to any photo takes less than a minute:</p>
@@ -939,7 +941,7 @@ const homeContentHtml = `
 </ul>
 <p>If you inspect an image in GPS Finder and find no location data, you can open FreeGeoTagger with one click to pin and add the coordinates.</p>
 
-<h2>100% Client-Side Privacy &amp; In-Browser Processing</h2>
+<h2>Photos Never Uploaded &amp; In-Browser Processing</h2>
 <p>Photo location data is sensitive. An image can expose a home address, school, private property, or travel location. Sending photos to remote servers introduces unnecessary privacy risks.</p>
 <p>FreeGeoTagger follows a strict <strong>zero-upload architecture</strong>:</p>
 <ul>
@@ -955,7 +957,7 @@ const homeContentHtml = `
 <ul>
 <li><strong>Real Estate Agents &amp; Appraisers</strong> — Ensure listing photos have accurate location tags for MLS feeds, virtual tours, and local discovery. Read our guide on <a href="/blog/how-to-geotag-photos-for-real-estate">geotagging photos for real estate</a>.</li>
 <li><strong>Small Businesses &amp; Local SEO</strong> — Add business location coordinates to photos before uploading to Google Business Profile. Learn more in our tutorial on <a href="/blog/how-to-geotag-photos-for-google-business-profile">geotagging for Google Business Profile</a>.</li>
-<li><strong>Landscape &amp; Travel Photographers</strong> — Catalog shoots by location, maintain accurate Lightroom archives, and map journeys. See our guide on <a href="/blog/how-to-bulk-geotag-photos">how to bulk geotag photos</a>.</li>
+<li><strong>Landscape &amp; Travel Photographers</strong> — Catalog shoots by location, maintain accurate Lightroom archives, and map journeys. See our guide on <a href="/batch-geotag-photos">how to bulk geotag photos</a>.</li>
 <li><strong>Surveyors &amp; Field Inspectors</strong> — Document job site progress, infrastructure inspections, and environmental samples with verified coordinates.</li>
 <li><strong>Journalists &amp; Researchers</strong> — Provide transparent geographic context for documentary photography and reporting.</li>
 <li><strong>Smartphone Users</strong> — Fix photos taken with location disabled or stripped by messaging apps. Walkthroughs available for <a href="/blog/how-to-add-gps-to-iphone-photos">iPhone photos</a> and <a href="/blog/how-to-geotag-photos-android">Android photos</a>.</li>
@@ -966,16 +968,16 @@ const homeContentHtml = `
 <ul>
 <li><a href="/gps-finder">GPS Photo Finder</a> — Extract and view existing GPS coordinates on an interactive map.</li>
 <li><a href="/exif-viewer">EXIF Metadata Viewer</a> — Inspect camera settings, ISO, exposure, and GPS tags.</li>
-<li><a href="/remove-gps-from-photo">Remove GPS from Photo</a> — Strip location coordinates with 100% client-side privacy.</li>
+<li><a href="/remove-gps-from-photo">Remove GPS from Photo</a> — Strip location coordinates with in-browser processing, photos never uploaded.</li>
 <li><a href="/coordinate-converter">Coordinate Converter</a> — Convert between DD, DMS, and DDM map coordinates.</li>
 <li><a href="/batch-geotag-photos">Batch Geotag Photos</a> — Advanced multi-location queues and CSV coordinate import.</li>
-<li><a href="/blog/how-to-bulk-geotag-photos">How to Bulk Geotag Photos</a> — Efficient batch workflows for large photo collections.</li>
-<li><a href="/blog/how-to-add-gps-to-iphone-photos">How to Add GPS to iPhone Photos</a> — Guide for iPhone camera settings and photo transfers.</li>
-<li><a href="/blog/how-to-geotag-photos-android">How to Add GPS to Android Photos</a> — Step-by-step instructions for Android devices.</li>
-<li><a href="/blog/what-is-exif-gps-metadata">What Is EXIF GPS Metadata?</a> — Deep dive into EXIF tags, coordinate formats, and standards.</li>
+<li><a href="/batch-geotag-photos">How to Bulk Geotag Photos</a> — Efficient batch workflows for large photo collections.</li>
+<li><a href="/blog/how-to-add-gps-to-iphone-photos">How to Geotag Photos on iPhone</a> — Guide for iPhone camera settings and photo transfers.</li>
+<li><a href="/blog/how-to-geotag-photos-android">How to Geotag Photos on Android</a> — Step-by-step instructions for Android devices.</li>
+<li><a href="/blog/what-is-exif-gps-metadata">What Is EXIF Data?</a> — Deep dive into EXIF tags, coordinate formats, and standards.</li>
 <li><a href="/blog/how-to-remove-gps-data-from-photos">How to Remove GPS Data from Photos</a> — Strip location metadata before sharing photos publicly.</li>
 <li><a href="/blog/how-to-fix-wrong-gps-location-on-photos">How to Fix Wrong GPS Location on Photos</a> — Correct drifting coordinates and misplaced map pins.</li>
-<li><a href="/blog/best-free-photo-geotagging-tools">Best Free Photo Geotagging Tools in 2026</a> — Comparison of online, desktop, and CLI tools.</li>
+<li><a href="/blog/best-free-photo-geotagging-tools">Best Geotagging Tools Compared (2026)</a> — Comparison of online, desktop, and CLI tools.</li>
 <li><a href="/about">About FreeGeoTagger</a> — Learn about our mission and client-side processing technology.</li>
 <li><a href="/privacy">Privacy Policy</a> — Review our complete data handling practices and privacy guarantees.</li>
 </ul>
@@ -989,9 +991,9 @@ const routes: RouteMeta[] = [
     path: "/gps-finder",
     file: "gps-finder.html",
     ogType: "website",
-    h1: "GPS Finder — Extract GPS Coordinates from Photos",
+    h1: "Find Where a Photo Was Taken",
     contentHtml: `
-<h1>GPS Finder — Extract GPS Coordinates from Photos</h1>
+<h1>Find Where a Photo Was Taken</h1>
 <p>Use FreeGeoTagger's GPS Finder to read location metadata from photos directly in your browser. Upload a JPG, PNG, WebP, or HEIC image and instantly see the embedded GPS coordinates plotted on an interactive map — completely free and private.</p>
 <p>Photos stay on your device. The tool checks EXIF GPS data locally and shows the location on a map when coordinates are available. Nothing is uploaded to a server.</p>
 
@@ -1009,7 +1011,7 @@ const routes: RouteMeta[] = [
 <h2>Why Use This GPS Finder?</h2>
 <ul>
 <li><strong>No upload, so no exposure.</strong> Checking where a photo was taken is often exactly the moment you do not want to hand it to a server.</li>
-<li><strong>Free with no account</strong> — no sign-up, no file limits, no watermarks.</li>
+<li><strong>Free with no account</strong> — no sign-up, no account and no daily cap (up to 20 MB per photo), no watermarks.</li>
 <li><strong>Reads all common formats</strong> — JPG, PNG, WebP and HEIC, with HEIC handled without a separate conversion step on your part.</li>
 <li><strong>Shows the exact numbers</strong> — copy decimal coordinates directly, or open the position in Google Maps.</li>
 <li><strong>Works on mobile</strong> — runs in Safari on iPhone and Chrome on Android.</li>
@@ -1132,7 +1134,7 @@ ${gpsFinderFaqs.map((f) => `<h3>${escapeHtml(f.q)}</h3>\n<p>${escapeHtml(f.a)}</
     path: "/exif-viewer",
     file: "exif-viewer.html",
     ogType: "website",
-    h1: "EXIF Viewer — View Image Metadata Online Free",
+    h1: "EXIF Viewer – Check Photo Metadata and GPS Location",
     contentHtml: exifViewerContentHtml,
     links: commonLinks,
     faqs: exifViewerFaqs,
@@ -1141,7 +1143,7 @@ ${gpsFinderFaqs.map((f) => `<h3>${escapeHtml(f.q)}</h3>\n<p>${escapeHtml(f.a)}</
     path: "/remove-gps-from-photo",
     file: "remove-gps-from-photo.html",
     ogType: "website",
-    h1: "Remove GPS from Photo — Strip Location Metadata Online Free",
+    h1: "Remove GPS Location from Photos",
     contentHtml: removeGpsContentHtml,
     links: commonLinks,
     faqs: removeGpsFaqs,
@@ -1150,7 +1152,7 @@ ${gpsFinderFaqs.map((f) => `<h3>${escapeHtml(f.q)}</h3>\n<p>${escapeHtml(f.a)}</
     path: "/coordinate-converter",
     file: "coordinate-converter.html",
     ogType: "website",
-    h1: "GPS Coordinate Converter — Convert DD, DMS & Map Coordinates",
+    h1: "GPS Coordinate Converter: DMS ⇄ Decimal Degrees",
     contentHtml: coordinateConverterContentHtml,
     links: commonLinks,
     faqs: coordinateConverterFaqs,
@@ -1159,17 +1161,31 @@ ${gpsFinderFaqs.map((f) => `<h3>${escapeHtml(f.q)}</h3>\n<p>${escapeHtml(f.a)}</
     path: "/batch-geotag-photos",
     file: "batch-geotag-photos.html",
     ogType: "website",
-    h1: "Batch Geotag Photos Online Free — Bulk GPS Image Tagger",
+    h1: "Bulk Geotag Photos – Add GPS to Many Photos at Once",
     contentHtml: batchGeotagContentHtml,
     links: commonLinks,
     faqs: batchGeotagFaqs,
   },
   {
+    path: "/what-is-geotagging",
+    file: "what-is-geotagging.html",
+    ogType: "article",
+    h1: "What Is Geotagging?",
+    sourceFile: `${PAGES_DIR}/what-is-geotagging.tsx`,
+    links: commonLinks,
+    faqs: [
+      { q: "What does geotagged mean on a photo?", a: "It means the photo file contains GPS coordinates in its metadata, recording where the photo was taken. Map and photo apps can read those coordinates and show the photo on a map." },
+      { q: "Can you geotag a photo after it was taken?", a: "Yes. The coordinates live in the file's EXIF metadata, which can be added or changed at any time. That is exactly what our free geotagger does in your browser." },
+      { q: "Does geotagging photos help local SEO?", a: "Google has not said that photo GPS data is a ranking factor. Treat geotagging as organisation and consistency for your own photo library, not as a ranking tactic." },
+      { q: "Can geotags be edited or removed?", a: "Yes, easily. EXIF is editable, which is why a geotag is not proof of where a photo was taken, and why you should check files before sharing them." },
+    ],
+  },
+  {
     path: "/blog",
     file: "blog.html",
     ogType: "website",
-    h1: "Photo Geotagging Blog",
-    contentHtml: `<h1>Photo Geotagging Blog — Authoritative Guides, Field Workflows &amp; EXIF Engineering</h1>
+    h1: "Geotagging Guides",
+    contentHtml: `<h1>Geotagging Guides</h1>
 <p>
 Welcome to the FreeGeoTagger Engineering &amp; Photography Knowledge Base. Here you will find authoritative, field-tested guides on geographic image metadata, EXIF 2.32 geodetic standards, smartphone camera configuration, real estate listing compliance, and local search optimization. Every tutorial is grounded in real-world technical realities rather than marketing myths.
 </p>
@@ -1191,7 +1207,7 @@ Modern smartphones are the primary cameras used worldwide, yet mobile operating 
     <strong><a href="/blog/how-to-add-gps-to-iphone-photos">How to Add GPS Location to iPhone Photos</a>:</strong> Overcoming iOS Safari sandbox limitations, resolving Apple HEIC container transcode hurdles, verifying Photos app metadata inspectors, and configuring iOS Location Services for consistent EXIF embedding.
   </li>
   <li>
-    <strong><a href="/blog/how-to-geotag-photos-android">How to Add GPS to Android Photos</a>:</strong> Managing Android camera permissions, understanding the difference between device GPS sensors and Google Photos cloud location history, and adding coordinates to downloaded Android photos without third-party app installations.
+    <strong><a href="/blog/how-to-geotag-photos-android">How to Geotag Photos on Android</a>:</strong> Managing Android camera permissions, understanding the difference between device GPS sensors and Google Photos cloud location history, and adding coordinates to downloaded Android photos without third-party app installations.
   </li>
 </ul>
 
@@ -1201,10 +1217,10 @@ Geographic coordinates embedded in digital photos represent an extraordinary per
 </p>
 <ul>
   <li>
-    <strong><a href="/blog/how-to-remove-gps-data-from-photos">How to Remove GPS Location Data from Photos</a>:</strong> Comprehensive privacy tutorial detailing how to inspect photos for hidden location tags, strip latitude/longitude while retaining valuable camera exposure settings, or perform complete EXIF/IPTC/XMP data destruction.
+    <strong><a href="/blog/how-to-remove-gps-data-from-photos">How to Remove Location Data from Photos</a>:</strong> Comprehensive privacy tutorial detailing how to inspect photos for hidden location tags, strip latitude/longitude while retaining valuable camera exposure settings, or perform complete EXIF/IPTC/XMP data destruction.
   </li>
   <li>
-    <strong><a href="/blog/best-free-photo-geotagging-tools">Best Free Photo Geotagging Tools in 2026</a>:</strong> An honest, technical evaluation of online browser tools, native desktop software (such as GeoSetter and Digikam), and powerful command-line utilities (ExifTool), compared across privacy, memory efficiency, and batch processing limits.
+    <strong><a href="/blog/best-free-photo-geotagging-tools">Best Geotagging Tools Compared (2026)</a>:</strong> An honest, technical evaluation of online browser tools, native desktop software (such as GeoSetter and Digikam), and powerful command-line utilities (ExifTool), compared across privacy, memory efficiency, and batch processing limits.
   </li>
 </ul>
 
@@ -1214,7 +1230,7 @@ Geotagged photography has become standard practice across digital commerce, prop
 </p>
 <ul>
   <li>
-    <strong><a href="/blog/how-to-geotag-photos-for-google-business-profile">How to Geotag Photos for Google Business Profile</a>:</strong> Demystifying local SEO myths. Learn why Google strips EXIF metadata during upload, how geographic photo signals actually influence local ranking factors through entity relevance, and how to properly optimize business photography.
+    <strong><a href="/blog/how-to-geotag-photos-for-google-business-profile">Geotagging Photos for Google Business Profile</a>:</strong> Demystifying local SEO myths. Learn why Google strips EXIF metadata during upload, how geographic photo signals actually influence local ranking factors through entity relevance, and how to properly optimize business photography.
   </li>
   <li>
     <strong><a href="/blog/how-to-geotag-photos-for-real-estate">How to Geotag Photos for Real Estate Listings</a>:</strong> Complying with Multiple Listing Service (MLS) syndication rules, populating interactive map portals (Zillow, Redfin, Realtor.com), and embedding authentic location coordinates into residential and commercial architectural shoots.
@@ -1227,13 +1243,13 @@ For field surveyors, GIS analysts, civil contractors, and drone pilots, manual s
 </p>
 <ul>
   <li>
-    <strong><a href="/blog/what-is-exif-gps-metadata">What Is EXIF GPS Metadata? A Complete Guide for Photographers</a>:</strong> Deep architectural exploration of the EXIF 2.32 standard, GPS IFD structures, unsigned rational coordinate arrays, hemisphere references (N/S/E/W), altitude reference datums, and the WGS84 geodetic system.
+    <strong><a href="/blog/what-is-exif-gps-metadata">What Is EXIF Data? A Complete Guide for Photographers</a>:</strong> Deep architectural exploration of the EXIF 2.32 standard, GPS IFD structures, unsigned rational coordinate arrays, hemisphere references (N/S/E/W), altitude reference datums, and the WGS84 geodetic system.
   </li>
   <li>
-    <strong><a href="/blog/how-to-bulk-geotag-photos">How to Bulk Geotag Photos: Add GPS to Hundreds of Images at Once</a>:</strong> Step-by-step masterclass on high-speed batch geotagging. Covers group location assignment, CSV coordinate spreadsheet parsing, automated filename pairing, and memory-safe client-side compression.
+    <strong><a href="/batch-geotag-photos">How to Bulk Geotag Photos: Add GPS to Hundreds of Images at Once</a>:</strong> Step-by-step masterclass on high-speed batch geotagging. Covers group location assignment, CSV coordinate spreadsheet parsing, automated filename pairing, and memory-safe client-side compression.
   </li>
   <li>
-    <strong><a href="/blog/how-to-fix-wrong-gps-location-on-photos">How to Fix or Change the Wrong GPS Location on a Photo</a>:</strong> Diagnosing why smartphone and drone GPS locations drift, how urban canyons and multipath satellite interference distort coordinates, and how to rewrite inaccurate tags in seconds.
+    <strong><a href="/blog/how-to-fix-wrong-gps-location-on-photos">How to Fix a Wrong GPS Location on a Photo</a>:</strong> Diagnosing why smartphone and drone GPS locations drift, how urban canyons and multipath satellite interference distort coordinates, and how to rewrite inaccurate tags in seconds.
   </li>
 </ul>
 
@@ -1277,7 +1293,7 @@ Yes. Once FreeGeoTagger is loaded into your browser, all EXIF parsing, coordinat
     path: "/blog/best-free-photo-geotagging-tools",
     file: "blog-best-free-photo-geotagging-tools.html",
     ogType: "article",
-    h1: "Best Free Photo Geotagging Tools in 2026",
+    h1: "Best Geotagging Tools Compared (2026)",
     sourceFile: `${BLOG_DIR}/best-free-photo-geotagging-tools.tsx`,
     links: commonLinks,
   },
@@ -1285,7 +1301,7 @@ Yes. Once FreeGeoTagger is loaded into your browser, all EXIF parsing, coordinat
     path: "/blog/how-to-add-gps-to-iphone-photos",
     file: "blog-how-to-add-gps-to-iphone-photos.html",
     ogType: "article",
-    h1: "How to Add GPS to iPhone Photos",
+    h1: "How to Geotag Photos on iPhone",
     sourceFile: `${BLOG_DIR}/how-to-add-gps-to-iphone-photos.tsx`,
     links: commonLinks,
   },
@@ -1293,7 +1309,7 @@ Yes. Once FreeGeoTagger is loaded into your browser, all EXIF parsing, coordinat
     path: "/blog/how-to-geotag-photos-android",
     file: "blog-how-to-geotag-photos-android.html",
     ogType: "article",
-    h1: "How to Add GPS to Android Photos",
+    h1: "How to Geotag Photos on Android",
     sourceFile: `${BLOG_DIR}/how-to-geotag-photos-android.tsx`,
     links: commonLinks,
   },
@@ -1301,7 +1317,7 @@ Yes. Once FreeGeoTagger is loaded into your browser, all EXIF parsing, coordinat
     path: "/blog/how-to-geotag-photos-for-google-business-profile",
     file: "blog-how-to-geotag-photos-for-google-business-profile.html",
     ogType: "article",
-    h1: "How to Geotag Photos for Google Business Profile",
+    h1: "Geotagging Photos for Google Business Profile",
     sourceFile: `${BLOG_DIR}/how-to-geotag-photos-for-google-business-profile.tsx`,
     links: commonLinks,
   },
@@ -1317,7 +1333,7 @@ Yes. Once FreeGeoTagger is loaded into your browser, all EXIF parsing, coordinat
     path: "/blog/what-is-exif-gps-metadata",
     file: "blog-what-is-exif-gps-metadata.html",
     ogType: "article",
-    h1: "What Is EXIF GPS Metadata?",
+    h1: "What Is EXIF Data?",
     sourceFile: `${BLOG_DIR}/what-is-exif-gps-metadata.tsx`,
     links: commonLinks,
   },
@@ -1325,7 +1341,7 @@ Yes. Once FreeGeoTagger is loaded into your browser, all EXIF parsing, coordinat
     path: "/blog/how-to-remove-gps-data-from-photos",
     file: "blog-how-to-remove-gps-data-from-photos.html",
     ogType: "article",
-    h1: "How to Remove GPS Location Data from Photos",
+    h1: "How to Remove Location Data from Photos",
     sourceFile: `${BLOG_DIR}/how-to-remove-gps-data-from-photos.tsx`,
     links: commonLinks,
   },
@@ -1333,16 +1349,8 @@ Yes. Once FreeGeoTagger is loaded into your browser, all EXIF parsing, coordinat
     path: "/blog/how-to-fix-wrong-gps-location-on-photos",
     file: "blog-how-to-fix-wrong-gps-location-on-photos.html",
     ogType: "article",
-    h1: "How to Fix or Change the Wrong GPS Location on a Photo",
+    h1: "How to Fix a Wrong GPS Location on a Photo",
     sourceFile: `${BLOG_DIR}/how-to-fix-wrong-gps-location-on-photos.tsx`,
-    links: commonLinks,
-  },
-  {
-    path: "/blog/how-to-bulk-geotag-photos",
-    file: "blog-how-to-bulk-geotag-photos.html",
-    ogType: "article",
-    h1: "How to Bulk Geotag Photos: Add GPS to Hundreds of Images at Once",
-    sourceFile: `${BLOG_DIR}/how-to-bulk-geotag-photos.tsx`,
     links: commonLinks,
   },
   {
@@ -1507,7 +1515,7 @@ function schemaFor(route: RouteMeta) {
   const seo = seoFor(route);
   const schemas: object[] = [];
 
-  if (isBlogPost(route.path)) {
+  if (isArticle(route.path)) {
     // Article rich results require author + datePublished; image and publisher are
     // strongly recommended. Omitting them makes the page ineligible entirely.
     const dates = POST_DATES[route.path];

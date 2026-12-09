@@ -234,13 +234,13 @@ export default function Contact() {
           </p>
 
           <ul>
-            <li><Link href="/blog/how-to-fix-wrong-gps-location-on-photos">How to Fix or Change the Wrong GPS Location on a Photo</Link> — Step-by-step instructions for troubleshooting inaccurate phone coordinates and correcting location tags.</li>
+            <li><Link href="/blog/how-to-fix-wrong-gps-location-on-photos">How to Fix a Wrong GPS Location on a Photo</Link> — Step-by-step instructions for troubleshooting inaccurate phone coordinates and correcting location tags.</li>
             <li><Link href="/blog/how-to-remove-gps-data-from-photos">How to Remove GPS Location Data from Photos</Link> — Comprehensive tutorial on protecting personal privacy before uploading images to social networks or classified listings.</li>
             <li><Link href="/blog/how-to-add-gps-to-iphone-photos">How to Add GPS to iPhone Photos</Link> — Learn how to configure iOS location permissions, handle Apple HEIC formats, and geotag iPhone photos.</li>
             <li><Link href="/blog/how-to-geotag-photos-android">How to Add GPS Coordinates to Android Photos</Link> — Complete guide to Android camera location settings and Google Photos metadata handling.</li>
-            <li><Link href="/blog/how-to-geotag-photos-for-google-business-profile">How to Geotag Photos for Google Business Profile</Link> — Strategies for leveraging geotagged business photos to improve local SEO search rankings and customer trust.</li>
-            <li><Link href="/blog/how-to-geotag-photos-for-real-estate">How to Geotag Real Estate Photos for MLS Listings</Link> — Best practices for real estate photographers, virtual tours, and property portal compliance.</li>
-            <li><Link href="/blog/how-to-bulk-geotag-photos">How to Bulk Geotag Photos: Add GPS to Hundreds of Images</Link> — High-efficiency workflows for batch processing drone surveys, event portfolios, and commercial projects.</li>
+            <li><Link href="/blog/how-to-geotag-photos-for-google-business-profile">Geotagging Photos for Google Business Profile</Link> — Strategies for leveraging geotagged business photos to improve local SEO search rankings and customer trust.</li>
+            <li><Link href="/blog/how-to-geotag-photos-for-real-estate">How to Geotag Real Estate Photos</Link> — Best practices for real estate photographers, virtual tours, and property portal compliance.</li>
+            <li><Link href="/batch-geotag-photos">How to Bulk Geotag Photos: Add GPS to Hundreds of Images</Link> — High-efficiency workflows for batch processing drone surveys, event portfolios, and commercial projects.</li>
             <li><Link href="/blog/best-free-photo-geotagging-tools">Best Free Photo Geotagging Tools: Complete Comparison</Link> — An honest breakdown of browser-based, desktop, and command-line geotagging utilities.</li>
             <li><Link href="/blog/what-is-exif-gps-metadata">What Is EXIF GPS Metadata? Complete Technical Guide</Link> — An authoritative exploration of EXIF 2.32 tags, WGS84 datum specs, and binary storage formats.</li>
           </ul>

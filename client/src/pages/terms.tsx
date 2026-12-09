@@ -6,7 +6,7 @@ import { Link } from "wouter";
 import { updatePageSEO, injectPageSchema, SEO_CONFIG } from "@/lib/seo";
 
 /** Keep in sync with the "Last updated" line rendered below. */
-const LAST_UPDATED = "July 26, 2026";
+const LAST_UPDATED = "December 9, 2026";
 
 export default function Terms() {
   useEffect(() => {
@@ -134,7 +134,7 @@ export default function Terms() {
           <h2>Third-party services</h2>
 
           <p>
-            The site displays map tiles from OpenStreetMap, resolves address searches through Nominatim, and serves advertising through Google AdSense. These are operated by third parties under their own terms and privacy policies, and we are not responsible for their content, availability or practices.
+            The site displays map tiles from OpenStreetMap, resolves address searches through Nominatim and Photon, and serves advertising through Adsterra. These are operated by third parties under their own terms and privacy policies, and we are not responsible for their content, availability or practices.
           </p>
 
           <h2>Intellectual property</h2>

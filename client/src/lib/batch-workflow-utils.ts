@@ -1,7 +1,7 @@
 /**
  * Batch Workflow Utilities — FreeGeoTagger
  * Advanced batch geotagging, CSV coordinate mapping, and bulk export.
- * 100% client-side memory execution (Zero-Upload Invariant).
+ * In-browser memory execution (Zero-Upload Invariant).
  */
 
 export interface CsvCoordinateRow {

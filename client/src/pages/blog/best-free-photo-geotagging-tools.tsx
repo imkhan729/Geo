@@ -20,7 +20,7 @@ export default function BlogBestTools() {
     injectPageSchema("blog-tools-article", {
       "@context": "https://schema.org",
       "@type": "Article",
-      headline: "Best Free Photo Geotagging Tools in 2026",
+      headline: "Best Geotagging Tools Compared (2026)",
       description:
         "Compare the best free photo geotagging tools in 2026 — browser-based, desktop, and command-line options reviewed for speed, privacy, batch support, and ease of use.",
       datePublished: "2026-04-03",
@@ -77,7 +77,7 @@ export default function BlogBestTools() {
               <span className="text-xs font-medium bg-violet-500/10 text-violet-700 dark:text-violet-400 px-2.5 py-1 rounded-full">Tools</span>
             </div>
             <h1 className="font-display font-bold text-3xl md:text-4xl leading-tight tracking-tight mb-4">
-              Best Free Photo Geotagging Tools in 2026
+              Best Geotagging Tools Compared (2026)
             </h1>
             <p className="text-muted-foreground text-lg leading-relaxed mb-5">
               Whether you need a quick browser-based fix or a full-featured desktop workflow, these are the best free tools for adding GPS coordinates to photos in 2026 — reviewed for privacy, batch support, platform compatibility, and ease of use.
@@ -316,7 +316,7 @@ export default function BlogBestTools() {
               >
                 <div className="flex-1 min-w-0">
                   <p className="font-medium text-sm leading-snug mb-1 group-hover:text-primary transition-colors">
-                    What Is EXIF GPS Metadata? A Complete Guide
+                    What Is EXIF Data?
                   </p>
                   <p className="text-xs text-muted-foreground">7 min read</p>
                 </div>

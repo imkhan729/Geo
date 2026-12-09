@@ -77,7 +77,7 @@ export default function BlogAndroid() {
               <span className="text-xs font-medium bg-green-500/10 text-green-700 dark:text-green-400 px-2.5 py-1 rounded-full">Android</span>
             </div>
             <h1 className="font-display font-bold text-3xl md:text-4xl leading-tight tracking-tight mb-4">
-              How to Add GPS to Android Photos – Free &amp; Instant
+              How to Geotag Photos on Android
             </h1>
             <p className="text-muted-foreground text-lg leading-relaxed mb-5">
               If your Android photos are missing GPS location data — whether because location was off when you shot them, or because sharing stripped the metadata — you can add precise GPS coordinates to any photo in under a minute, completely free, without installing a single app.
@@ -93,7 +93,7 @@ export default function BlogAndroid() {
           <article className="prose prose-sm md:prose-base dark:prose-invert max-w-none prose-headings:font-display prose-headings:font-bold prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-img:rounded-xl">
 
             <p>
-              Android is the world's most widely used mobile operating system, and its camera apps embed GPS data automatically — when location services are enabled. The problem is that GPS data goes missing more often than most people realize: a quick permission denial during setup, location turned off to save battery, a photo shared via WhatsApp, or an image downloaded from the web. The result is a photo with no location context that Google Photos can't place on a map and apps can't use for location-based features.
+              Android is the world's most widely used mobile operating system, and its camera apps embed GPS data automatically — when location services are enabled. The problem is that GPS data goes missing more often than most people realize: a quick permission denial during setup, location turned off to save battery, a photo shared via WhatsApp, or an image downloaded from the web. The result is a photo with no location context that Google Photos can't place on a map and apps can't use for location-based features. (New to this? Start with <Link href="/what-is-geotagging">what geotagging is</Link>.)
             </p>
 
             <BlogFigure slug="how-to-geotag-photos-android" />
@@ -197,7 +197,7 @@ export default function BlogAndroid() {
             <ul>
               <li><strong>No install required:</strong> Browser-based tools work immediately — no Play Store download, no permissions to grant, no storage consumed.</li>
               <li><strong>Privacy:</strong> Most geotagging apps request broad storage, contacts, or network permissions. FreeGeoTagger runs entirely in your browser with zero network access to your photos.</li>
-              <li><strong>Batch support:</strong> Many Android geotagging apps limit batch processing to paid tiers. FreeGeoTagger batch geotagging is completely free with no file limits.</li>
+              <li><strong>Batch support:</strong> Many Android geotagging apps limit batch processing to paid tiers. FreeGeoTagger batch geotagging is completely free with no account and no daily cap (up to 20 MB per photo).</li>
               <li><strong>Format support:</strong> JPG, PNG, WebP, and HEIC all supported — no format-specific subscriptions.</li>
             </ul>
 
@@ -247,7 +247,7 @@ export default function BlogAndroid() {
               >
                 <div className="flex-1 min-w-0">
                   <p className="font-medium text-sm leading-snug mb-1 group-hover:text-primary transition-colors">
-                    What Is EXIF GPS Metadata? A Complete Guide
+                    What Is EXIF Data?
                   </p>
                   <p className="text-xs text-muted-foreground">7 min read</p>
                 </div>

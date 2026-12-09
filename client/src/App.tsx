@@ -31,6 +31,7 @@ const RemoveGpsFromPhoto = lazy(() => import("@/pages/remove-gps-from-photo"));
 const CoordinateConverter = lazy(() => import("@/pages/coordinate-converter"));
 const BatchGeotagPhotos = lazy(() => import("@/pages/batch-geotag-photos"));
 const BlogIndex = lazy(() => import("@/pages/blog/index"));
+const WhatIsGeotagging = lazy(() => import("@/pages/what-is-geotagging"));
 const BlogRealEstate = lazy(() => import("@/pages/blog/how-to-geotag-photos-for-real-estate"));
 const BlogExifGps = lazy(() => import("@/pages/blog/what-is-exif-gps-metadata"));
 const BlogIphone = lazy(() => import("@/pages/blog/how-to-add-gps-to-iphone-photos"));
@@ -39,7 +40,6 @@ const BlogAndroid = lazy(() => import("@/pages/blog/how-to-geotag-photos-android
 const BlogBestTools = lazy(() => import("@/pages/blog/best-free-photo-geotagging-tools"));
 const BlogRemoveGps = lazy(() => import("@/pages/blog/how-to-remove-gps-data-from-photos"));
 const BlogFixWrongGps = lazy(() => import("@/pages/blog/how-to-fix-wrong-gps-location-on-photos"));
-const BlogBulkGeotag = lazy(() => import("@/pages/blog/how-to-bulk-geotag-photos"));
 
 function ScrollToTop() {
   const [location] = useLocation();
@@ -91,6 +91,7 @@ function Router() {
         <Route path="/remove-gps-from-photo" component={RemoveGpsFromPhoto} />
         <Route path="/coordinate-converter" component={CoordinateConverter} />
         <Route path="/batch-geotag-photos" component={BatchGeotagPhotos} />
+        <Route path="/what-is-geotagging" component={WhatIsGeotagging} />
         <Route path="/blog" component={BlogIndex} />
         <Route path="/blog/how-to-geotag-photos-for-real-estate" component={BlogRealEstate} />
         <Route path="/blog/what-is-exif-gps-metadata" component={BlogExifGps} />
@@ -100,7 +101,6 @@ function Router() {
         <Route path="/blog/best-free-photo-geotagging-tools" component={BlogBestTools} />
         <Route path="/blog/how-to-remove-gps-data-from-photos" component={BlogRemoveGps} />
         <Route path="/blog/how-to-fix-wrong-gps-location-on-photos" component={BlogFixWrongGps} />
-        <Route path="/blog/how-to-bulk-geotag-photos" component={BlogBulkGeotag} />
         <Route component={NotFound} />
       </Switch>
     </Suspense>

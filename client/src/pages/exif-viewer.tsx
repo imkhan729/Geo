@@ -26,6 +26,7 @@ import { useToast } from "@/hooks/use-toast";
 import { updatePageSEO, SEO_CONFIG, injectPageSchema } from "@/lib/seo";
 import { trackEvent } from "@/lib/analytics";
 import { AdsterraLeaderboard, AdsterraNative } from "@/components/adsterra";
+import { MoreTools } from "@/components/more-tools";
 
 const LazyLeafletMap = React.lazy(() => import("@/components/tool/leaflet-map"));
 
@@ -73,7 +74,7 @@ export default function ExifViewer() {
     injectPageSchema("exif-viewer-webpage", {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      name: "EXIF Viewer Online Free – View Image Metadata in Browser",
+      name: "EXIF Viewer – Check Photo Metadata and GPS Location – View Image Metadata in Browser",
       url: "https://freegeotagger.com/exif-viewer",
       description: SEO_CONFIG.exifViewer.description,
       inLanguage: "en-US",
@@ -381,7 +382,7 @@ export default function ExifViewer() {
               100% In-Browser & Local Privacy
             </Badge>
             <h1 className="text-3xl md:text-5xl font-display font-bold tracking-tight text-foreground mb-4">
-              EXIF Viewer Online Free
+              EXIF Viewer – Check Photo Metadata and GPS Location
             </h1>
             <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
               Inspect complete photo metadata in your browser. View camera settings, ISO, exposure, lens details, timestamps, and GPS coordinates with <strong>zero server uploads</strong>.
@@ -445,7 +446,7 @@ export default function ExifViewer() {
                     <span className="bg-muted px-2 py-1 rounded">PNG</span>
                     <span className="bg-muted px-2 py-1 rounded">WebP</span>
                     <span className="bg-muted px-2 py-1 rounded">HEIC / iPhone</span>
-                    <span className="text-emerald-600 dark:text-emerald-400 font-medium ml-1">✓ 100% Private</span>
+                    <span className="text-emerald-600 dark:text-emerald-400 font-medium ml-1">✓ Photos never uploaded</span>
                   </div>
                 </CardContent>
               </Card>
@@ -880,6 +881,7 @@ export default function ExifViewer() {
         </section>
 
         {/* AdSlot Placement: Safely below the core tool */}
+        <MoreTools currentPath="/exif-viewer" />
         <div className="container mx-auto px-4 max-w-4xl my-8">
           <AdsterraLeaderboard />
         </div>

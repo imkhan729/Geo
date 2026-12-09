@@ -77,7 +77,7 @@ export default function BlogRemoveGps() {
               <span className="text-xs font-medium bg-rose-500/10 text-rose-700 dark:text-rose-400 px-2.5 py-1 rounded-full">Privacy</span>
             </div>
             <h1 className="font-display font-bold text-3xl md:text-4xl leading-tight tracking-tight mb-4">
-              How to Remove GPS Location Data from Photos (iPhone, Android, Windows &amp; Mac)
+              How to Remove Location Data from Photos
             </h1>
             <p className="text-muted-foreground text-lg leading-relaxed mb-5">
               Every photo you take with location services enabled carries your exact coordinates inside it. Before you share images publicly, here is how to check for GPS metadata and strip it on every major platform — without losing image quality.
@@ -218,7 +218,7 @@ export default function BlogRemoveGps() {
               >
                 <div className="flex-1 min-w-0">
                   <p className="font-medium text-sm leading-snug mb-1 group-hover:text-primary transition-colors">
-                    What Is EXIF GPS Metadata? A Complete Guide
+                    What Is EXIF Data?
                   </p>
                   <p className="text-xs text-muted-foreground">7 min read</p>
                 </div>

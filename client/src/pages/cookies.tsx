@@ -6,7 +6,7 @@ import { Link } from "wouter";
 import { updatePageSEO, injectPageSchema, SEO_CONFIG } from "@/lib/seo";
 
 /** Keep in sync with the "Last updated" line rendered below. */
-const LAST_UPDATED = "July 26, 2026";
+const LAST_UPDATED = "December 9, 2026";
 
 export default function Cookies() {
   useEffect(() => {
@@ -94,10 +94,10 @@ export default function Cookies() {
             The cookies that are set by other companies fall into two groups.
           </p>
 
-          <h3>Advertising cookies — Google AdSense</h3>
+          <h3>Advertising cookies — Adsterra</h3>
 
           <p>
-            Advertising is what keeps these tools free with no account and no file limits. When advertising is served, Google and its partners may set cookies to select which ads to show, to measure whether an ad was seen or clicked, and to limit how many times you see the same ad. If you have consented to personalised advertising, these may also draw on your prior browsing across other sites.
+            Advertising is what keeps these tools free with no account and no daily cap (up to 20 MB per photo). Our ad partner is Adsterra, which may set cookies to select which ads to show, measure whether an ad was seen or clicked, and limit how often you see the same ad.
           </p>
 
           <h3>Analytics cookies — Google Analytics 4</h3>
@@ -106,14 +106,14 @@ export default function Cookies() {
             We use Google Analytics to understand which pages and guides people actually find useful, and to spot pages that are broken or slow. It records page views, approximate region, device and browser type, and how visitors arrived. It never receives your photos or the coordinates you pin.
           </p>
 
-          <h2>Consent: nothing non-essential loads until you agree</h2>
+          <h2>Consent: how it works in the EEA, UK and elsewhere</h2>
 
           <p>
-            FreeGeoTagger implements <strong>Google Consent Mode v2</strong>. Before any advertising or analytics script is allowed to run, consent signals are set to <em>denied</em> by default for ad storage, ad user data, ad personalisation and analytics storage.
+            FreeGeoTagger implements <strong>Google Consent Mode v2</strong> for analytics: consent signals start as <em>denied</em> and are updated only if you press Accept. For advertising, visitors in the EEA and UK (detected by browser timezone) get ad slots only after pressing Accept; declining means no ad slots render at all. Outside those regions, ads may load without waiting for the banner.
           </p>
 
           <p>
-            The practical effect is that on your first visit, and for as long as you decline, Google's scripts operate in a restricted mode that cannot write identifying cookies or recognise you as a returning visitor. Only after you press <strong>Accept</strong> on the consent banner are those signals updated to <em>granted</em>.
+            The practical effect: pressing <strong>Decline</strong> keeps analytics consent denied and, in the EEA and UK, stops ad slots from loading. Pressing <strong>Accept</strong> updates the signals to <em>granted</em>.
           </p>
 
           <p>
@@ -140,7 +140,7 @@ export default function Cookies() {
             <li><strong>Our consent banner.</strong> Choose Decline to withhold advertising and analytics consent.</li>
             <li><strong>Clear site data.</strong> Clearing cookies and site data for freegeotagger.com removes your stored consent choice and theme preference, and resets consent to denied. The banner will then appear again.</li>
             <li><strong>Browser settings.</strong> Chrome, Firefox, Safari and Edge all let you block or delete cookies generally, or block third-party cookies specifically. Look for Privacy and Security in your browser's settings.</li>
-            <li><strong>Google Ads Settings.</strong> Opt out of personalised advertising across Google's services from your Google account, independently of this site.</li>
+            <li><strong>Adsterra.</strong> See Adsterra's own privacy policy for how it uses cookies and how to opt out of personalised advertising.</li>
             <li><strong>Private browsing.</strong> An incognito or private window discards cookies and local storage when you close it.</li>
           </ul>
 

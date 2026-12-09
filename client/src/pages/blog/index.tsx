@@ -17,24 +17,25 @@ const CATEGORIES = [
   { id: "workflow", label: "Batch & Standards" },
 ];
 
-const POSTS = [
+const POSTS: Array<{ slug: string; href?: string; title: string; description: string; date: string; dateDisplay: string; readingTime: string; icon: typeof Images; iconColor: string; iconBg: string; category: string; cluster: string }> = [
   {
-    slug: "how-to-bulk-geotag-photos",
-    title: "How to Bulk Geotag Photos: Add GPS to Hundreds of Images at Once",
+    slug: "what-is-geotagging",
+    href: "/what-is-geotagging",
+    title: "What Is Geotagging?",
     description:
-      "Batch geotagging saves hours when many photos share one location. Efficient workflows for events, job sites, listings, and travel archives — free and private.",
-    date: "2026-07-12",
-    dateDisplay: "July 12, 2026",
-    readingTime: "6 min read",
-    icon: Images,
-    iconColor: "text-sky-600",
-    iconBg: "bg-sky-500/10",
-    category: "Workflow",
+      "Geotagging adds GPS coordinates to a photo's metadata. What a geotag is, how it works, its privacy risks, and how to add, check or remove one for free.",
+    date: "2026-12-09",
+    dateDisplay: "December 9, 2026",
+    readingTime: "9 min read",
+    icon: Compass,
+    iconColor: "text-primary",
+    iconBg: "bg-primary/10",
+    category: "Guide",
     cluster: "workflow",
   },
   {
     slug: "how-to-fix-wrong-gps-location-on-photos",
-    title: "How to Fix or Change the Wrong GPS Location on a Photo",
+    title: "How to Fix a Wrong GPS Location on a Photo",
     description:
       "Photo pinned to the wrong place on the map? Learn why photo GPS data ends up incorrect and how to rewrite the coordinates in seconds with zero quality loss.",
     date: "2026-07-10",
@@ -62,9 +63,9 @@ const POSTS = [
   },
   {
     slug: "how-to-geotag-photos-for-real-estate",
-    title: "How to Geotag Photos for Real Estate Listings",
+    title: "How to Geotag Real Estate Photos",
     description:
-      "Add GPS coordinates to property photos to improve MLS accuracy, boost local SEO, and give buyers precise location context — in seconds, for free.",
+      "Add GPS coordinates to property photos in bulk, keep listing libraries consistent and easy to sort — in your browser, for free.",
     date: "2026-03-28",
     dateDisplay: "March 28, 2026",
     readingTime: "6 min read",
@@ -76,7 +77,7 @@ const POSTS = [
   },
   {
     slug: "what-is-exif-gps-metadata",
-    title: "What Is EXIF GPS Metadata? A Complete Guide for Photographers",
+    title: "What Is EXIF Data?",
     description:
       "Understand what EXIF GPS metadata is, how latitude and longitude get stored inside image files, and why it matters for apps, search, and workflows.",
     date: "2026-03-25",
@@ -104,9 +105,9 @@ const POSTS = [
   },
   {
     slug: "how-to-geotag-photos-for-google-business-profile",
-    title: "How to Geotag Photos for Google Business Profile",
+    title: "Geotagging Photos for Google Business Profile",
     description:
-      "Add GPS coordinates to your business photos before uploading to Google Business Profile — send a precise location signal to Google and strengthen your local SEO rankings.",
+      "What geotagging can and can't do for a Google Business Profile, plus a free bulk workflow for business photos. No ranking promises.",
     date: "2026-04-01",
     dateDisplay: "April 1, 2026",
     readingTime: "7 min read",
@@ -132,7 +133,7 @@ const POSTS = [
   },
   {
     slug: "best-free-photo-geotagging-tools",
-    title: "Best Free Photo Geotagging Tools in 2026",
+    title: "Best Geotagging Tools Compared (2026)",
     description:
       "Compare the best free tools for adding GPS to photos in 2026 — browser-based, desktop, and command-line options reviewed for privacy, batch support, and ease of use.",
     date: "2026-04-03",
@@ -237,7 +238,7 @@ export default function BlogIndex() {
               <Compass className="h-3.5 w-3.5" /> Technical Geolocation &amp; EXIF Knowledge Base
             </div>
             <h1 className="font-display font-bold text-3xl md:text-5xl tracking-tight mb-4">
-              Photo Geotagging Blog — Field Guides &amp; Metadata Standards
+              Geotagging Guides
             </h1>
             <p className="text-muted-foreground text-lg max-w-3xl leading-relaxed">
               In-depth, field-tested tutorials on EXIF 2.32 location metadata, smartphone camera configurations, batch processing workflows, and local SEO optimization — engineered for photographers, surveyors, and digital professionals.
@@ -297,7 +298,7 @@ export default function BlogIndex() {
                     </div>
 
                     <h3 className="font-display font-bold text-lg leading-snug mb-3 group-hover:text-primary transition-colors duration-200">
-                      <Link href={`/blog/${post.slug}`} className="after:absolute after:inset-0">
+                      <Link href={post.href ?? `/blog/${post.slug}`} className="after:absolute after:inset-0">
                         {post.title}
                       </Link>
                     </h3>

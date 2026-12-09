@@ -2,7 +2,7 @@
  * GPS Coordinate Conversion & Smart Parsing Engine
  * Supports Decimal Degrees (DD), Degrees Minutes Seconds (DMS),
  * Degrees Decimal Minutes (DDM), Geohash, Haversine distance, and multi-format parsing.
- * 100% client-side memory execution with zero telemetry leaks.
+ * In-browser memory execution with zero telemetry leaks.
  */
 
 export interface DmsCoordinate {

@@ -20,7 +20,7 @@ export default function BlogExifGps() {
     injectPageSchema("blog-exif-article", {
       "@context": "https://schema.org",
       "@type": "Article",
-      headline: "What Is EXIF GPS Metadata? A Complete Guide for Photographers",
+      headline: "What Is EXIF Data? for Photographers",
       description:
         "Understand what EXIF GPS metadata is, how latitude and longitude get stored inside image files, and why it matters for apps, search, and workflows.",
       datePublished: "2026-03-25",
@@ -74,7 +74,7 @@ export default function BlogExifGps() {
               <span className="text-xs font-medium bg-amber-500/10 text-amber-700 dark:text-amber-400 px-2.5 py-1 rounded-full">Photography</span>
             </div>
             <h1 className="font-display font-bold text-3xl md:text-4xl leading-tight tracking-tight mb-4">
-              What Is EXIF GPS Metadata? A Complete Guide
+              What Is EXIF Data?
             </h1>
             <p className="text-muted-foreground text-lg leading-relaxed mb-5">
               Learn what EXIF GPS metadata is, how GPS coordinates are stored inside photo files, and why it matters for photo apps, search engines, and professional workflows.
@@ -90,7 +90,7 @@ export default function BlogExifGps() {
           <article className="prose prose-sm md:prose-base dark:prose-invert max-w-none prose-headings:font-display prose-headings:font-bold prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-img:rounded-xl">
 
             <p>
-              Every time you take a photo with a modern smartphone, your device quietly embeds a detailed block of technical data into the image file. This data — known as EXIF metadata — includes camera settings, timestamps, device model, and, if location services are enabled, precise GPS coordinates.
+              Every time you take a photo with a modern smartphone, your device quietly embeds a detailed block of technical data into the image file. This data — known as EXIF metadata — includes camera settings, timestamps, device model, and, if location services are enabled, precise GPS coordinates — the data behind <Link href="/what-is-geotagging">geotagging</Link>.
             </p>
 
             <BlogFigure slug="what-is-exif-gps-metadata" />
@@ -252,7 +252,7 @@ export default function BlogExifGps() {
               >
                 <div className="flex-1 min-w-0">
                   <p className="font-medium text-sm leading-snug mb-1 group-hover:text-primary transition-colors">
-                    Best Free Photo Geotagging Tools in 2026
+                    Best Geotagging Tools Compared (2026)
                   </p>
                   <p className="text-xs text-muted-foreground">8 min read</p>
                 </div>

@@ -6,7 +6,7 @@ import { Link } from "wouter";
 import { updatePageSEO, injectPageSchema, SEO_CONFIG } from "@/lib/seo";
 
 /** Keep in sync with the "Last updated" line rendered below. */
-const LAST_UPDATED = "July 26, 2026";
+const LAST_UPDATED = "December 9, 2026";
 
 export default function Privacy() {
   useEffect(() => {
@@ -64,7 +64,7 @@ export default function Privacy() {
           </p>
 
           <p>
-            We do not ask you to create an account. We do not ask for your name or email to use the tools. We do collect anonymous, consent-gated analytics about page visits, and we show advertising to keep the tools free. Those two things — analytics and ads — are the only places where third parties are involved, and both are described in detail below.
+            We do not ask you to create an account, and we do not ask for your name or email to use the tools. <strong>Your photos never leave your device.</strong> This site does use Google Analytics and advertising (Adsterra), which may set cookies, and loading the map or searching for a place sends the map area or your search text to the map/geocoding providers named below — never your photos. Each third party is described in detail below.
           </p>
 
           <h2>Who we are</h2>
@@ -107,7 +107,7 @@ export default function Privacy() {
           </p>
 
           <p>
-            Analytics storage is <strong>denied by default</strong> until you accept cookies. Until you do, Google Analytics runs in a restricted, cookieless mode that cannot identify a returning visitor. This is implemented with Google Consent Mode v2, which sets consent signals before any measurement or advertising script is allowed to load.
+            Google Consent Mode v2 signals start as <strong>denied</strong> and are updated only if you press Accept on the cookie banner. Analytics never receives file names, file contents or coordinates — our event code strips those fields before anything is sent.
           </p>
 
           <p>
@@ -126,7 +126,7 @@ export default function Privacy() {
           </ul>
 
           <p>
-            Advertising and analytics cookies are set by Google, not by us, and only after you accept. Our <Link href="/cookies">Cookie Policy</Link> lists what these do and how to remove them.
+            Analytics cookies are set by Google and advertising cookies by Adsterra, not by us. For visitors in the EEA and UK (detected by browser timezone), ad slots load only after you press Accept; declining means no ad slots render. Outside those regions ads may load without waiting for the banner. Our <Link href="/cookies">Cookie Policy</Link> lists what these do and how to remove them.
           </p>
 
           <h2>Third-party services and what each one receives</h2>
@@ -137,9 +137,9 @@ export default function Privacy() {
 
           <ul>
             <li><strong>OpenStreetMap</strong> — serves the map image tiles. To draw a map it necessarily receives requests for the tiles covering the area you are looking at, along with your IP address. It does not receive your photo.</li>
-            <li><strong>Nominatim</strong> — powers address and place-name search. When you type a search, that text is sent to Nominatim to be resolved into coordinates. Do not type sensitive information into the search box. It does not receive your photo.</li>
-            <li><strong>Google AdSense</strong> — serves the advertising that funds the site. After consent, Google may use cookies to select, measure and cap ads. It does not receive your photo.</li>
-            <li><strong>Google Analytics 4</strong> — anonymous usage measurement, consent-gated as described above. It does not receive your photo.</li>
+            <li><strong>Nominatim and Photon (Komoot)</strong> — power address and place-name search. When you type a search, that text is sent to the geocoding provider to be resolved into coordinates. Do not type sensitive information into the search box. They do not receive your photo.</li>
+            <li><strong>Adsterra</strong> — serves the advertising that funds the site and may set cookies to select, measure and cap ads. In the EEA and UK its slots load only after you accept cookies. It does not receive your photo.</li>
+            <li><strong>Google Analytics 4</strong> — usage measurement as described above. It never receives your photo, file names or coordinates.</li>
             <li><strong>Hostinger</strong> — our web host, which serves the site's files and keeps standard access logs.</li>
           </ul>
 
@@ -150,7 +150,7 @@ export default function Privacy() {
           <h2>Advertising and personalisation</h2>
 
           <p>
-            Advertising is what makes it possible to offer these tools free, with no account and no file limits. Third-party vendors including Google use cookies to serve ads based on prior visits to this and other websites. You can opt out of personalised advertising at any time through Google's Ads Settings, and you can decline advertising cookies entirely using our consent banner — the tools work identically either way.
+            Advertising is what makes it possible to offer these tools free, with no account and no daily cap (up to 20 MB per photo). Adsterra may use cookies to select, measure and cap ads. In the EEA and UK you can decline advertising cookies using our consent banner and no ad slots will render — the tools work identically either way.
           </p>
 
           <h2>Your rights</h2>
@@ -165,6 +165,12 @@ export default function Privacy() {
 
           <p>
             In practice we hold very little about you, because the tools require no account and your photos never reach us. To exercise any right, email <a href="mailto:contact@freegeotagger.com">contact@freegeotagger.com</a>. You may also withdraw cookie consent yourself at any time by clearing your browser's site data for freegeotagger.com.
+          </p>
+
+          <h2>Pro waitlist emails</h2>
+
+          <p>
+            If you join the FreeGeoTagger Pro waitlist, your email app sends us the address and answers you include. We use them only to send launch news about Pro, we do not sell them, and you can ask us at any time to delete your email.
           </p>
 
           <h2>Data retention</h2>

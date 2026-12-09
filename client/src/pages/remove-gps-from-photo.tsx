@@ -23,6 +23,7 @@ import {
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { AdsterraLeaderboard, AdsterraNative } from "@/components/adsterra";
+import { MoreTools } from "@/components/more-tools";
 import {
   inspectImageForRemoval,
   removeGpsFromPhoto,
@@ -239,14 +240,14 @@ export default function RemoveGpsFromPhoto() {
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold uppercase tracking-wider">
               <ShieldAlert className="w-3.5 h-3.5" />
-              100% Client-Side Privacy Tool
+              In-Browser Privacy Tool
             </div>
             <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight">
-              Remove GPS from Photo Online Free
+              Remove GPS Location from Photos
             </h1>
             <p className="text-base md:text-lg text-muted-foreground">
               Strip embedded location coordinates, altitude, and satellite tracking metadata from your pictures.
-              100% private in-browser processing with zero server uploads and programmatic verification.
+              never uploaded in-browser processing with zero server uploads and programmatic verification.
             </p>
           </div>
 
@@ -641,6 +642,7 @@ export default function RemoveGpsFromPhoto() {
           </div>
 
           {/* Monetization Slot Strictly Below Core Tool Interface */}
+        <MoreTools currentPath="/remove-gps-from-photo" />
           <div className="mt-10 max-w-4xl mx-auto">
             <AdsterraLeaderboard />
           </div>
@@ -708,7 +710,7 @@ export default function RemoveGpsFromPhoto() {
                   </h4>
                   <p className="text-xs text-muted-foreground">
                     This comprehensive cleanse scrubs all EXIF, TIFF, XMP, and IPTC segments from the image. It produces a
-                    completely anonymous raster file containing zero camera model details, editing software tags, or capture
+                    clean raster file containing zero camera model details, editing software tags, or capture
                     dates. Ideal for whistleblowers, journalists, privacy advocates, and classified marketplace sales.
                   </p>
                 </div>
@@ -730,7 +732,7 @@ export default function RemoveGpsFromPhoto() {
               <p>
                 FreeGeoTagger eliminates this vulnerability completely. Our engine runs 100% inside your browser's local
                 JavaScript sandbox. Your photos never leave your device, meaning confidential family photos, legal documents,
-                and business assets remain 100% private.
+                and business assets remain never uploaded.
               </p>
             </div>
 

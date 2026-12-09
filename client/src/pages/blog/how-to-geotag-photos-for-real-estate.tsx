@@ -74,7 +74,7 @@ export default function BlogRealEstate() {
               <span className="text-xs font-medium bg-primary/10 text-primary px-2.5 py-1 rounded-full">Real Estate</span>
             </div>
             <h1 className="font-display font-bold text-3xl md:text-4xl leading-tight tracking-tight mb-4">
-              How to Geotag Real Estate Photos for MLS Listings
+              How to Geotag Real Estate Photos
             </h1>
             <p className="text-muted-foreground text-lg leading-relaxed mb-5">
               Add GPS coordinates to property listing photos to improve MLS accuracy, strengthen local SEO, and give buyers precise location context — free, in seconds, no software needed.
@@ -218,7 +218,7 @@ export default function BlogRealEstate() {
               >
                 <div className="flex-1 min-w-0">
                   <p className="font-medium text-sm leading-snug mb-1 group-hover:text-primary transition-colors">
-                    How to Geotag Photos for Google Business Profile
+                    Geotagging Photos for Google Business Profile
                   </p>
                   <p className="text-xs text-muted-foreground">7 min read</p>
                 </div>
@@ -230,7 +230,7 @@ export default function BlogRealEstate() {
               >
                 <div className="flex-1 min-w-0">
                   <p className="font-medium text-sm leading-snug mb-1 group-hover:text-primary transition-colors">
-                    What Is EXIF GPS Metadata? A Complete Guide
+                    What Is EXIF Data?
                   </p>
                   <p className="text-xs text-muted-foreground">7 min read</p>
                 </div>

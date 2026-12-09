@@ -41,7 +41,7 @@ export function Footer() {
                         <div className="flex flex-wrap gap-2.5">
                             <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground bg-muted/60 px-2.5 py-1 rounded-full border border-border/60">
                                 <Shield className="h-3 w-3 text-primary" aria-hidden="true" />
-                                100% Private
+                                Photos Never Uploaded
                             </span>
                             <span className="inline-flex items-center gap-1.5 text-xs text-muted-foreground bg-muted/60 px-2.5 py-1 rounded-full border border-border/60">
                                 <Zap className="h-3 w-3 text-amber-600 dark:text-amber-400" aria-hidden="true" />

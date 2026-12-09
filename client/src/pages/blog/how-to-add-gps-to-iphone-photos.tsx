@@ -74,7 +74,7 @@ export default function BlogIphone() {
               <span className="text-xs font-medium bg-teal-500/10 text-teal-700 dark:text-teal-400 px-2.5 py-1 rounded-full">Mobile</span>
             </div>
             <h1 className="font-display font-bold text-3xl md:text-4xl leading-tight tracking-tight mb-4">
-              How to Add GPS to iPhone Photos — Free &amp; Instant
+              How to Geotag Photos on iPhone
             </h1>
             <p className="text-muted-foreground text-lg leading-relaxed mb-5">
               iPhone photo missing location data? Add GPS coordinates to any iPhone photo in seconds — free, private, no app install required. Works directly in Safari.
@@ -90,7 +90,7 @@ export default function BlogIphone() {
           <article className="prose prose-sm md:prose-base dark:prose-invert max-w-none prose-headings:font-display prose-headings:font-bold prose-a:text-primary prose-a:no-underline hover:prose-a:underline prose-img:rounded-xl">
 
             <p>
-              You shot a great photo on your iPhone, only to find it shows up without a location pin in Google Photos, Apple Maps, or your photo management app. No location. No map marker. Just an image with no geographic context.
+              You shot a great photo on your iPhone, only to find it shows up without a location pin in Google Photos, Apple Maps, or your photo management app. No location. No map marker. Just an image with no geographic context. (New to this? Start with <Link href="/what-is-geotagging">what geotagging is</Link>.)
             </p>
 
             <BlogFigure slug="how-to-add-gps-to-iphone-photos" />
@@ -242,7 +242,7 @@ export default function BlogIphone() {
               >
                 <div className="flex-1 min-w-0">
                   <p className="font-medium text-sm leading-snug mb-1 group-hover:text-primary transition-colors">
-                    What Is EXIF GPS Metadata? A Complete Guide
+                    What Is EXIF Data?
                   </p>
                   <p className="text-xs text-muted-foreground">7 min read</p>
                 </div>

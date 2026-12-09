@@ -1,7 +1,7 @@
 /**
  * Client-Side GPS Removal & Privacy Cleansing Engine (Phase 17 — Section 29)
  *
- * Invariant: 100% in-browser processing. Zero uploads, zero network telemetry.
+ * Invariant: In-browser processing. Zero uploads, photos never uploaded.
  *
  * Section 29 Specification:
  * - Detect location metadata

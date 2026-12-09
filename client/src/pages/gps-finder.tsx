@@ -29,6 +29,7 @@ import {
   trackEvent,
 } from "@/lib/analytics";
 import { AdsterraLeaderboard, AdsterraNative } from "@/components/adsterra";
+import { MoreTools } from "@/components/more-tools";
 
 const LazyLeafletMap = React.lazy(() => import("@/components/tool/leaflet-map"));
 
@@ -107,7 +108,7 @@ export default function GpsFinder() {
         "Show photo location on an interactive map",
         "Copy coordinates in DD or DMS format",
         "JPG, PNG, WebP and HEIC support",
-        "Runs entirely in the browser — 100% private"
+        "Runs entirely in the browser — never uploaded"
       ]
     });
 
@@ -318,8 +319,7 @@ export default function GpsFinder() {
               </div>
 
               <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 tracking-tight leading-tight">
-                <span className="text-primary">GPS Finder</span>
-                {" — "}Extract GPS Coordinates from Photos
+                Find Where a Photo Was Taken
               </h1>
 
               <p className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-8 leading-relaxed">
@@ -381,7 +381,7 @@ export default function GpsFinder() {
                         </div>
                         <p className="text-xs text-muted-foreground max-w-sm mx-auto flex items-center justify-center gap-1.5">
                           <Shield className="h-3.5 w-3.5 text-primary shrink-0" />
-                          100% Client-Side. Photos never leave your browser.
+                          Processing happens in your browser. Photos never leave your device.
                         </p>
                         <input
                           id="finder-input"
@@ -657,7 +657,7 @@ export default function GpsFinder() {
 
               <div className="flex flex-wrap justify-center gap-x-8 gap-y-3 mt-8 text-sm text-muted-foreground">
                 <span className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-primary" /> Instant GPS extraction</span>
-                <span className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-primary" /> 100% private & secure</span>
+                <span className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-primary" /> Photos never uploaded</span>
                 <span className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-primary" /> No uploads required</span>
                 <span className="flex items-center gap-2"><CheckCircle className="h-4 w-4 text-primary" /> Works on all devices</span>
               </div>
@@ -666,6 +666,7 @@ export default function GpsFinder() {
         </section>
 
       {/* Pre-allocated ad slot area (Phase 16 - Inactive by default) */}
+        <MoreTools currentPath="/gps-finder" />
       <div className="container mx-auto px-4 max-w-5xl">
         <AdsterraLeaderboard />
       </div>
@@ -748,7 +749,7 @@ export default function GpsFinder() {
                 <div className="w-12 h-12 rounded-xl bg-green-500/20 flex items-center justify-center mb-4">
                   <Shield className="h-6 w-6 text-green-500 icon-glow" />
                 </div>
-                <h3 className="font-semibold mb-2">100% Private</h3>
+                <h3 className="font-semibold mb-2">Photos Never Uploaded</h3>
                 <p className="text-sm text-muted-foreground">All processing happens in your browser. Photos never leave your device.</p>
               </Card>
             </div>
@@ -803,7 +804,7 @@ export default function GpsFinder() {
                   <Lock className="h-6 w-6 text-indigo-500 icon-glow" />
                 </div>
                 <h3 className="font-semibold mb-2">No Registration</h3>
-                <p className="text-sm text-muted-foreground">No sign-up, no accounts, no tracking. Just upload and extract.</p>
+                <p className="text-sm text-muted-foreground">No sign-up and no account. Your photo is read in your browser and never uploaded.</p>
               </Card>
             </div>
             <div className="card-3d h-full">

@@ -345,38 +345,6 @@ export const BLOG_EXTRAS: Record<string, BlogExtras> = {
     ],
   },
 
-  "how-to-bulk-geotag-photos": {
-    image: DIAGRAM_FLOW,
-    takeaways: [
-      "Bulk geotagging is the right approach whenever many photos share one location — an event, a job site, a property or a day of travel.",
-      "Select every photo, set the location once, and download the set as a ZIP rather than repeating the process per file.",
-      "Because processing is local, batch speed depends on your own device rather than an upload connection.",
-      "Group photos by location before you start; one batch per location is faster than correcting mistakes afterwards.",
-      "For very large archives or GPS track-log matching, a scriptable tool such as ExifTool is the better fit.",
-    ],
-    faqs: [
-      {
-        q: "How do I geotag multiple photos at once?",
-        a: "Select all the photos that share a location, set that location once on the map or by address, then download them together as a ZIP. Each file gets the same GPS coordinates written into its EXIF metadata.",
-      },
-      {
-        q: "Is there a limit on how many photos I can batch?",
-        a: "There is no imposed file limit. The practical ceiling is your device's memory, since processing happens locally. Very large sets are best handled in groups of a few hundred.",
-      },
-      {
-        q: "Can different photos in one batch get different locations?",
-        a: "A batch applies one location to every photo in it. For a multi-location shoot, group the photos by location and run one batch per group.",
-      },
-      {
-        q: "Does bulk geotagging reduce image quality?",
-        a: "No. Each file has only its metadata segment rewritten, and the pixel data is copied through unchanged, so there is no re-compression regardless of batch size.",
-      },
-      {
-        q: "What is the fastest way to geotag thousands of photos?",
-        a: "For very large archives, a command-line tool such as ExifTool is fastest because it can be scripted and can match photos against a GPS track log. For a few hundred sharing one location, browser batch mode is quicker to set up.",
-      },
-    ],
-  },
 };
 
 export function extrasFor(slug: string): BlogExtras | undefined {

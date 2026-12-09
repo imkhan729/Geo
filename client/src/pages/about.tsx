@@ -79,7 +79,7 @@ export default function About() {
         <article className="prose prose-neutral dark:prose-invert max-w-none prose-headings:font-display prose-headings:font-bold prose-a:text-primary leading-relaxed space-y-6">
           <p className="text-lg text-muted-foreground leading-relaxed">
             FreeGeoTagger is a premier, privacy-first web utility suite engineered for adding, inspecting, converting,
-            and stripping GPS location metadata in digital photography. It runs 100% client-side inside your modern web
+            and stripping GPS location metadata in digital photography. It runs in-browser inside your modern web
             browser, requires no account registration, demands no desktop installations, and operates under an absolute
             Zero-Upload Invariant: your photos never leave your device.
           </p>
@@ -298,7 +298,7 @@ export default function About() {
           <p>
             FreeGeoTagger is supported through non-intrusive, privacy-respecting online advertising. Our advertising partners
             do not have access to your uploaded photos, metadata, or geographic coordinates. Advertising scripts are strictly
-            consent-gated in compliance with GDPR, CCPA, and ePrivacy regulations. For detailed information on our data practices,
+            gated by consent for EEA and UK visitors. For detailed information on our data practices,
             please review our <Link href="/privacy">Privacy Policy</Link> and <Link href="/cookies">Cookie Policy</Link>.
           </p>
 

@@ -20,7 +20,7 @@ export default function BlogGbp() {
     injectPageSchema("blog-gbp-article", {
       "@context": "https://schema.org",
       "@type": "Article",
-      headline: "How to Geotag Photos for Google Business Profile",
+      headline: "Geotagging Photos for Google Business Profile",
       description:
         "Add GPS coordinates to photos before uploading to Google Business Profile — boost local SEO, strengthen map indexing, and increase discovery on Google Maps.",
       datePublished: "2026-04-01",
@@ -77,7 +77,7 @@ export default function BlogGbp() {
               <span className="text-xs font-medium bg-blue-500/10 text-blue-700 dark:text-blue-400 px-2.5 py-1 rounded-full">Local SEO</span>
             </div>
             <h1 className="font-display font-bold text-3xl md:text-4xl leading-tight tracking-tight mb-4">
-              How to Geotag Photos for Google Business Profile
+              Geotagging Photos for Google Business Profile
             </h1>
             <p className="text-muted-foreground text-lg leading-relaxed mb-5">
               Adding GPS coordinates to your business photos before uploading to Google Business Profile sends a precise location signal to Google — strengthening local search rankings, improving map accuracy, and increasing visibility for near-me searches.
@@ -245,7 +245,7 @@ export default function BlogGbp() {
               >
                 <div className="flex-1 min-w-0">
                   <p className="font-medium text-sm leading-snug mb-1 group-hover:text-primary transition-colors">
-                    What Is EXIF GPS Metadata? A Complete Guide
+                    What Is EXIF Data?
                   </p>
                   <p className="text-xs text-muted-foreground">7 min read</p>
                 </div>

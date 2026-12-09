@@ -300,7 +300,7 @@ export function Header() {
                                             Zero-Upload Client Architecture
                                         </span>
                                         <span className="text-muted-foreground/80">
-                                            100% Private in your browser
+                                            Photos never uploaded
                                         </span>
                                     </div>
                                 </div>
@@ -323,6 +323,17 @@ export function Header() {
                             data-testid="link-features"
                         >
                             Features
+                        </a>
+
+                        <a
+                            href="/what-is-geotagging"
+                            onClick={(e) => handleNavClick(e, "/what-is-geotagging")}
+                            className={`nav-link px-3 py-2 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${
+                                location === "/what-is-geotagging" ? "text-foreground font-semibold bg-muted/50" : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
+                            }`}
+                            data-testid="link-what-is-geotagging"
+                        >
+                            What is geotagging?
                         </a>
 
                         <a
@@ -446,6 +457,15 @@ export function Header() {
                             data-testid="mobile-link-features"
                         >
                             Features
+                        </a>
+
+                        <a
+                            href="/what-is-geotagging"
+                            onClick={(e) => handleNavClick(e, "/what-is-geotagging")}
+                            className="px-3 min-h-[44px] flex items-center text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted/60 rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            data-testid="mobile-link-what-is-geotagging"
+                        >
+                            What is geotagging?
                         </a>
 
                         <a

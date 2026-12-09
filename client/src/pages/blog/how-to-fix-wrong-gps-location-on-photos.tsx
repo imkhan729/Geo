@@ -20,7 +20,7 @@ export default function BlogFixWrongGps() {
     injectPageSchema("blog-fix-gps-article", {
       "@context": "https://schema.org",
       "@type": "Article",
-      headline: "How to Fix or Change the Wrong GPS Location on a Photo",
+      headline: "How to Fix a Wrong GPS Location on a Photo",
       description:
         "Photo showing the wrong place on the map? Learn why photo GPS data ends up incorrect and how to correct the coordinates on any photo in seconds — free, in your browser, with no quality loss.",
       datePublished: "2026-07-10",
@@ -77,7 +77,7 @@ export default function BlogFixWrongGps() {
               <span className="text-xs font-medium bg-orange-500/10 text-orange-700 dark:text-orange-400 px-2.5 py-1 rounded-full">How-To</span>
             </div>
             <h1 className="font-display font-bold text-3xl md:text-4xl leading-tight tracking-tight mb-4">
-              How to Fix or Change the Wrong GPS Location on a Photo
+              How to Fix a Wrong GPS Location on a Photo
             </h1>
             <p className="text-muted-foreground text-lg leading-relaxed mb-5">
               A vacation photo pinned to the wrong continent, a listing photo pointing at the previous job site, a whole album placed at the airport you flew out of — wrong GPS data happens more often than you'd think. Here is why it happens and how to correct it in seconds.
@@ -215,7 +215,7 @@ export default function BlogFixWrongGps() {
               >
                 <div className="flex-1 min-w-0">
                   <p className="font-medium text-sm leading-snug mb-1 group-hover:text-primary transition-colors">
-                    What Is EXIF GPS Metadata? A Complete Guide
+                    What Is EXIF Data?
                   </p>
                   <p className="text-xs text-muted-foreground">7 min read</p>
                 </div>

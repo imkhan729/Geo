@@ -34,7 +34,7 @@ export function Dropzone({
       if (!hasValidExt) {
         const ext = file.name.split(".").pop() || "unknown";
         trackUnsupportedFormat({ extension: ext });
-        errors.push(`"${file.name}" has an unsupported format. Supported formats: JPG, PNG, WebP, HEIC.`);
+        errors.push(`"${file.name}" has an unsupported format. Supported formats: JPG, PNG, WebP or HEIC (saved as JPG) · up to 20 MB each · nothing is uploaded.`);
         continue;
       }
 
@@ -197,7 +197,7 @@ export function Dropzone({
       {/* Privacy guarantee */}
       <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground/80 bg-muted/40 rounded-full px-4 py-1.5 max-w-fit mx-auto border border-border/50">
         <Lock className="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
-        <span>100% Client-Side: Photos stay in your browser and are never uploaded</span>
+        <span>Processing happens in your browser: photos stay on your device and are never uploaded</span>
       </div>
 
       <input

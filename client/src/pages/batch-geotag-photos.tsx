@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SEO_CONFIG, updatePageSEO, injectPageSchema } from "@/lib/seo";
 import { AdsterraLeaderboard, AdsterraNative } from "@/components/adsterra";
+import { MoreTools } from "@/components/more-tools";
 import { EclipseButton } from "@/components/ui/eclipse-button";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -76,7 +77,7 @@ export interface BatchItem {
 export const BATCH_GEOTAG_FAQS = [
   {
     q: "How many photos can I batch geotag at once?",
-    a: "FreeGeoTagger processes all images entirely within your browser's local memory, allowing you to comfortably batch geotag 50 to 100+ photos in a single session depending on your device RAM. Because files are never uploaded to a remote server, processing is instantaneous and 100% private.",
+    a: "FreeGeoTagger processes all images entirely within your browser's local memory, allowing you to comfortably batch geotag 50 to 100+ photos in a single session depending on your device RAM. Because files are never uploaded to a remote server, processing is instantaneous and never uploaded.",
   },
   {
     q: "How does CSV coordinate mapping work?",
@@ -128,7 +129,7 @@ export default function BatchGeotagPhotosPage() {
     injectPageSchema("batch-geotag-webpage", {
       "@context": "https://schema.org",
       "@type": "WebPage",
-      name: "Batch Geotag Photos Online Free – Bulk GPS Image Tagger",
+      name: "Bulk Geotag Photos – Add GPS to Many Photos at Once – Bulk GPS Image Tagger",
       url: "https://freegeotagger.com/batch-geotag-photos",
       description:
         "Batch geotag photos online free in your browser. Add GPS coordinates to multiple images at once, import CSV coordinates, or tag multi-locations privately.",
@@ -579,11 +580,11 @@ export default function BatchGeotagPhotosPage() {
                 Advanced Multi-File Workflow
               </div>
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-display font-extrabold tracking-tight mb-4">
-                Batch Geotag Photos Online Free
+                Bulk Geotag Photos – Add GPS to Many Photos at Once
               </h1>
               <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
                 Add GPS coordinates to multiple photos simultaneously. Assign multi-location group pins,
-                import CSV coordinate spreadsheets, and download organized ZIP archives with 100% client-side
+                import CSV coordinate spreadsheets, and download organized ZIP archives with in-browser
                 privacy.
               </p>
             </div>
@@ -1062,6 +1063,7 @@ export default function BatchGeotagPhotosPage() {
         </section>
 
         {/* Ad Placement: batch-geotag-below-tool (Guarded, CLS protected) */}
+        <MoreTools currentPath="/batch-geotag-photos" />
         <div className="container mx-auto px-4 max-w-5xl my-6">
           <AdsterraLeaderboard />
         </div>
@@ -1252,7 +1254,7 @@ export default function BatchGeotagPhotosPage() {
                 </Link>
 
                 <Link
-                  href="/blog/how-to-bulk-geotag-photos"
+                  href="/batch-geotag-photos"
                   className="p-3 rounded-xl border border-border bg-card hover:border-primary/50 transition-colors block text-center"
                 >
                   <FileText className="h-4 w-4 mx-auto mb-1.5 text-primary" aria-hidden="true" />
