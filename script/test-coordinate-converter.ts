@@ -16,7 +16,6 @@ import assert from "assert";
 import fs from "fs";
 import path from "path";
 import { SEO_CONFIG } from "../client/src/lib/seo";
-import { ADS_CONFIG } from "../client/src/lib/ads-config";
 import {
   decimalToDms,
   dmsToDecimal,
@@ -337,17 +336,9 @@ async function main() {
   // =========================================================================
   console.log("\nGroup 7: Monetization Readiness & Layout Protection");
 
-  runTest("coordinate-converter-below-tool placement is registered in ADS_CONFIG", () => {
-    assert.ok(ADS_CONFIG.placements["coordinate-converter-below-tool"] !== undefined);
-  });
-
-  runTest("coordinate-converter-below-tool desktop min-height is reserved (>= 90px)", () => {
-    const placement = ADS_CONFIG.placements["coordinate-converter-below-tool"];
-    assert.ok(placement.minHeightDesktop >= 90);
-  });
-
-  runTest("AdSlot is placed safely below core tool cards", () => {
-    assert.ok(pageContent.includes('<AdSlot placement="coordinate-converter-below-tool" />'));
+  runTest("Adsterra leaderboard + native placed below core tool", () => {
+    assert.ok(pageContent.includes("<AdsterraLeaderboard />"));
+    assert.ok(pageContent.includes("<AdsterraNative />"));
   });
 
   // =========================================================================

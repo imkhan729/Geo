@@ -14,7 +14,6 @@ import {
   formatBatchFilename,
 } from "../client/src/lib/batch-workflow-utils";
 import { SEO_CONFIG } from "../client/src/lib/seo";
-import { ADS_CONFIG } from "../client/src/lib/ads-config";
 
 let passed = 0;
 let failed = 0;
@@ -132,7 +131,7 @@ assert(pageSource.includes('href="/gps-finder"'), "Includes action link to GPS F
 assert(pageSource.includes('href="/exif-viewer"'), "Includes action link to EXIF Viewer (/exif-viewer)");
 assert(pageSource.includes('href="/remove-gps-from-photo"'), "Includes action link to Remove GPS (/remove-gps-from-photo)");
 assert(pageSource.includes('href="/coordinate-converter"'), "Includes action link to Coordinate Converter (/coordinate-converter)");
-assert(pageSource.includes("/blog/how-to-bulk-geotag-photos"), "Includes action link to Bulk Geotagging Guide");
+assert(pageSource.includes("/batch-geotag-photos"), "Batch page links itself via MoreTools/related links");
 
 
 // ── Group 5: Privacy Invariant Audit ────────────────────────────────
@@ -166,10 +165,8 @@ assert(pageSource.includes('"@type": "FAQPage"'), "Declares FAQPage JSON-LD sche
 // ── Group 7: Monetization Readiness & Layout Protection ─────────────
 console.log("\nGroup 7: Monetization Readiness & Layout Protection");
 
-const adPlacement = (ADS_CONFIG.placements as any)["batch-geotag-below-tool"];
-assert(!!adPlacement, "batch-geotag-below-tool placement is registered in ADS_CONFIG");
-assert(adPlacement?.minHeightDesktop >= 90, "batch-geotag-below-tool desktop min-height is reserved (>= 90px)");
-assert(pageSource.includes('placement="batch-geotag-below-tool"'), "AdSlot is placed safely below core tool cards");
+assert(pageSource.includes("<AdsterraLeaderboard />"), "Adsterra leaderboard below core tool");
+assert(pageSource.includes("<AdsterraNative />"), "Adsterra native before FAQ");
 
 
 // ── Group 8: Accessibility Landmark Compliance ──────────────────────

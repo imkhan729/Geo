@@ -525,6 +525,26 @@ const removeGpsContentHtml = `
 
 <h2>Frequently Asked Questions</h2>
 ${removeGpsFaqs.map((f) => `<h3>${escapeHtml(f.q)}</h3>\n<p>${escapeHtml(f.a)}</p>`).join("\n")}
+
+<h2>How to remove GPS location from photos</h2>
+<ol><li>Add your photo (JPG, PNG, WebP or HEIC, up to 20 MB). It is read in your browser and never uploaded.</li><li>Choose Remove GPS Only to strip just the location, or Strip All Metadata to remove camera and date information too.</li><li>Download the cleaned copy. The tool re-reads the output and verifies no GPS tags remain. Your original is unchanged.</li></ol>
+<p>This tool cleans one photo at a time, so the verification check runs on every file.</p>
+<h2>What gets removed and what stays</h2>
+<p>For JPEG in Remove GPS Only mode, only the GPS section of the EXIF header is cleared; camera, settings, date taken and orientation stay, and pixels are not re-encoded. Strip All Metadata removes the whole EXIF header. PNG and WebP are re-encoded through a canvas, removing all metadata; HEIC is converted to JPG first. Afterwards, <a href="/exif-viewer">check that the location is gone</a>.</p>
+<h2>Why remove location before sharing</h2>
+<p>A geotag is precise to a few metres: home address, routine, a child's school, items listed for sale. New to the concept? Start with <a href="/what-is-geotagging">what geotagging is</a>.</p>
+<h2>Don't assume an app strips it</h2>
+<p>Some apps remove metadata on upload and some keep it, especially for files sent as documents. Check the actual file with <a href="/gps-finder">find where a photo was taken</a>.</p>
+<h2>Remove location on iPhone or Android</h2>
+<p>Full device steps: <a href="/blog/how-to-remove-gps-data-from-photos">remove location on iPhone or Android</a>.</p>
+<h2>How this compares to other GPS removers</h2>
+<table><thead><tr><th></th><th>FreeGeoTagger</th><th>Jimpl</th><th>Geotagr</th></tr></thead><tbody>
+<tr><td>Where processing happens</td><td>In your browser, no upload</td><td>Photo is uploaded to their server</td><td>Check their site</td></tr>
+<tr><td>Several photos at once</td><td>One at a time, verified each time</td><td>Check their site</td><td>Check their site</td></tr>
+<tr><td>Free use</td><td>Free, no account, no daily cap</td><td>Free</td><td>Free plan 10 per day; Pro $9/month</td></tr>
+<tr><td>Also views EXIF</td><td>Yes</td><td>Yes, since 2010</td><td>Check their site</td></tr></tbody></table>
+<p>Competitor facts from December 9, 2026 research. Need a location instead? <a href="/">Add a different location instead</a>.</p>
+
 `.trim();
 
 
@@ -787,6 +807,22 @@ const batchGeotagContentHtml = `
 
 <h2>Frequently Asked Questions</h2>
 ${batchGeotagFaqs.map((f) => `<h3>${escapeHtml(f.q)}</h3>\n<p>${escapeHtml(f.a)}</p>`).join("\n")}
+
+<h2>How to geotag multiple photos at once</h2>
+<ol><li>Add your photos (JPG, PNG, WebP or HEIC), read in your browser and never uploaded.</li><li>Set the location on the map, by address search, by pasting coordinates, or by CSV import with a location per photo. Need to <a href="/coordinate-converter">convert DMS coordinates</a>?</li><li>Apply, check verification, download a ZIP.</li></ol>
+<h2>Same location or different locations</h2>
+<p>Both: one pin for the batch, different pins per selected group, or CSV import (filename, latitude, longitude, optional altitude/description) for per-photo precision, plus a CSV export log.</p>
+<h2>Limits to know before you start</h2>
+<p>No account, no daily cap and no imposed batch-size limit; the ceiling is device memory. HEIC is saved as JPG. Some apps do not read EXIF in PNG or WebP. Afterwards, <a href="/exif-viewer">verify GPS on your files</a>.</p>
+<h2>Who uses batch geotagging</h2>
+<p>Real estate (<a href="/blog/how-to-geotag-photos-for-real-estate">geotagging for real estate</a>), inspections and field reports, business photo sets (<a href="/blog/how-to-geotag-photos-for-google-business-profile">geotag photos for Google Business Profile</a>), travel archives.</p>
+<h2>Batch geotaggers compared</h2>
+<table><thead><tr><th></th><th>FreeGeoTagger</th><th>Geotagr</th><th>GeoTag.world</th><th>GeoImgr</th><th>Geo-Tag-It</th></tr></thead><tbody>
+<tr><td>Free batch use</td><td>Yes, no daily cap</td><td>10 per day free</td><td>Credits</td><td>Free tier</td><td>Free tier</td></tr>
+<tr><td>Paid price</td><td>Free</td><td>Pro $9/month</td><td>$3.99 per 50 credits</td><td>Pro about $9.90/month</td><td>Pro $5/month</td></tr>
+<tr><td>Extras</td><td>ZIP, CSV import, HEIC to JPG</td><td>AI descriptions, Android app</td><td>GPS stamp, checker</td><td>Video, GBP posting, 100 files</td><td>GPX sync, CSV</td></tr></tbody></table>
+<p>Prices from December 9, 2026 research. <a href="/blog/best-free-photo-geotagging-tools">Compare all geotagging tools</a>.</p>
+
 `.trim();
 
 
@@ -984,6 +1020,21 @@ const homeContentHtml = `
 
 <h2>Frequently Asked Questions</h2>
 ${homeFaqs.map((f) => `<h3>${escapeHtml(f.q)}</h3>\n<p>${escapeHtml(f.a)}</p>`).join("\n")}
+
+<h2>More free photo location tools</h2>
+<ul>
+<li><a href="/remove-gps-from-photo">Remove GPS from photos</a></li>
+<li><a href="/batch-geotag-photos">Bulk geotag photos</a></li>
+<li><a href="/exif-viewer">View EXIF data and GPS</a></li>
+<li><a href="/gps-finder">Find where a photo was taken</a></li>
+<li><a href="/coordinate-converter">Convert GPS coordinates</a></li>
+<li><a href="/blog/how-to-geotag-photos-for-google-business-profile">Geotag photos for Google Business Profile</a></li>
+<li><a href="/what-is-geotagging">What is geotagging?</a></li>
+<li><a href="/blog/how-to-add-gps-to-iphone-photos">Geotag iPhone photos (HEIC)</a></li>
+<li><a href="/blog/how-to-geotag-photos-android">Geotag photos on Android</a></li>
+<li><a href="/blog/what-is-exif-gps-metadata">What is EXIF data?</a></li>
+</ul>
+
 `.trim();
 
 const routes: RouteMeta[] = [
@@ -1437,39 +1488,7 @@ function expandBlogExtras(jsx: string) {
     if (tag === "KeyTakeaways") {
       const items = extras.takeaways.map((t) => `<li>${escapeHtml(t)}</li>`).join("\n");
       return `<aside class="key-takeaways">\n<h2>Key takeaways</h2>\n<ul>\n${items}\n</ul>\n</aside>
-<h2>How to remove GPS location from photos</h2>
-<ol><li>Add your photo (JPG, PNG, WebP or HEIC, up to 20 MB). It is read in your browser and never uploaded.</li><li>Choose Remove GPS Only to strip just the location, or Strip All Metadata to remove camera and date information too.</li><li>Download the cleaned copy. The tool re-reads the output and verifies no GPS tags remain. Your original is unchanged.</li></ol>
-<p>This tool cleans one photo at a time, so the verification check runs on every file.</p>
-<h2>What gets removed and what stays</h2>
-<p>For JPEG in Remove GPS Only mode, only the GPS section of the EXIF header is cleared; camera, settings, date taken and orientation stay, and pixels are not re-encoded. Strip All Metadata removes the whole EXIF header. PNG and WebP are re-encoded through a canvas, removing all metadata; HEIC is converted to JPG first. Afterwards, <a href="/exif-viewer">check that the location is gone</a>.</p>
-<h2>Why remove location before sharing</h2>
-<p>A geotag is precise to a few metres: home address, routine, a child's school, items listed for sale. New to the concept? Start with <a href="/what-is-geotagging">what geotagging is</a>.</p>
-<h2>Don't assume an app strips it</h2>
-<p>Some apps remove metadata on upload and some keep it, especially for files sent as documents. Check the actual file with <a href="/gps-finder">find where a photo was taken</a>.</p>
-<h2>Remove location on iPhone or Android</h2>
-<p>Full device steps: <a href="/blog/how-to-remove-gps-data-from-photos">remove location on iPhone or Android</a>.</p>
-<h2>How this compares to other GPS removers</h2>
-<table><thead><tr><th></th><th>FreeGeoTagger</th><th>Jimpl</th><th>Geotagr</th></tr></thead><tbody>
-<tr><td>Where processing happens</td><td>In your browser, no upload</td><td>Photo is uploaded to their server</td><td>Check their site</td></tr>
-<tr><td>Several photos at once</td><td>One at a time, verified each time</td><td>Check their site</td><td>Check their site</td></tr>
-<tr><td>Free use</td><td>Free, no account, no daily cap</td><td>Free</td><td>Free plan 10 per day; Pro $9/month</td></tr>
-<tr><td>Also views EXIF</td><td>Yes</td><td>Yes, since 2010</td><td>Check their site</td></tr></tbody></table>
-<p>Competitor facts from December 9, 2026 research. Need a location instead? <a href="/">Add a different location instead</a>.</p>
 
-<h2>How to geotag multiple photos at once</h2>
-<ol><li>Add your photos (JPG, PNG, WebP or HEIC), read in your browser and never uploaded.</li><li>Set the location on the map, by address search, by pasting coordinates, or by CSV import with a location per photo. Need to <a href="/coordinate-converter">convert DMS coordinates</a>?</li><li>Apply, check verification, download a ZIP.</li></ol>
-<h2>Same location or different locations</h2>
-<p>Both: one pin for the batch, different pins per selected group, or CSV import (filename, latitude, longitude, optional altitude/description) for per-photo precision, plus a CSV export log.</p>
-<h2>Limits to know before you start</h2>
-<p>No account, no daily cap and no imposed batch-size limit; the ceiling is device memory. HEIC is saved as JPG. Some apps do not read EXIF in PNG or WebP. Afterwards, <a href="/exif-viewer">verify GPS on your files</a>.</p>
-<h2>Who uses batch geotagging</h2>
-<p>Real estate (<a href="/blog/how-to-geotag-photos-for-real-estate">geotagging for real estate</a>), inspections and field reports, business photo sets (<a href="/blog/how-to-geotag-photos-for-google-business-profile">geotag photos for Google Business Profile</a>), travel archives.</p>
-<h2>Batch geotaggers compared</h2>
-<table><thead><tr><th></th><th>FreeGeoTagger</th><th>Geotagr</th><th>GeoTag.world</th><th>GeoImgr</th><th>Geo-Tag-It</th></tr></thead><tbody>
-<tr><td>Free batch use</td><td>Yes, no daily cap</td><td>10 per day free</td><td>Credits</td><td>Free tier</td><td>Free tier</td></tr>
-<tr><td>Paid price</td><td>Free</td><td>Pro $9/month</td><td>$3.99 per 50 credits</td><td>Pro about $9.90/month</td><td>Pro $5/month</td></tr>
-<tr><td>Extras</td><td>ZIP, CSV import, HEIC to JPG</td><td>AI descriptions, Android app</td><td>GPS stamp, checker</td><td>Video, GBP posting, 100 files</td><td>GPX sync, CSV</td></tr></tbody></table>
-<p>Prices from December 9, 2026 research. <a href="/blog/best-free-photo-geotagging-tools">Compare all geotagging tools</a>.</p>
 `;
     }
 

@@ -205,7 +205,7 @@ export default function Home() {
       description: "Add GPS location data to photos instantly — free, private and browser-based. No uploads, no account, no daily cap. Up to 20 MB per photo.",
       inLanguage: "en-US",
       isPartOf: { "@type": "WebSite", name: "FreeGeoTagger", url: "https://freegeotagger.com" },
-      dateModified: "2026-09-11",
+      dateModified: "2026-12-09",
       breadcrumb: {
         "@type": "BreadcrumbList",
         itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: "https://freegeotagger.com/" }],

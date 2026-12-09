@@ -149,7 +149,7 @@ async function runTests() {
 
   // 7. Canonical Routes Coverage
   console.log("\n-- Canonical Routes Coverage (21/21) --");
-  assert(CANONICAL_ROUTES.length === 21, "Exactly 21 canonical routes defined");
+  assert(CANONICAL_ROUTES.length === 22, "Exactly 22 canonical routes defined");
   let allRoutesValid = true;
   for (const route of CANONICAL_ROUTES) {
     const fullUrl = `https://${INDEXNOW_HOST}${route === "/" ? "/" : route}`;
@@ -158,7 +158,7 @@ async function runTests() {
       console.error(`Failed validation on route: ${fullUrl}`);
     }
   }
-  assert(allRoutesValid, "All 21 canonical site routes pass URL validation");
+  assert(allRoutesValid, "All 22 canonical site routes pass URL validation");
 
   // 8. Git change path mapper
   console.log("\n-- Git Changed Files Mapper --");
@@ -166,7 +166,7 @@ async function runTests() {
     "client/src/pages/home.tsx",
     "client/src/pages/gps-finder.tsx",
     "client/src/pages/exif-viewer.tsx",
-    "client/src/pages/blog/how-to-bulk-geotag-photos.tsx",
+    "client/src/pages/what-is-geotagging.tsx",
     "README.md", // Should be ignored (not a page)
     "package.json", // Should be ignored
   ];
@@ -175,7 +175,7 @@ async function runTests() {
     mappedUrls.includes("https://freegeotagger.com/") &&
       mappedUrls.includes("https://freegeotagger.com/gps-finder") &&
       mappedUrls.includes("https://freegeotagger.com/exif-viewer") &&
-      mappedUrls.includes("https://freegeotagger.com/blog/how-to-bulk-geotag-photos") &&
+      mappedUrls.includes("https://freegeotagger.com/what-is-geotagging") &&
       mappedUrls.length === 4,
     "mapChangedFilesToUrls correctly maps source files to canonical URLs and ignores non-page files"
   );

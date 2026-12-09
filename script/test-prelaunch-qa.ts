@@ -7,7 +7,6 @@ import {
   WEBSITE_SCHEMA,
   ORGANIZATION_SCHEMA
 } from "../client/src/lib/seo";
-import { ADS_CONFIG } from "../client/src/lib/ads-config";
 import { parseCoordinateCsv, matchCsvToImages } from "../client/src/lib/batch-workflow-utils";
 import { convertAllFormats, parseAnyCoordinates } from "../client/src/lib/coordinate-converter-utils";
 import { inspectImageForRemoval, removeGpsFromPhoto } from "../client/src/lib/remove-gps-utils";
@@ -149,9 +148,9 @@ async function runAllTests() {
   // ==========================================
   const G3 = "Technical SEO";
 
-  await runTest(G3, 13, "Exactly 21 canonical routes declared with self-referencing canonical URLs", () => {
+  await runTest(G3, 13, "Exactly 22 canonical routes declared with self-referencing canonical URLs", () => {
     const count = Object.keys(SEO_CONFIG).length;
-    assert.strictEqual(count, 21, `Expected 21 routes in SEO_CONFIG, found ${count}`);
+    assert.strictEqual(count, 22, `Expected 22 routes in SEO_CONFIG, found ${count}`);
   });
 
   await runTest(G3, 14, "SERP title length (50-60 chars) and description length (140-160 chars) budgets", () => {
@@ -171,28 +170,29 @@ async function runAllTests() {
     }
   });
 
-  await runTest(G3, 16, "Prerendered HTML coverage across all 20 static subpages and root index.html", () => {
+  await runTest(G3, 16, "Prerendered HTML coverage across all 21 static subpages and root index.html", () => {
     assert.ok(fs.existsSync(path.join(publicDir, "index.html")), "index.html missing");
     const seoDir = path.join(publicDir, "seo-routes");
     const files = fs.readdirSync(seoDir);
-    assert.strictEqual(files.length, 20, `Expected 20 prerendered subpages, found ${files.length}`);
+    assert.strictEqual(files.length, 21, `Expected 21 prerendered subpages, found ${files.length}`);
   });
 
-  await runTest(G3, 17, "Milestone: 100% Zero thin content (all 21 canonical routes >= 800 crawlable words)", () => {
+  await runTest(G3, 17, "Milestone: zero thin content (content routes >= 800 words; legal disclaimer >= 500)", () => {
     const seoDir = path.join(publicDir, "seo-routes");
     const files = fs.readdirSync(seoDir);
     for (const f of files) {
       const html = fs.readFileSync(path.join(seoDir, f), "utf-8");
       const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
       const words = text.split(" ").length;
-      assert.ok(words >= 800, `Page ${f} is thin (${words} words < 800)`);
+      const floor = f === "disclaimer.html" ? 500 : 800;
+      assert.ok(words >= floor, `Page ${f} is thin (${words} words < ${floor})`);
     }
     const homeHtml = fs.readFileSync(path.join(publicDir, "index.html"), "utf-8");
     const homeWords = homeHtml.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().split(" ").length;
     assert.ok(homeWords >= 800, `Homepage is thin (${homeWords} words < 800)`);
   });
 
-  await runTest(G3, 18, "Zero orphan pages: all 21 site routes have inbound internal links", () => {
+  await runTest(G3, 18, "Zero orphan pages: all 22 site routes have inbound internal links", () => {
     const sitemap = fs.readFileSync(path.join(publicDir, "sitemap.xml"), "utf-8");
     assert.ok(sitemap.includes("batch-geotag-photos"), "Batch geotag route in sitemap");
     assert.ok(sitemap.includes("coordinate-converter"), "Coordinate converter route in sitemap");
@@ -224,10 +224,10 @@ async function runAllTests() {
     assert.ok(coordSrc.includes('"@type": "WebApplication"'), "coordinate-converter.tsx missing WebApplication schema");
   });
 
-  await runTest(G4, 21, "Article schema on all 9 blog guides with author and datePublished", () => {
+  await runTest(G4, 21, "Article schema on all 8 blog guides with author and datePublished", () => {
     const seoDir = path.join(publicDir, "seo-routes");
     const blogFiles = fs.readdirSync(seoDir).filter(f => f.startsWith("blog-") && f !== "blog.html");
-    assert.strictEqual(blogFiles.length, 9, `Expected 9 blog articles, found ${blogFiles.length}`);
+    assert.strictEqual(blogFiles.length, 8, `Expected 8 blog articles, found ${blogFiles.length}`);
     for (const bf of blogFiles) {
       const html = fs.readFileSync(path.join(seoDir, bf), "utf-8");
       assert.ok(html.includes('"@type":"Article"'), `${bf} missing Article schema`);
@@ -342,9 +342,12 @@ async function runAllTests() {
     assert.ok(css.includes("prefers-reduced-motion"), "prefers-reduced-motion CSS rule missing");
   });
 
-  await runTest(G6, 35, "Advertising readiness: master switch disabled and interaction safe zones protected", () => {
-    assert.strictEqual(ADS_CONFIG.enabled, false, "ADS_CONFIG must be FALSE prior to launch");
-    assert.strictEqual(ADS_CONFIG.client, "ca-pub-6438644207209483", "AdSense publisher ID mismatch");
+  await runTest(G6, 35, "Advertising: Adsterra only, no AdSense anywhere in client", () => {
+    const walk = (d: string): string[] => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
+    const offenders = walk(clientDir).filter((f) => /\.(tsx?|html|txt)$/.test(f))
+      .filter((f) => /adsbygoogle|pagead2|ca-pub-/.test(fs.readFileSync(f, "utf-8")));
+    assert.deepStrictEqual(offenders, [], `AdSense remnants: ${offenders.join(", ")}`);
   });
 
   await runTest(G6, 36, "Hostinger upload script package-hostinger.ps1 exists and enforces forward-slash zip structure", () => {

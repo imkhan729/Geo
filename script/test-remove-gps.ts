@@ -16,7 +16,6 @@ import assert from "assert";
 import fs from "fs";
 import path from "path";
 import { SEO_CONFIG } from "../client/src/lib/seo";
-import { ADS_CONFIG } from "../client/src/lib/ads-config";
 import piexif from "piexifjs";
 
 let passed = 0;
@@ -255,26 +254,18 @@ async function main() {
 
   console.log("\nGroup 6: Monetization Readiness & Layout Protection");
   {
-    const placement = ADS_CONFIG.placements["remove-gps-below-tool"];
-
-    runTest("remove-gps-below-tool placement is registered in ADS_CONFIG", () => {
-      assert.ok(placement, "remove-gps-below-tool must exist in ADS_CONFIG.placements");
-    });
-
-    runTest("remove-gps-below-tool desktop min-height is reserved (>= 90px)", () => {
-      assert.ok(placement.minHeightDesktop >= 90);
-    });
-
-    runTest("remove-gps-below-tool mobile min-height is reserved (>= 50px)", () => {
-      assert.ok(placement.minHeightMobile >= 50);
+    runTest("Adsterra leaderboard + native present", () => {
+      const c = fs.readFileSync(path.resolve("client/src/pages/remove-gps-from-photo.tsx"), "utf8");
+      assert.ok(c.includes("<AdsterraLeaderboard />"));
+      assert.ok(c.includes("<AdsterraNative />"));
     });
 
     const pageContent = fs.readFileSync(path.resolve("client/src/pages/remove-gps-from-photo.tsx"), "utf8");
 
-    runTest("AdSlot is placed safely below core tool interaction zone", () => {
+    runTest("Adsterra leaderboard is placed below core tool interaction zone", () => {
       const toolIdx = pageContent.indexOf("handleProcessRemoval");
-      const adIdx = pageContent.indexOf('placement="remove-gps-below-tool"');
-      assert.ok(toolIdx < adIdx, "AdSlot must appear after core tool interaction code");
+      const adIdx = pageContent.indexOf("<AdsterraLeaderboard />");
+      assert.ok(toolIdx < adIdx, "Leaderboard must appear after core tool interaction code");
     });
   }
 

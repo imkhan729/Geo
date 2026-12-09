@@ -27,10 +27,11 @@ export const CANONICAL_ROUTES = [
   "/blog/what-is-exif-gps-metadata",
   "/blog/how-to-remove-gps-data-from-photos",
   "/blog/how-to-fix-wrong-gps-location-on-photos",
-  "/blog/how-to-bulk-geotag-photos",
+  "/what-is-geotagging",
   "/privacy",
   "/terms",
   "/cookies",
+  "/disclaimer",
   "/about",
   "/contact",
 ] as const;
@@ -163,7 +164,8 @@ export function mapChangedFilesToUrls(filePaths: string[], host = INDEXNOW_HOST)
     "client/src/pages/blog/what-is-exif-gps-metadata.tsx": "/blog/what-is-exif-gps-metadata",
     "client/src/pages/blog/how-to-remove-gps-data-from-photos.tsx": "/blog/how-to-remove-gps-data-from-photos",
     "client/src/pages/blog/how-to-fix-wrong-gps-location-on-photos.tsx": "/blog/how-to-fix-wrong-gps-location-on-photos",
-    "client/src/pages/blog/how-to-bulk-geotag-photos.tsx": "/blog/how-to-bulk-geotag-photos",
+    "client/src/pages/what-is-geotagging.tsx": "/what-is-geotagging",
+    "client/src/pages/disclaimer.tsx": "/disclaimer",
   };
 
   for (const rawFile of filePaths) {

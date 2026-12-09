@@ -26,7 +26,6 @@ import {
   ExifData
 } from "../client/src/lib/exif-utils";
 import { SEO_CONFIG } from "../client/src/lib/seo";
-import { ADS_CONFIG } from "../client/src/lib/ads-config";
 
 let passed = 0;
 let failed = 0;
@@ -197,18 +196,8 @@ async function runTests() {
 
   // ── Test Group 7: Monetization & Ad Placement Safety ──
   console.log("\nGroup 7: Monetization Readiness & Layout Protection");
-  assert(
-    ADS_CONFIG.placements["exif-viewer-below-tool"] !== undefined,
-    "exif-viewer-below-tool placement is registered in ADS_CONFIG"
-  );
-  assert(
-    ADS_CONFIG.placements["exif-viewer-below-tool"].minHeightDesktop >= 90,
-    "exif-viewer-below-tool desktop min-height is reserved (>= 90px)"
-  );
-  assert(
-    pageSource.includes('placement="exif-viewer-below-tool"'),
-    "AdSlot is placed safely below core tool interaction zone"
-  );
+  assert(pageSource.includes("<AdsterraLeaderboard />"), "Adsterra leaderboard below tool");
+  assert(pageSource.includes("<AdsterraNative />"), "Adsterra native before FAQ");
 
   console.log("\n========================================");
   console.log(`Phase 17 EXIF Viewer Results: ${passed} passed, ${failed} failed`);

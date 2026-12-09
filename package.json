@@ -21,7 +21,8 @@
     "test:coordinate-converter": "tsx script/test-coordinate-converter.ts",
     "test:batch-geotag": "tsx script/test-batch-geotag.ts",
     "test:qa": "tsx script/test-prelaunch-qa.ts",
-    "test:live": "tsx script/test-postlaunch-live.ts"
+    "test:live": "tsx script/test-postlaunch-live.ts",
+    "test:dist": "node script/verify-dist.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
