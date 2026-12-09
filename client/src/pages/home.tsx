@@ -70,18 +70,13 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { HOME_SEO_CONFIG, updatePageSEO, injectPageSchema } from "@/lib/seo";
 import {
-  trackUploadOpened,
-  trackFileAccepted,
-  trackExistingGpsDetected,
+  trackFilesAdded,
+  trackGeotagComplete,
+  trackDownloadZip,
+  trackDownloadFile,
+  trackToolError,
+  formatsOf,
   trackMapLocationSelected,
-  trackProcessingStarted,
-  trackProcessingCompleted,
-  trackVerificationPassed,
-  trackVerificationFailed,
-  trackDownloadCompleted,
-  trackBatchDownloadCompleted,
-  trackParsingError,
-  trackWritingError,
 } from "@/lib/analytics";
 
 export const HOME_FAQS = [
@@ -262,7 +257,8 @@ export default function Home() {
   }, []);
 
   const processFiles = useCallback(async (incomingFiles: File[]) => {
-    trackUploadOpened();
+    trackFilesAdded("home", incomingFiles);
+    let parseFailures = 0;
     const newItems: ImageFile[] = [];
 
     for (const file of incomingFiles) {
@@ -277,10 +273,6 @@ export default function Home() {
         const dataUrl = await readFileAsDataUrl(previewFile);
         const existingGps = await extractExistingGps(dataUrl);
 
-        trackFileAccepted({ count: 1, format: ext });
-        if (existingGps) {
-          trackExistingGpsDetected({ format: ext });
-        }
 
         newItems.push({
           id: generateId(),
@@ -294,10 +286,11 @@ export default function Home() {
         });
       } catch (err) {
         console.error(`Failed to load ${file.name}:`, err);
-        trackParsingError({ format: ext, error_category: "decode_error" });
+        parseFailures++;
       }
     }
 
+    trackToolError("home", "unsupported_format", parseFailures);
     if (newItems.length > 0) {
       setImages((prev) => {
         const nextList = [...prev, ...newItems];
@@ -344,9 +337,6 @@ export default function Home() {
     if (images.length === 0) return;
     setIsWritingExif(true);
 
-    const startTime = performance.now();
-    const mode = images.length > 1 ? "batch" : "single";
-    trackProcessingStarted({ mode, count: images.length });
 
     const geotag: GeotagData = {
       latitude,
@@ -374,14 +364,8 @@ export default function Home() {
           prev.map((img, idx) => (idx === i ? { ...img, status: "success" } : img))
         );
         successCount++;
-        if (verification?.coordinatesVerified) {
-          trackVerificationPassed({ format: ext });
-        } else if (verification) {
-          trackVerificationFailed({ reason_category: "coordinate_mismatch" });
-        }
       } catch (err: any) {
         console.error(`Error geotagging ${item.name}:`, err);
-        trackWritingError({ format: ext, error_category: "exif_write_failed" });
         setImages((prev) =>
           prev.map((img, idx) => (idx === i ? { ...img, status: "error", error: err?.message || "Unable to add GPS metadata to this image." } : img))
         );
@@ -391,13 +375,13 @@ export default function Home() {
     setProcessedBlobs(newMap);
     setIsWritingExif(false);
 
-    const durationMs = performance.now() - startTime;
-    trackProcessingCompleted({
-      mode,
-      count: images.length,
-      duration_ms: durationMs,
+    trackGeotagComplete({
+      tool: "home",
+      file_count: images.length,
       success_count: successCount,
+      formats: formatsOf(images),
     });
+    trackToolError("home", "exif_write_fail", images.length - successCount);
 
     toast({
       title: successCount === images.length ? "GPS Metadata Applied" : "Some Photos Could Not Be Tagged",
@@ -413,9 +397,6 @@ export default function Home() {
     setIsProcessing(true);
     setProcessedCount(0);
 
-    const startTime = performance.now();
-    const mode = images.length > 1 ? "batch" : "single";
-    trackProcessingStarted({ mode, count: images.length });
 
     const geotag: GeotagData = {
       latitude,
@@ -442,11 +423,6 @@ export default function Home() {
           const result = await addGeotagAndVerify(item.file, geotag);
           blobToUse = result.blob;
           newMap.set(item.id, { blob: result.blob, verification: result.verification });
-          if (result.verification?.coordinatesVerified) {
-            trackVerificationPassed({ format: ext });
-          } else if (result.verification) {
-            trackVerificationFailed({ reason_category: "coordinate_mismatch" });
-          }
         }
 
         filesToZip.push({ name: item.name, blob: blobToUse });
@@ -456,7 +432,6 @@ export default function Home() {
         successCount++;
       } catch (err: any) {
         console.error(`Error processing ${item.name}:`, err);
-        trackWritingError({ format: ext, error_category: "exif_write_failed" });
         setImages((prev) =>
           prev.map((img, idx) => (idx === i ? { ...img, status: "error", error: err?.message || "Unable to add GPS metadata to this image." } : img))
         );
@@ -467,27 +442,24 @@ export default function Home() {
 
     setProcessedBlobs(newMap);
 
-    const durationMs = performance.now() - startTime;
-    trackProcessingCompleted({
-      mode,
-      count: images.length,
-      duration_ms: durationMs,
+    trackGeotagComplete({
+      tool: "home",
+      file_count: images.length,
       success_count: successCount,
+      formats: formatsOf(images),
     });
+    trackToolError("home", "exif_write_fail", images.length - successCount);
 
     if (filesToZip.length === 1) {
       await downloadGeotaggedImage(filesToZip[0].blob, filesToZip[0].name);
-      trackDownloadCompleted({
-        format: filesToZip[0].name.split(".").pop()?.toLowerCase() || "unknown",
-        count: 1,
-      });
+      trackDownloadFile("home", filesToZip[0].name.split(".").pop() || "unknown");
       toast({
         title: "Photo Downloaded",
         description: `Saved ${filesToZip[0].name} with verified GPS coordinates.`,
       });
     } else if (filesToZip.length > 1) {
       await downloadAsZip(filesToZip);
-      trackBatchDownloadCompleted({ count: filesToZip.length });
+      trackDownloadZip("home", filesToZip.length);
       toast({
         title: "ZIP Downloaded",
         description: `Downloaded ${filesToZip.length} geotagged photos in a ZIP archive.`,
@@ -519,22 +491,17 @@ export default function Home() {
         setImages((prev) =>
           prev.map((img) => (img.id === image.id ? { ...img, status: "success" } : img))
         );
-        if (res.verification?.coordinatesVerified) {
-          trackVerificationPassed({ format: ext });
-        } else if (res.verification) {
-          trackVerificationFailed({ reason_category: "coordinate_mismatch" });
-        }
       }
 
       await downloadGeotaggedImage(blob, image.name);
-      trackDownloadCompleted({ format: ext, count: 1 });
+      trackDownloadFile("home", ext);
       toast({
         title: "Photo Downloaded",
         description: `Saved ${image.name} with verified GPS metadata.`,
       });
     } catch (err: any) {
       console.error(err);
-      trackWritingError({ format: ext, error_category: "download_failed" });
+      trackToolError("home", "exif_write_fail", 1);
       toast({
         title: "Download Failed",
         description: `Could not save ${image.name}: ${err.message || err}`,

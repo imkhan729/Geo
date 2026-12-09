@@ -23,6 +23,7 @@ import {
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { AdsterraLeaderboard, AdsterraNative } from "@/components/adsterra";
+import { trackFilesAdded, trackRemoveGpsComplete, trackDownloadFile, trackToolError, formatsOf } from "@/lib/analytics";
 import { MoreTools } from "@/components/more-tools";
 import {
   inspectImageForRemoval,
@@ -155,13 +156,15 @@ export default function RemoveGpsFromPhoto() {
   }, []);
 
   const handleFileSelect = async (selectedFile: File) => {
+    trackFilesAdded("remove_gps", [selectedFile]);
     setError(null);
     setResult(null);
     if (previewUrl) URL.revokeObjectURL(previewUrl);
 
     // Validate size (20MB limit)
     if (selectedFile.size > 20 * 1024 * 1024) {
-      setError("File size exceeds 20MB limit. Please choose a smaller image.");
+      trackToolError("remove_gps", "file_too_large", 1);
+      setError("This photo is over 20 MB, so it was skipped. Please choose a smaller image.");
       return;
     }
 
@@ -196,7 +199,9 @@ export default function RemoveGpsFromPhoto() {
     try {
       const res = await removeGpsFromPhoto(file, mode);
       setResult(res);
+      trackRemoveGpsComplete({ file_count: 1, success_count: 1, formats: formatsOf([file]) });
     } catch (err) {
+      trackToolError("remove_gps", "exif_write_fail", 1);
       setError(err instanceof Error ? err.message : "Failed to remove GPS metadata.");
     } finally {
       setProcessing(false);
@@ -538,6 +543,7 @@ export default function RemoveGpsFromPhoto() {
                           <a
                             href={result.cleanUrl}
                             download={result.cleanFilename}
+                            onClick={() => trackDownloadFile("remove_gps", "jpg")}
                             className="flex items-center gap-2 px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm rounded-lg transition-all shadow-md hover:shadow-lg w-full sm:w-auto justify-center"
                           >
                             <Download className="w-4 h-4" />

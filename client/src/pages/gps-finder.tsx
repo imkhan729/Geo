@@ -23,7 +23,6 @@ import { MapSkeleton } from "@/components/tool/map-skeleton";
 import { useToast } from "@/hooks/use-toast";
 import { updatePageSEO, SEO_CONFIG, injectPageSchema } from "@/lib/seo";
 import {
-  trackGpsFinderUsed,
   trackUnsupportedFormat,
   trackParsingError,
   trackEvent,
@@ -206,7 +205,8 @@ export default function GpsFinder() {
         meta,
       });
 
-      trackGpsFinderUsed({
+      trackEvent("exif_view", {
+        tool: "finder",
         has_gps: !!(meta.hasGps && meta.gps),
         format: ext.toLowerCase(),
       });

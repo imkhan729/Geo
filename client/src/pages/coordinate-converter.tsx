@@ -36,6 +36,7 @@ import {
 } from "lucide-react";
 import { SEO_CONFIG, injectPageSchema } from "@/lib/seo";
 import { AdsterraLeaderboard, AdsterraNative } from "@/components/adsterra";
+import { trackEvent } from "@/lib/analytics";
 import { MoreTools } from "@/components/more-tools";
 import {
   decimalToDms,
@@ -836,6 +837,7 @@ export default function CoordinateConverter() {
                       href={`/?lat=${lat}&lng=${lng}`}
                       className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md font-semibold text-sm bg-primary text-primary-foreground hover:bg-primary/90 transition-all shadow-sm shrink-0 w-full sm:w-auto"
                       data-testid="cta-geotag-photo-btn"
+                      onClick={() => trackEvent("internal_link_click", { link_id: "home_tool", placement: "result_state" })}
                     >
                       Geotag Photos with Coordinates
                       <ArrowRight className="w-4 h-4" />

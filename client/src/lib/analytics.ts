@@ -105,12 +105,30 @@ export function sanitizeAnalyticsParams(
   return sanitized;
 }
 
-/** Report a virtual pageview after a client-side route change. */
+// ─── Loop prevention: circuit breaker + dedupe ─────────────────────────────
+// The old per-file events produced ~41 events/session. Every event now goes
+// through trackEvent(), capped at 40 per page view, with optional dedupe keys
+// so StrictMode/re-mounts and per-file loops cannot double-fire.
+const MAX_EVENTS_PER_PAGE = 40;
+let sentThisPage = 0;
+const sentKeys = new Set<string>();
+
+/** Report a pageview once per route (initial load included; gtag config has
+ *  send_page_view:false). Coordinates in the URL are never sent to GA. */
 export function trackPageView(path: string) {
+  sentThisPage = 0;
+  sentKeys.clear();
+  let pageLocation = path;
+  try {
+    const url = new URL(path, window.location.origin);
+    url.searchParams.delete("lat");
+    url.searchParams.delete("lng");
+    pageLocation = url.toString();
+  } catch { /* keep path as-is */ }
   getGtag()?.("event", "page_view", {
-    page_path: path,
+    page_path: path.split("?")[0],
     page_title: typeof document !== "undefined" ? document.title : "",
-    page_location: typeof window !== "undefined" ? window.location.href : "",
+    page_location: pageLocation,
   });
 }
 
@@ -118,15 +136,78 @@ export function trackPageView(path: string) {
  * Report a custom GA4 event with automatic privacy sanitization.
  * No-op when analytics has not loaded (e.g. ad-blocker or consent denied).
  */
-export function trackEvent(name: string, params?: Record<string, unknown>) {
+export function trackEvent(name: string, params?: Record<string, unknown>, dedupeKey?: string) {
+  if (dedupeKey) {
+    if (sentKeys.has(dedupeKey)) return;
+    sentKeys.add(dedupeKey);
+  }
+  if (sentThisPage >= MAX_EVENTS_PER_PAGE) return;
+  sentThisPage++;
   const safeParams = sanitizeAnalyticsParams(params);
   getGtag()?.("event", name, safeParams);
+}
+
+export const formatsOf = (files: Array<{ name: string }>) =>
+  Array.from(new Set(files.map((f) => (f.name.split(".").pop() || "x").toLowerCase()))).sort().join(",");
+
+export const sizeBucket = (files: Array<{ size: number }>) => {
+  const mb = files.reduce((sum, f) => sum + f.size, 0) / 1e6;
+  return mb < 10 ? "0-10" : mb < 50 ? "10-50" : mb < 200 ? "50-200" : "200+";
+};
+
+/** Once per add action (drop or pick), never per file. */
+export function trackFilesAdded(tool: string, files: File[]) {
+  if (!files.length) return;
+  trackEvent("files_added", {
+    tool, file_count: files.length, formats: formatsOf(files), size_bucket: sizeBucket(files),
+  });
+  if (files.length >= 20) trackEvent("batch_large", { tool, file_count: files.length });
+}
+
+/** Once per batch, after all files settle. Key event in GA4. */
+export function trackGeotagComplete(params: {
+  tool: string; file_count: number; success_count: number; formats: string; location_method?: string;
+}) {
+  trackEvent("geotag_complete", {
+    tool: params.tool,
+    file_count: params.file_count,
+    success_count: params.success_count,
+    fail_count: params.file_count - params.success_count,
+    formats: params.formats,
+    location_method: params.location_method || "unknown",
+  });
+}
+
+/** Once per removal. Key event in GA4. */
+export function trackRemoveGpsComplete(params: {
+  file_count: number; success_count: number; formats: string;
+}) {
+  trackEvent("remove_gps_complete", {
+    file_count: params.file_count,
+    success_count: params.success_count,
+    fail_count: params.file_count - params.success_count,
+    formats: params.formats,
+  });
+}
+
+export function trackDownloadZip(tool: string, fileCount: number) {
+  trackEvent("download_zip", { tool, file_count: fileCount });
+}
+
+export function trackDownloadFile(tool: string, formatOut: string) {
+  trackEvent("download_file", { tool, format_out: formatOut.toLowerCase() });
+}
+
+/** Once per error type per batch (caller aggregates affected_count). */
+export function trackToolError(tool: string, errorType: string, affectedCount: number) {
+  if (affectedCount <= 0) return;
+  trackEvent("tool_error", { tool, error_type: errorType, affected_count: affectedCount });
 }
 
 // ─── TOOL FUNNEL EVENTS (Zero PII / Zero Coordinates) ───────────────
 
 export function trackUploadOpened() {
-  trackEvent("upload_opened");
+  trackEvent("upload_opened", undefined, "upload_opened");
 }
 
 export function trackFileAccepted(params: { count: number; format: string }) {
@@ -147,13 +228,13 @@ export function trackMapLocationSelected(params: {
 }) {
   trackEvent("map_location_selected", {
     selection_method: params.method,
-  });
+  }, `map_location_selected:${params.method}`);
 }
 
 export function trackManualCoordinatesEntered(params: { format: "dd" | "dms" }) {
   trackEvent("manual_coordinates_entered", {
     coord_format: params.format,
-  });
+  }, `manual_coordinates_entered:${params.format}`);
 }
 
 export function trackProcessingStarted(params: {

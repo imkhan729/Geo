@@ -3,6 +3,7 @@ import { Link } from "wouter";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SEO_CONFIG, updatePageSEO, injectPageSchema } from "@/lib/seo";
+import { trackFilesAdded, trackGeotagComplete, trackDownloadZip, trackToolError, formatsOf } from "@/lib/analytics";
 import { AdsterraLeaderboard, AdsterraNative } from "@/components/adsterra";
 import { MoreTools } from "@/components/more-tools";
 import { EclipseButton } from "@/components/ui/eclipse-button";
@@ -211,6 +212,7 @@ export default function BatchGeotagPhotosPage() {
   const handleAddPhotos = useCallback(
     async (files: FileList | File[]) => {
       const incoming = Array.from(files);
+      trackFilesAdded("batch", incoming);
       const newItems: BatchItem[] = [];
 
       for (const file of incoming) {
@@ -507,11 +509,21 @@ export default function BatchGeotagPhotosPage() {
       document.body.removeChild(link);
       setTimeout(() => URL.revokeObjectURL(downloadUrl), 5000);
 
+      const successCount = updatedItems.filter((i) => i.status === "success").length;
+      trackGeotagComplete({
+        tool: "batch",
+        file_count: readyItems.length,
+        success_count: successCount,
+        formats: formatsOf(readyItems),
+      });
+      trackToolError("batch", "exif_write_fail", readyItems.length - successCount);
+      trackDownloadZip("batch", successCount);
       toast({
         title: "Batch Geotag Complete",
         description: `Successfully packaged ${completed} geotagged photo${completed > 1 ? "s" : ""} into ZIP.`,
       });
     } catch (err) {
+      trackToolError("batch", "zip_fail", 1);
       console.error("ZIP creation failed:", err);
       toast({
         title: "Processing Failed",

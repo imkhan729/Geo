@@ -210,7 +210,7 @@ export default function ExifViewer() {
         hasExif: result.hasExif,
       });
 
-      trackEvent("tool_used", { tool: "exif_viewer", has_exif: result.hasExif, has_gps: result.hasGps });
+      trackEvent("exif_view", { tool: "viewer", has_gps: result.hasGps });
 
       if (result.hasExif) {
         toast({
