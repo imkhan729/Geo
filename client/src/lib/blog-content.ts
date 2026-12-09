@@ -248,6 +248,14 @@ export const BLOG_EXTRAS: Record<string, BlogExtras> = {
         a: "Usually not. Platforms commonly strip or rewrite metadata when they process and resize uploads, so do not assume your coordinates survive. Keep your geotagged originals.",
       },
       {
+        q: "Are my photos uploaded?",
+        a: "No. Geotagging runs in your browser; your photos never leave your device. The site uses analytics and ads, which may set cookies — see the privacy policy.",
+      },
+      {
+        q: "Why are HEIC files saved as JPG?",
+        a: "Many apps still cannot open HEIC. The tool converts to JPG in your browser and writes the GPS into the JPG. Your original HEIC file is unchanged.",
+      },
+      {
         q: "Is it risky to fake photo locations?",
         a: "Yes. Misrepresenting where your business operates conflicts with Google's guidelines and can affect your profile. Only tag photos with locations where you genuinely took them.",
       },

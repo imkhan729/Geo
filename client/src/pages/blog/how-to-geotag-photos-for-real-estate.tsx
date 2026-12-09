@@ -22,7 +22,7 @@ export default function BlogRealEstate() {
       "@type": "Article",
       headline: "How to Geotag Photos for Real Estate Listings",
       description:
-        "Learn how to add GPS coordinates to real estate listing photos to improve MLS accuracy, boost SEO, and give buyers better property context.",
+        "Add GPS coordinates to real estate listing photos in bulk, keep property libraries consistent and easy to sort — free, in your browser.",
       datePublished: "2026-03-28",
       dateModified: "2026-03-28",
       author: AUTHOR_SCHEMA,
@@ -77,7 +77,7 @@ export default function BlogRealEstate() {
               How to Geotag Real Estate Photos
             </h1>
             <p className="text-muted-foreground text-lg leading-relaxed mb-5">
-              Add GPS coordinates to property listing photos to improve MLS accuracy, strengthen local SEO, and give buyers precise location context — free, in seconds, no software needed.
+              Add GPS coordinates to property listing photos in bulk and keep your library consistent and easy to sort — free, in your browser, no software needed.
             </p>
             <div className="flex items-center gap-4 text-xs text-muted-foreground border-t border-b border-border py-3">
               <span className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" /> March 28, 2026</span>
@@ -194,7 +194,7 @@ export default function BlogRealEstate() {
             <h2>Conclusion</h2>
 
             <p>
-              Geotagging real estate photos is a fast, free, and high-leverage action that improves local SEO, MLS accuracy, and buyer confidence. With <Link href="/">FreeGeoTagger</Link>, the entire workflow takes under a minute — add a location, download, upload to your platforms.
+              Geotagging real estate photos is a fast, free way to keep listing libraries accurate and consistent. With <Link href="/">FreeGeoTagger</Link>, the entire workflow takes under a minute — add a location, download, upload to your platforms.
             </p>
 
             <p>

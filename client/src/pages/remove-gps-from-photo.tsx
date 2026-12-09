@@ -543,6 +543,10 @@ export default function RemoveGpsFromPhoto() {
                             <Download className="w-4 h-4" />
                             Download Clean Photo
                           </a>
+                          <p className="text-sm text-muted-foreground">
+                            Make sure it's gone: <a href="/exif-viewer" className="text-primary underline-offset-2 hover:underline">Open the EXIF viewer</a>
+                            {" "}· Need a location instead? <a href="/" className="text-primary underline-offset-2 hover:underline">Geotag photos</a>
+                          </p>
                         </div>
                       </div>
                     )}
@@ -746,7 +750,39 @@ export default function RemoveGpsFromPhoto() {
               </p>
             </div>
 
-            <AdsterraNative />
+            
+          <article className="prose prose-neutral dark:prose-invert max-w-none prose-headings:font-display prose-a:text-primary mt-12">
+            <p className="text-sm text-muted-foreground">Runs in your browser · Photos never uploaded · Up to 20 MB per photo · HEIC saved as JPG · Updated December 9, 2026</p>
+            <h2>How to remove GPS location from photos</h2>
+            <ol>
+              <li>Add your photo above (JPG, PNG, WebP or HEIC, up to 20 MB). It is read in your browser and never uploaded.</li>
+              <li>Choose <strong>Remove GPS Only</strong> to strip just the location, or <strong>Strip All Metadata</strong> to remove camera and date information too.</li>
+              <li>Download the cleaned copy. The tool re-reads the output file and verifies no GPS tags remain before offering the download. Your original file is unchanged.</li>
+            </ol>
+            <p>This tool cleans one photo at a time. That is deliberate for now: it lets the verification check run on every file. If you need location stripped from many photos at once, tell us via the Pro waitlist on our Google Business Profile guide.</p>
+            <h2>What gets removed and what stays</h2>
+            <p>For JPEG files in <strong>Remove GPS Only</strong> mode, only the GPS section of the EXIF header is cleared — coordinates, altitude and satellite timestamps go, while camera make and model, settings, date taken and orientation stay, and the pixel data is not re-encoded. In <strong>Strip All Metadata</strong> mode the whole EXIF header is removed. PNG and WebP files are re-encoded through a canvas, which removes all metadata; HEIC photos are converted to JPG in your browser first, so the cleaned download is a JPG. Afterwards you can <Link href="/exif-viewer">check that the location is gone</Link> in the EXIF viewer.</p>
+            <h2>Why remove location before sharing</h2>
+            <p>A geotag is precise to a few metres. Photos taken at home can reveal your address; a set of photos can reveal a routine or a child's school; items photographed for sale listings can reveal where the item — and you — live. Removing GPS before posting, selling or sending is the simplest protection. New to the concept? Start with <Link href="/what-is-geotagging">what geotagging is</Link>.</p>
+            <h2>Don't assume an app strips it</h2>
+            <p>Some apps remove metadata when you post, and some keep it — especially when a file is sent as a document or through a cloud-drive link rather than as a compressed photo. Behaviour differs by app and changes over time, so check the actual file you are about to share with the <Link href="/gps-finder">find where a photo was taken</Link> tool instead of assuming.</p>
+            <h2>Remove location on iPhone or Android</h2>
+            <p>On iPhone, you can turn off camera location in Settings → Privacy &amp; Security → Location Services → Camera, and strip location from existing photos before sharing. On Android, camera location permissions live under Settings → Apps → Camera → Permissions. Full steps: <Link href="/blog/how-to-remove-gps-data-from-photos">remove location on iPhone or Android</Link>.</p>
+            <h2>How this compares to other GPS removers</h2>
+            <table>
+              <thead><tr><th></th><th>FreeGeoTagger</th><th>Jimpl</th><th>Geotagr</th></tr></thead>
+              <tbody>
+                <tr><td>Where processing happens</td><td>In your browser, no upload</td><td>Photo is uploaded to their server</td><td>Not stated here — check their site</td></tr>
+                <tr><td>Remove GPS from several photos at once</td><td>One photo at a time, verified each time</td><td>Check their site</td><td>Check their site</td></tr>
+                <tr><td>Free use</td><td>Free, no account, no daily cap</td><td>Free</td><td>Free plan 10 per day; Pro $9/month</td></tr>
+                <tr><td>Also views EXIF</td><td>Yes, in our EXIF viewer</td><td>Yes, its core product since 2010</td><td>Check their site</td></tr>
+              </tbody>
+            </table>
+            <p className="text-sm text-muted-foreground">Competitor facts from our December 9, 2026 research; prices change, so check before relying on them.</p>
+            <p>Need a location instead of removing one? <Link href="/">Add a different location instead</Link> with the free geotagger.</p>
+          </article>
+
+          <AdsterraNative />
           {/* 6-Item FAQ Section */}
             <div className="space-y-4 pt-6 border-t border-border">
               <h3 className="text-xl font-bold text-foreground">Frequently Asked Questions</h3>

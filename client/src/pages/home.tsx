@@ -705,6 +705,16 @@ export default function Home() {
                         onDownloadAll={processAndDownloadAll}
                         onClearAll={clearAll}
                       />
+                      {images.some((img) => img.status === "success") && (
+                        <p className="text-sm text-muted-foreground">
+                          Check the GPS in your files:{" "}
+                          <a href="/exif-viewer" className="text-primary underline-offset-2 hover:underline">View EXIF data</a>
+                          {images.length === 1 && (
+                            <> · More photos? <a href="/batch-geotag-photos" className="text-primary underline-offset-2 hover:underline">Bulk geotag photos</a></>
+                          )}
+                          {" "}· Sharing online? <a href="/remove-gps-from-photo" className="text-primary underline-offset-2 hover:underline">Remove GPS location</a> instead
+                        </p>
+                      )}
                     </div>
 
                     {/* Right Column: Interactive Leaflet Map */}

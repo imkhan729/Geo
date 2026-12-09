@@ -96,6 +96,18 @@ export const BATCH_GEOTAG_FAQS = [
     a: "We support JPEG (.jpg, .jpeg), PNG, WebP, and Apple HEIC (.heic) files. HEIC photos from iPhones are automatically converted to universally compatible standard JPEG images before GPS tags are embedded.",
   },
   {
+    q: "Is there a daily limit or do I need an account?",
+    a: "No account and no daily cap. The practical limit is your device's memory, because processing happens locally in your browser.",
+  },
+  {
+    q: "Can I use a GPX track or CSV?",
+    a: "CSV import is built in: upload a spreadsheet of filenames and coordinates and each photo gets its own location. GPX track sync is not available yet — it is on the Pro waitlist roadmap.",
+  },
+  {
+    q: "Why are HEIC files saved as JPG?",
+    a: "Many apps still cannot open HEIC. Converting to JPG in your browser, with the GPS written in, makes the result readable everywhere. Your original HEIC file is unchanged.",
+  },
+  {
     q: "Does bulk geotagging compress or degrade photo quality?",
     a: "For JPEG images, FreeGeoTagger performs direct lossless binary EXIF header injection, preserving 100% of the original pixel data, sensor sharpness, and camera settings. For PNG and WebP, lossless canvas re-encoding is applied.",
   },
@@ -640,7 +652,7 @@ export default function BatchGeotagPhotosPage() {
                     <Upload className="h-8 w-8 text-primary/70 mb-2" aria-hidden="true" />
                     <p className="text-sm font-medium text-foreground">Click or drag photos here</p>
                     <p className="text-xs text-muted-foreground mt-1">
-                      Processes locally in RAM. No file size or batch limits.
+                      Processes locally in your browser. No account, no daily cap; very large batches depend on device memory.
                     </p>
                   </div>
                 </CardContent>
@@ -1025,6 +1037,11 @@ export default function BatchGeotagPhotosPage() {
                             className="min-h-[44px] shrink-0"
                           />
                         </div>
+                        {taggedCount > 0 && (
+                          <p className="text-sm text-muted-foreground">
+                            <a href="/exif-viewer" className="text-primary underline-offset-2 hover:underline">Verify GPS on your files</a> in the EXIF viewer.
+                          </p>
+                        )}
 
                         {/* Progress Bar */}
                         {isProcessing && (
@@ -1264,7 +1281,37 @@ export default function BatchGeotagPhotosPage() {
               </div>
             </div>
 
-            <AdsterraNative />
+            
+          <article className="prose prose-neutral dark:prose-invert max-w-none prose-headings:font-display prose-a:text-primary mt-12">
+            <p className="text-sm text-muted-foreground">Runs in your browser · Photos never uploaded · Batch + ZIP · CSV import included · HEIC saved as JPG · Updated December 9, 2026</p>
+            <h2>How to geotag multiple photos at once</h2>
+            <ol>
+              <li>Add your photos (JPG, PNG, WebP or HEIC). They are read in your browser and never uploaded.</li>
+              <li>Set the location: click the map, search for an address, paste coordinates, or import a CSV spreadsheet with a location per photo. Need to <Link href="/coordinate-converter">convert DMS coordinates</Link> first?</li>
+              <li>Apply, check the verification result for each file, and download everything as a ZIP.</li>
+            </ol>
+            <p>Group photos by location before you start: one batch per location is faster than correcting mistakes afterwards. Because processing is local, batch speed depends on your own device rather than an upload connection.</p>
+            <h2>Same location or different locations</h2>
+            <p>Both. Apply one pin to the whole batch, select subsets with checkboxes and give each group a different pin, or use CSV import (filename, latitude, longitude, optional altitude and description) for a precise location per photo. You can also export a CSV log of the coordinates written.</p>
+            <h2>Limits to know before you start</h2>
+            <p>There is no account, no daily cap and no imposed batch-size limit in the code — the practical ceiling is your device's memory, since every photo is processed locally. Batches of 50 to 100+ photos are comfortable on a typical laptop; very large archives are best split into groups. HEIC photos are saved as JPG with the GPS included. Some apps do not read EXIF in PNG or WebP files, so if a destination ignores your coordinates, export JPG. After downloading, <Link href="/exif-viewer">verify GPS on your files</Link> in the EXIF viewer.</p>
+            <h2>Who uses batch geotagging</h2>
+            <p>Real estate photographers keeping listing libraries consistent (<Link href="/blog/how-to-geotag-photos-for-real-estate">geotagging for real estate</Link>), inspection and field-report teams, businesses organising job-site photo sets (<Link href="/blog/how-to-geotag-photos-for-google-business-profile">geotag photos for Google Business Profile</Link>), and travellers fixing a whole trip's worth of camera photos at once.</p>
+            <h2>Batch geotaggers compared</h2>
+            <table>
+              <thead><tr><th></th><th>FreeGeoTagger</th><th>Geotagr</th><th>GeoTag.world</th><th>GeoImgr</th><th>Geo-Tag-It</th></tr></thead>
+              <tbody>
+                <tr><td>Free batch use</td><td>Yes, no daily cap</td><td>10 per day free</td><td>Credits</td><td>Free tier</td><td>Free tier</td></tr>
+                <tr><td>Paid price</td><td>Free</td><td>Pro $9/month</td><td>$3.99 per 50 credits</td><td>Pro about $9.90/month</td><td>Pro $5/month</td></tr>
+                <tr><td>Processing</td><td>In browser, no upload</td><td>Check their site</td><td>In browser</td><td>Check their site</td><td>Check their site</td></tr>
+                <tr><td>Extras</td><td>ZIP, CSV import, HEIC to JPG</td><td>AI descriptions, Android app</td><td>GPS stamp, checker</td><td>Video, GBP posting, 100 files</td><td>GPX sync, CSV</td></tr>
+              </tbody>
+            </table>
+            <p className="text-sm text-muted-foreground">Prices from our December 9, 2026 competitor research; check before relying on them. Full comparison: <Link href="/blog/best-free-photo-geotagging-tools">compare all geotagging tools</Link>.</p>
+            <p>Shooting on iPhone? See how to <Link href="/blog/how-to-add-gps-to-iphone-photos">geotag iPhone (HEIC) photos</Link>.</p>
+          </article>
+
+          <AdsterraNative />
           {/* FAQ Accordion Section */}
             <div className="space-y-4 pt-6 border-t border-border">
               <div className="flex items-center gap-2">
