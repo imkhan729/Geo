@@ -4,6 +4,7 @@ import { trackPageView, initWebVitalsMonitoring } from "@/lib/analytics";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { ThemeProvider } from "@/components/theme-provider";
+import { AdsterraPopunder } from "@/components/adsterra";
 
 const CookieConsent = lazy(() =>
   import("@/components/cookie-consent").then((m) => ({ default: m.CookieConsent }))
@@ -75,6 +76,7 @@ function Router() {
   return (
     <Suspense fallback={null}>
       <ScrollToTop />
+      <AdsterraPopunder />
       <AnalyticsPageViews />
       <Switch>
         <Route path="/" component={Home} />

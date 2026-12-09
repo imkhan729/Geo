@@ -23,6 +23,20 @@ ErrorDocument 404 /404.html
   RewriteCond %{REQUEST_URI} (.+)/+$
   RewriteRule ^ %1 [R=301,L]
 
+
+  # Legacy / audit-alias URLs: 301 to the canonical owner page (one URL per
+  # search intent). Must run before the SEO route rewrites below.
+  RewriteRule ^remove-gps/?$ https://%{HTTP_HOST}/remove-gps-from-photo [R=301,L]
+  RewriteRule ^gps-photo-finder/?$ https://%{HTTP_HOST}/gps-finder [R=301,L]
+  RewriteRule ^blog/bulk-geotag-photos-online/?$ https://%{HTTP_HOST}/batch-geotag-photos [R=301,L]
+  RewriteRule ^blog/how-to-bulk-geotag-photos/?$ https://%{HTTP_HOST}/batch-geotag-photos [R=301,L]
+  RewriteRule ^blog/remove-gps-location-from-photos/?$ https://%{HTTP_HOST}/blog/how-to-remove-gps-data-from-photos [R=301,L]
+  RewriteRule ^blog/best-free-geotagging-tools-2026/?$ https://%{HTTP_HOST}/blog/best-free-photo-geotagging-tools [R=301,L]
+  RewriteRule ^blog/geotag-photos-for-real-estate-listings/?$ https://%{HTTP_HOST}/blog/how-to-geotag-photos-for-real-estate [R=301,L]
+  RewriteRule ^blog/how-to-add-gps-to-android-photos/?$ https://%{HTTP_HOST}/blog/how-to-geotag-photos-android [R=301,L]
+  RewriteRule ^blog/geotag-photos-for-google-business-profile/?$ https://%{HTTP_HOST}/blog/how-to-geotag-photos-for-google-business-profile [R=301,L]
+  RewriteRule ^blog/fix-wrong-gps-location-in-photos/?$ https://%{HTTP_HOST}/blog/how-to-fix-wrong-gps-location-on-photos [R=301,L]
+
   # Static SEO route pages for crawlers and direct requests.
   RewriteRule ^gps-finder/?$ /seo-routes/gps-finder.html [L]
   RewriteRule ^exif-viewer/?$ /seo-routes/exif-viewer.html [L]
@@ -30,6 +44,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^coordinate-converter/?$ /seo-routes/coordinate-converter.html [L]
   RewriteRule ^batch-geotag-photos/?$ /seo-routes/batch-geotag-photos.html [L]
   RewriteRule ^blog/?$ /seo-routes/blog.html [L]
+  RewriteRule ^what-is-geotagging/?$ /seo-routes/what-is-geotagging.html [L]
   RewriteRule ^blog/best-free-photo-geotagging-tools/?$ /seo-routes/blog-best-free-photo-geotagging-tools.html [L]
   RewriteRule ^blog/how-to-add-gps-to-iphone-photos/?$ /seo-routes/blog-how-to-add-gps-to-iphone-photos.html [L]
   RewriteRule ^blog/how-to-geotag-photos-android/?$ /seo-routes/blog-how-to-geotag-photos-android.html [L]
@@ -38,7 +53,6 @@ ErrorDocument 404 /404.html
   RewriteRule ^blog/what-is-exif-gps-metadata/?$ /seo-routes/blog-what-is-exif-gps-metadata.html [L]
   RewriteRule ^blog/how-to-remove-gps-data-from-photos/?$ /seo-routes/blog-how-to-remove-gps-data-from-photos.html [L]
   RewriteRule ^blog/how-to-fix-wrong-gps-location-on-photos/?$ /seo-routes/blog-how-to-fix-wrong-gps-location-on-photos.html [L]
-  RewriteRule ^blog/how-to-bulk-geotag-photos/?$ /seo-routes/blog-how-to-bulk-geotag-photos.html [L]
   RewriteRule ^privacy/?$ /seo-routes/privacy.html [L]
   RewriteRule ^terms/?$ /seo-routes/terms.html [L]
   RewriteRule ^cookies/?$ /seo-routes/cookies.html [L]
@@ -87,7 +101,10 @@ ErrorDocument 404 /404.html
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "geolocation=(self), camera=(), microphone=()"
   Header always set X-XSS-Protection "1; mode=block"
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://pagead2.googlesyndication.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://*.tile.openstreetmap.org https://unpkg.com https://www.google-analytics.com https://*.doubleclick.net https://pagead2.googlesyndication.com; connect-src 'self' https://nominatim.openstreetmap.org https://www.google-analytics.com https://analytics.google.com https://*.doubleclick.net https://pagead2.googlesyndication.com; frame-src 'self' https://googleads.g.doubleclick.net https://tpc.googlesyndication.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';"
+  # CSP: script/frame/img/connect allow https: because Adsterra serving hosts
+  # rotate and an allowlist silently breaks ads (the old Google-only policy
+  # blocked every Adsterra unit). Other directives stay strict.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https:; frame-src 'self' https:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self' mailto:;"
 
   <FilesMatch "\.(?:css|js|mjs|webp|png|jpe?g|svg|woff2)$">
     Header set Cache-Control "public, max-age=31536000, immutable"

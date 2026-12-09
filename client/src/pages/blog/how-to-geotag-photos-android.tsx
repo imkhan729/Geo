@@ -4,7 +4,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { updatePageSEO, injectPageSchema, AUTHOR_SCHEMA, SEO_CONFIG } from "@/lib/seo";
 import { KeyTakeaways, BlogFigure, BlogFaq, useBlogFaqSchema } from "@/components/blog-extras";
-import { AdsterraRectangle } from "@/components/adsterra";
+import { AdsterraRectangle, AdsterraNative } from "@/components/adsterra";
 import { Calendar, Clock, MapPin, ArrowRight } from "lucide-react";
 import { trackArticleToToolClick } from "@/lib/analytics";
 import { EclipseButton } from "@/components/ui/eclipse-button";
@@ -223,6 +223,7 @@ export default function BlogAndroid() {
 
           {/* Adsterra 300x250 — end of article */}
           <AdsterraRectangle />
+          <AdsterraNative />
 
           {/* Related posts */}
           <div className="mt-12 border-t border-border pt-10">

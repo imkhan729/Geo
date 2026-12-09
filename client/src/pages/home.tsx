@@ -42,7 +42,6 @@ import { FileQueue } from "@/components/tool/file-queue";
 import { CoordinatePanel } from "@/components/tool/coordinate-panel";
 import { MapSkeleton } from "@/components/tool/map-skeleton";
 import { BatchActions } from "@/components/tool/batch-actions";
-import { AdSlot } from "@/components/ad-slot";
 import { AdsterraLeaderboard, AdsterraNative } from "@/components/adsterra";
 
 const ToolComparisonTable = lazy(() =>
@@ -755,7 +754,6 @@ export default function Home() {
 
         {/* Pre-allocated ad slot area (Phase 16 - Inactive by default) */}
         <div className="container mx-auto px-4 max-w-5xl">
-          <AdSlot placement="homepage-below-tool" format="horizontal" />
         </div>
 
         {/* Adsterra leaderboard (728×90 desktop / 300×250 mobile) — below the tool */}
@@ -990,7 +988,6 @@ export default function Home() {
 
         {/* Pre-allocated ad slot area (Phase 16 - Inactive by default) */}
         <div className="container mx-auto px-4 max-w-5xl">
-          <AdSlot placement="homepage-mid-content" format="horizontal" />
         </div>
 
         {/* ─── SECTION 6: GEOTAGGING VS GPS FINDER ────────────────── */}
@@ -1217,7 +1214,6 @@ export default function Home() {
 
         {/* Pre-allocated ad slot area (Phase 16 - Inactive by default) */}
         <div className="container mx-auto px-4 max-w-4xl">
-          <AdSlot placement="homepage-bottom" format="horizontal" />
         </div>
 
         {/* Adsterra native banner (4:1) — before FAQ */}

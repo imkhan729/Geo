@@ -22,7 +22,7 @@ import {
 } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { AdSlot } from "@/components/ad-slot";
+import { AdsterraLeaderboard, AdsterraNative } from "@/components/adsterra";
 import {
   inspectImageForRemoval,
   removeGpsFromPhoto,
@@ -642,7 +642,7 @@ export default function RemoveGpsFromPhoto() {
 
           {/* Monetization Slot Strictly Below Core Tool Interface */}
           <div className="mt-10 max-w-4xl mx-auto">
-            <AdSlot placement="remove-gps-below-tool" />
+            <AdsterraLeaderboard />
           </div>
         </section>
 
@@ -744,7 +744,8 @@ export default function RemoveGpsFromPhoto() {
               </p>
             </div>
 
-            {/* 6-Item FAQ Section */}
+            <AdsterraNative />
+          {/* 6-Item FAQ Section */}
             <div className="space-y-4 pt-6 border-t border-border">
               <h3 className="text-xl font-bold text-foreground">Frequently Asked Questions</h3>
               <div className="space-y-3 not-prose">

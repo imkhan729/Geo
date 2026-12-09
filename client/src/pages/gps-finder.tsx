@@ -28,7 +28,7 @@ import {
   trackParsingError,
   trackEvent,
 } from "@/lib/analytics";
-import { AdSlot } from "@/components/ad-slot";
+import { AdsterraLeaderboard, AdsterraNative } from "@/components/adsterra";
 
 const LazyLeafletMap = React.lazy(() => import("@/components/tool/leaflet-map"));
 
@@ -667,7 +667,7 @@ export default function GpsFinder() {
 
       {/* Pre-allocated ad slot area (Phase 16 - Inactive by default) */}
       <div className="container mx-auto px-4 max-w-5xl">
-        <AdSlot placement="gps-finder-below-tool" format="horizontal" />
+        <AdsterraLeaderboard />
       </div>
 
       {/* What is GPS Finder Section */}
@@ -1039,7 +1039,8 @@ export default function GpsFinder() {
         </div>
       </section>
 
-      {/* FAQ Section */}
+      <AdsterraNative />
+          {/* FAQ Section */}
       <section id="gps-finder-faq" className="py-16">
         <div className="container mx-auto px-4 max-w-6xl">
           <div className="max-w-3xl mx-auto">

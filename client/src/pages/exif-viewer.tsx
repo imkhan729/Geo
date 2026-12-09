@@ -25,7 +25,7 @@ import { MapSkeleton } from "@/components/tool/map-skeleton";
 import { useToast } from "@/hooks/use-toast";
 import { updatePageSEO, SEO_CONFIG, injectPageSchema } from "@/lib/seo";
 import { trackEvent } from "@/lib/analytics";
-import { AdSlot } from "@/components/ad-slot";
+import { AdsterraLeaderboard, AdsterraNative } from "@/components/adsterra";
 
 const LazyLeafletMap = React.lazy(() => import("@/components/tool/leaflet-map"));
 
@@ -881,7 +881,7 @@ export default function ExifViewer() {
 
         {/* AdSlot Placement: Safely below the core tool */}
         <div className="container mx-auto px-4 max-w-4xl my-8">
-          <AdSlot placement="exif-viewer-below-tool" />
+          <AdsterraLeaderboard />
         </div>
 
         {/* Educational Content Section (SEO & Value) */}
@@ -965,6 +965,7 @@ export default function ExifViewer() {
             </p>
           </article>
 
+          <AdsterraNative />
           {/* FAQ Accordion */}
           <div className="mt-12 pt-8 border-t border-border">
             <h2 className="text-2xl font-display font-bold mb-6 text-foreground text-center">

@@ -3,7 +3,7 @@ import { Link } from "wouter";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SEO_CONFIG, updatePageSEO, injectPageSchema } from "@/lib/seo";
-import { AdSlot } from "@/components/ad-slot";
+import { AdsterraLeaderboard, AdsterraNative } from "@/components/adsterra";
 import { EclipseButton } from "@/components/ui/eclipse-button";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -1063,7 +1063,7 @@ export default function BatchGeotagPhotosPage() {
 
         {/* Ad Placement: batch-geotag-below-tool (Guarded, CLS protected) */}
         <div className="container mx-auto px-4 max-w-5xl my-6">
-          <AdSlot placement="batch-geotag-below-tool" format="horizontal" />
+          <AdsterraLeaderboard />
         </div>
 
         {/* Educational Content Section (1,000+ words) */}
@@ -1262,7 +1262,8 @@ export default function BatchGeotagPhotosPage() {
               </div>
             </div>
 
-            {/* FAQ Accordion Section */}
+            <AdsterraNative />
+          {/* FAQ Accordion Section */}
             <div className="space-y-4 pt-6 border-t border-border">
               <div className="flex items-center gap-2">
                 <HelpCircle className="h-5 w-5 text-primary" aria-hidden="true" />

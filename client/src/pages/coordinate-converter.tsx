@@ -35,7 +35,7 @@ import {
   Navigation,
 } from "lucide-react";
 import { SEO_CONFIG, injectPageSchema } from "@/lib/seo";
-import { AdSlot } from "@/components/ad-slot";
+import { AdsterraLeaderboard, AdsterraNative } from "@/components/adsterra";
 import {
   decimalToDms,
   dmsToDecimal,
@@ -987,7 +987,7 @@ export default function CoordinateConverter() {
 
           {/* Reserved Monetization Placement (CLS Protected) */}
           <div className="mt-10">
-            <AdSlot placement="coordinate-converter-below-tool" />
+            <AdsterraLeaderboard />
           </div>
         </div>
 
@@ -1215,7 +1215,8 @@ export default function CoordinateConverter() {
               </div>
             </article>
 
-            {/* 6-Item FAQ Accordion */}
+            <AdsterraNative />
+          {/* 6-Item FAQ Accordion */}
             <div className="mt-16 pt-12 border-t">
               <div className="flex items-center gap-2 mb-6">
                 <HelpCircle className="w-5 h-5 text-primary" />

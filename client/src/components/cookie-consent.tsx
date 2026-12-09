@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import { Cookie } from "lucide-react";
 
-const STORAGE_KEY = "fgt-cookie-consent";
+import { CONSENT_STORAGE_KEY as STORAGE_KEY, CONSENT_CHANGE_EVENT } from "@/lib/consent";
 
 type Consent = "accepted" | "declined";
 
@@ -38,6 +38,7 @@ export function CookieConsent() {
       /* ignore write failure */
     }
     updateConsentMode(consent);
+    window.dispatchEvent(new Event(CONSENT_CHANGE_EVENT));
     setVisible(false);
   };
 
