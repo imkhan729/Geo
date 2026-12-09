@@ -20,14 +20,6 @@ Sitemap: https://freegeotagger.com/sitemap.xml
 User-agent: Googlebot
 Allow: /
 
-User-agent: Mediapartners-Google
-Allow: /
-Allow: /ads.txt
-
-User-agent: Google-Display-Ads-Bot
-Allow: /
-Allow: /ads.txt
-
 User-agent: Bingbot
 Allow: /
 
