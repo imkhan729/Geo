@@ -1,0 +1,3 @@
+# freegeotagger.com serves advertising via Adsterra tags placed directly on
+# the site. There are no authorized resellers and no other ad network is
+# authorized to sell this site's inventory.

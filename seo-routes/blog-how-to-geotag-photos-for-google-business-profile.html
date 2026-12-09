@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+
+  <!-- Progressive enhancement: mark that JS is active before the body paints, so the
+       prerendered SEO fallback is hidden from real users (no content flash / layout shift).
+       The fallback stays in the raw HTML for crawlers; React renders the real UI on top. -->
+  <script>document.documentElement.className += ' js';</script>
+  <style>
+    /* Reserve viewport height so React mounting into #root causes no layout shift (CLS). */
+    #root { min-height: 100vh; }
+    /* Hide the crawlable prerendered content once JS runs; React replaces #root on mount. */
+    .js #static-seo-content { display: none !important; }
+  </style>
+
+  <title>Geotag Photos for Google Business Profile: What Works</title>
+  <meta name="description" content="What geotagging can and can't do for a Google Business Profile, plus a free way to add GPS to business photos in bulk. Honest guide, no ranking promises." />
+  <meta name="keywords" content="geotag photos google business profile, add gps to google business photos, google maps photo geotagging, local seo photo metadata, geotag business photos free, gbp photo optimization" />
+  <meta name="author" content="FreeGeoTagger" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="rating" content="general" />
+  <meta name="revisit-after" content="7 days" />
+  <meta name="msvalidate.01" content="E0D90E8F27DE42939B95E0528659FECA" />
+
+  <link rel="canonical" href="https://freegeotagger.com/blog/how-to-geotag-photos-for-google-business-profile" />
+
+  <!-- Google Consent Mode v2 defaults (must run before ad/analytics scripts) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'wait_for_update': 500
+    });
+    // Apply a previously saved choice immediately so returning visitors aren't re-gated.
+    try {
+      if (localStorage.getItem('fgt-cookie-consent') === 'accepted') {
+        gtag('consent', 'update', {
+          'ad_storage': 'granted',
+          'ad_user_data': 'granted',
+          'ad_personalization': 'granted',
+          'analytics_storage': 'granted'
+        });
+      }
+    } catch (e) { /* localStorage unavailable */ }
+  </script>
+
+  <!-- Google tag (gtag.js) — Google Analytics 4. Loaded after the consent defaults above so
+       measurement respects Consent Mode v2. dataLayer/gtag are already defined by that block. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BWMMC6PP63"></script>
+  <script>
+    gtag('js', new Date());
+    // Sends the page_view for the initial load. Because this is a SPA, subsequent
+    // client-side route changes send their own page_view (client/src/lib/analytics.ts).
+    gtag('config', 'G-BWMMC6PP63', { send_page_view: false }); // SPA sends page_view per route (lib/analytics.ts)
+  </script>
+
+  <!-- Open Graph -->
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Geotag Photos for Google Business Profile: What Works" />
+  <meta property="og:description" content="What geotagging can and can't do for a Google Business Profile, plus a free way to add GPS to business photos in bulk. Honest guide, no ranking promises." />
+  <meta property="og:url" content="https://freegeotagger.com/blog/how-to-geotag-photos-for-google-business-profile" />
+  <meta property="og:site_name" content="FreeGeoTagger" />
+  <meta property="og:image" content="https://freegeotagger.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="FreeGeoTagger – Free browser-based photo geotagging tool" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@freegeotagger" />
+  <meta name="twitter:creator" content="@freegeotagger" />
+  <meta name="twitter:title" content="Geotag Photos for Google Business Profile: What Works" />
+  <meta name="twitter:description" content="What geotagging can and can't do for a Google Business Profile, plus a free way to add GPS to business photos in bulk. Honest guide, no ranking promises." />
+  <meta name="twitter:image" content="https://freegeotagger.com/og-image.png" />
+  <meta name="twitter:image:alt" content="FreeGeoTagger – Free browser-based photo geotagging tool" />
+
+  <!-- PWA / App -->
+  <meta name="application-name" content="FreeGeoTagger" />
+  <meta name="apple-mobile-web-app-title" content="FreeGeoTagger" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#2D6A4F" />
+  <meta name="msapplication-TileColor" content="#2D6A4F" />
+
+  <!-- Icons -->
+  <link rel="icon" type="image/png" href="/favicon.png?v=2" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+
+  <!-- DNS prefetch for map tiles -->
+  <link rel="dns-prefetch" href="https://tile.openstreetmap.org" />
+  <link rel="dns-prefetch" href="https://nominatim.openstreetmap.org" />
+
+  <!-- Structured Data: SoftwareApplication -->
+  <!-- Structured Data: WebPage -->
+  <!-- Structured Data: Organization -->
+  <!-- Structured Data: HowTo -->
+  <!-- Structured Data: WebSite (Site name and Google Search discovery) -->
+  <script type="module" crossorigin src="/assets/index-Cx_-ZDOk.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BJD70tmI.css">
+  <script type="application/ld+json" data-schema="static-blog-how-to-geotag-photos-for-google-business-profile.html-0">{"@context":"https://schema.org","@type":"Article","headline":"Geotagging Photos for Google Business Profile","name":"Geotagging Photos for Google Business Profile","url":"https://freegeotagger.com/blog/how-to-geotag-photos-for-google-business-profile","description":"What geotagging can and can't do for a Google Business Profile, plus a free way to add GPS to business photos in bulk. Honest guide, no ranking promises.","image":{"@type":"ImageObject","url":"https://freegeotagger.com/screenshots/geotag-tool-upload.jpg","width":1200,"height":733,"caption":"The FreeGeoTagger upload step. Files are read in the browser — nothing is uploaded to a server."},"datePublished":"2026-04-01","dateModified":"2026-12-09","author":{"@type":"Person","name":"Jimmy Dickinson","url":"https://freegeotagger.com/about"},"publisher":{"@type":"Organization","name":"FreeGeoTagger","url":"https://freegeotagger.com","logo":{"@type":"ImageObject","url":"https://freegeotagger.com/favicon.png","width":289,"height":289}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://freegeotagger.com/blog/how-to-geotag-photos-for-google-business-profile"},"inLanguage":"en-US","isPartOf":{"@type":"WebSite","name":"FreeGeoTagger","url":"https://freegeotagger.com"},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".key-takeaways","h1"]},"abstract":"Geotagging business photos before upload adds a consistent, accurate location signal to your own image library. Google has stated that photo EXIF data is not a direct local ranking factor, so treat geotagging as accuracy and record-keeping rather than a ranking trick. Use your real business coordinates. Fabricating locations to appear in areas you do not serve risks your profile. The durable local SEO wins remain a complete profile, correct categories, genuine reviews and real photos of your actual premises."}</script>
+  <script type="application/ld+json" data-schema="static-blog-how-to-geotag-photos-for-google-business-profile.html-1">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freegeotagger.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://freegeotagger.com/blog"},{"@type":"ListItem","position":3,"name":"Geotagging Photos for Google Business Profile","item":"https://freegeotagger.com/blog/how-to-geotag-photos-for-google-business-profile"}]}</script>
+  <script type="application/ld+json" data-schema="static-blog-how-to-geotag-photos-for-google-business-profile.html-2">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does geotagging photos help Google Business Profile rankings?","acceptedAnswer":{"@type":"Answer","text":"Not directly. Google has indicated that photo EXIF data is not a local ranking factor, and uploads are typically re-encoded. Geotag for accurate records and consistency, not as a ranking shortcut."}},{"@type":"Question","name":"Should I still geotag business photos?","acceptedAnswer":{"@type":"Answer","text":"Yes, for your own library. Coordinate-tagged masters let you prove where a photo was taken, organise images by location across multiple sites, and keep consistent metadata wherever you publish them."}},{"@type":"Question","name":"Does Google keep the EXIF data I upload?","acceptedAnswer":{"@type":"Answer","text":"Usually not. Platforms commonly strip or rewrite metadata when they process and resize uploads, so do not assume your coordinates survive. Keep your geotagged originals."}},{"@type":"Question","name":"Are my photos uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Geotagging runs in your browser; your photos never leave your device. The site uses analytics and ads, which may set cookies — see the privacy policy."}},{"@type":"Question","name":"Why are HEIC files saved as JPG?","acceptedAnswer":{"@type":"Answer","text":"Many apps still cannot open HEIC. The tool converts to JPG in your browser and writes the GPS into the JPG. Your original HEIC file is unchanged."}},{"@type":"Question","name":"Is it risky to fake photo locations?","acceptedAnswer":{"@type":"Answer","text":"Yes. Misrepresenting where your business operates conflicts with Google's guidelines and can affect your profile. Only tag photos with locations where you genuinely took them."}}]}</script>
+</head>
+
+<body>
+  <div id="root">
+<main id="static-seo-content" style="max-width: 820px; margin: 40px auto; padding: 0 20px; font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; line-height: 1.65;">
+<h1>Geotagging Photos for Google Business Profile</h1>
+<p class="byline"><span>By <span rel="author">Jimmy Dickinson</span></span> &middot; <span>Published <time datetime="2026-04-01">April 1, 2026</time></span> &middot; <span>Updated <time datetime="2026-12-09">December 9, 2026</time></span></p>
+<p>
+              Plenty of tools will tell you that geotagging your Google Business Profile photos boosts local rankings. This guide will not, because that claim is not supported. What geotagging genuinely does is keep your own business photo library accurate, consistent and easy to organise — which matters more than it sounds when you manage photos for one location, let alone twenty. New to the concept? Start with <a href="/what-is-geotagging">what geotagging is</a>.
+            </p>
+
+            <figure>
+<img src="/screenshots/geotag-tool-upload.jpg" alt="FreeGeoTagger's geotagging tool showing the drag-and-drop upload area with JPG, PNG, WebP and HEIC format badges and a note that photos are processed locally." width="1200" height="733" loading="lazy" decoding="async" />
+<figcaption>The FreeGeoTagger upload step. Files are read in the browser — nothing is uploaded to a server.</figcaption>
+</figure>
+
+            <aside class="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>Geotagging business photos before upload adds a consistent, accurate location signal to your own image library.</li>
+<li>Google has stated that photo EXIF data is not a direct local ranking factor, so treat geotagging as accuracy and record-keeping rather than a ranking trick.</li>
+<li>Use your real business coordinates. Fabricating locations to appear in areas you do not serve risks your profile.</li>
+<li>The durable local SEO wins remain a complete profile, correct categories, genuine reviews and real photos of your actual premises.</li>
+</ul>
+</aside>
+
+            <h2>What geotagging can and can't do for your profile</h2>
+            <p>
+              Google has not said that photo GPS data is a ranking factor for Business Profiles or local search, and platforms commonly re-encode uploads, which can strip or rewrite metadata. So treat geotagging as organisation and consistency, not a ranking tactic. Anyone promising that coordinates in a photo file will move you up the local pack is selling you a story.
+            </p>
+            <p>
+              What it can do: prove to yourself where a photo was taken, sort a large library by location, keep master files self-describing wherever you publish them, and make handovers between staff, freelancers and agencies unambiguous. Those are workflow benefits, and they are real.
+            </p>
+
+            <AdsterraRectangle />
+
+            <h2>What we do know helps a Business Profile</h2>
+            <p>
+              Google's own Business Profile help pages are the reliable source here: complete and accurate business information, correct categories, real photos of your actual premises and work, and genuine reviews with responses. Photos matter because customers look at them, not because of hidden metadata. Add clear, recent, well-lit photos of the business as it actually is, and keep the profile information accurate. That is the durable work; everything else is decoration.
+            </p>
+
+            <h2>Where geotagged photos are genuinely useful</h2>
+            <ul>
+              <li><strong>Client photo libraries kept consistent:</strong> every location's photos carry the right coordinates in the master files, so nothing gets mixed up between sites.</li>
+              <li><strong>Sorting by location:</strong> photo managers can group and search by place automatically when coordinates are present.</li>
+              <li><strong>Real estate and job-site records:</strong> a photo that records where it was taken is a better record than one that relies on a filename.</li>
+              <li><strong>Your own website's image library:</strong> consistent metadata makes reuse across pages, listings and archives safer.</li>
+            </ul>
+
+            <h2>How to geotag business photos in bulk</h2>
+            <ol>
+              <li>Open the <a href="/batch-geotag-photos">bulk geotag photos</a> tool and add the photos for one location. They are read in your browser and never uploaded.</li>
+              <li>Search for the business address, or drop the pin on the map at the premises.</li>
+              <li>Apply the location to the batch — or use CSV import if different photos need different coordinates — and download the ZIP.</li>
+              <li>Spot-check a file in the <a href="/exif-viewer">EXIF viewer</a> before uploading, so you know the coordinates are really in there.</li>
+            </ol>
+            <p>
+              HEIC photos from iPhones are saved as JPG with the GPS included. There is no account and no daily cap; the practical limit is your device's memory.
+            </p>
+
+            <h2>Don't use fake locations</h2>
+            <p>
+              Tag only where the photo was actually taken. Tagging service-area cities you didn't shoot in, to look present where you are not, is misleading — and since EXIF can be edited by anyone, it doesn't prove anything anyway. Misrepresenting where your business operates also conflicts with Google's guidelines and risks the profile you were trying to help. Honest coordinates, real photos, accurate profile: that is the whole strategy.
+            </p>
+
+            <h2>For agencies and VAs: Pro (waitlist)</h2>
+            <p>
+              If you geotag photos for many clients, the repetitive part is re-entering the same locations and metadata for every batch. That is what FreeGeoTagger Pro is being built for: saved locations per client, CSV import, and title, description and keyword templates written into your files — still in your browser, still no uploads. Join the waitlist below and tell us which feature you want most.
+            </p>
+
+            <section>
+<h2>Frequently asked questions</h2>
+<h3>Does geotagging photos help Google Business Profile rankings?</h3>
+<p>Not directly. Google has indicated that photo EXIF data is not a local ranking factor, and uploads are typically re-encoded. Geotag for accurate records and consistency, not as a ranking shortcut.</p>
+<h3>Should I still geotag business photos?</h3>
+<p>Yes, for your own library. Coordinate-tagged masters let you prove where a photo was taken, organise images by location across multiple sites, and keep consistent metadata wherever you publish them.</p>
+<h3>Does Google keep the EXIF data I upload?</h3>
+<p>Usually not. Platforms commonly strip or rewrite metadata when they process and resize uploads, so do not assume your coordinates survive. Keep your geotagged originals.</p>
+<h3>Are my photos uploaded?</h3>
+<p>No. Geotagging runs in your browser; your photos never leave your device. The site uses analytics and ads, which may set cookies — see the privacy policy.</p>
+<h3>Why are HEIC files saved as JPG?</h3>
+<p>Many apps still cannot open HEIC. The tool converts to JPG in your browser and writes the GPS into the JPG. Your original HEIC file is unchanged.</p>
+<h3>Is it risky to fake photo locations?</h3>
+<p>Yes. Misrepresenting where your business operates conflicts with Google's guidelines and can affect your profile. Only tag photos with locations where you genuinely took them.</p>
+</section>
+<nav aria-label="Related pages"><ul>
+<li><a href="/">Geotag photos online free</a></li>
+<li><a href="/remove-gps-from-photo">Remove GPS from photos</a></li>
+<li><a href="/batch-geotag-photos">Bulk geotag photos</a></li>
+<li><a href="/exif-viewer">View EXIF data and GPS</a></li>
+<li><a href="/gps-finder">Find where a photo was taken</a></li>
+<li><a href="/coordinate-converter">Convert GPS coordinates</a></li>
+<li><a href="/what-is-geotagging">What is geotagging?</a></li>
+<li><a href="/blog/how-to-geotag-photos-for-google-business-profile">Geotag photos for Google Business Profile</a></li>
+<li><a href="/blog">Geotagging guides</a></li>
+<li><a href="/about">About FreeGeoTagger</a></li>
+<li><a href="/contact">Contact</a></li>
+<li><a href="/blog/best-free-photo-geotagging-tools">Best Free Photo Geotagging Tools</a></li>
+<li><a href="/blog/how-to-remove-gps-data-from-photos">Remove GPS Data from Photos</a></li>
+<li><a href="/blog/how-to-fix-wrong-gps-location-on-photos">Fix Wrong GPS Location on Photos</a></li>
+</ul></nav>
+</main>
+  </div>
+</body>
+
+</html>
