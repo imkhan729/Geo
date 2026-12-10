@@ -30,5 +30,5 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./dist/public
           publish_branch: deploy
-          force_orphan: true
+          force_orphan: false # Keep history so Hostinger pull fast-forwards
           commit_message: "Deploy build [skip ci]"
