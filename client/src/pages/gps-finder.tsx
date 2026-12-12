@@ -287,6 +287,14 @@ export default function GpsFinder() {
       a: "The accuracy depends on the device that captured the photo. Modern smartphones typically provide accuracy within 5-10 meters. Professional cameras with GPS modules can be even more accurate."
     },
     {
+      q: "How do I identify the location from a photo?",
+      a: "Use the original file, not a copy from a social app. Drop it into the GPS Finder above: if the photo still contains GPS EXIF data, the coordinates are read in your browser and shown on a map. If the metadata was stripped, the location cannot be recovered from the file."
+    },
+    {
+      q: "Can you tell where a photo was taken without GPS data?",
+      a: "Not from the file itself. Without stored coordinates there is nothing to read, and we do not guess locations from image content. Check for the original camera file, or add the location yourself if you know it."
+    },
+    {
       q: "What can I do with the extracted coordinates?",
       a: "Once extracted, you can: (1) Copy coordinates to use in other applications, (2) Open the location in Google Maps for navigation, (3) Verify where a photo was taken, (4) Organize photos by location, or (5) Use coordinates for research, documentation, or verification purposes."
     },
@@ -1037,6 +1045,18 @@ export default function GpsFinder() {
               </Card>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="py-16">
+        <div className="container mx-auto px-4 max-w-3xl">
+          <h2 className="text-3xl md:text-4xl font-bold mb-4">Identify the Location from a Photo</h2>
+          <p className="text-muted-foreground leading-relaxed mb-4">
+            To identify the location from a photo, the file itself must still contain GPS EXIF data. Drop the original photo into the tool above: if coordinates are stored, they are read locally and plotted on the map with the exact latitude and longitude. That is the reliable way to answer "where was this photo taken?" — it reads what the camera recorded, rather than guessing from pixels. We do not use AI image recognition to guess locations, because a guessed place presented as fact would be misleading.
+          </p>
+          <p className="text-muted-foreground leading-relaxed">
+            If the photo has no GPS data — common for screenshots, downloads and images passed through social or messaging apps, which strip metadata — no tool can recover the original coordinates from the file. Find the original camera file, or add the location yourself with the <Link href="/" className="text-primary underline-offset-2 hover:underline">geotagger</Link> if you know where it was taken.
+          </p>
         </div>
       </section>
 

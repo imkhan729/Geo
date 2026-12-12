@@ -40,6 +40,15 @@ const BlogAndroid = lazy(() => import("@/pages/blog/how-to-geotag-photos-android
 const BlogBestTools = lazy(() => import("@/pages/blog/best-free-photo-geotagging-tools"));
 const BlogRemoveGps = lazy(() => import("@/pages/blog/how-to-remove-gps-data-from-photos"));
 const BlogFixWrongGps = lazy(() => import("@/pages/blog/how-to-fix-wrong-gps-location-on-photos"));
+const ShutterCountChecker = lazy(() => import("@/pages/shutter-count-checker"));
+const MetadataRemover = lazy(() => import("@/pages/metadata-remover"));
+const ExifRemover = lazy(() => import("@/pages/exif-remover"));
+const RemoveVideoMetadata = lazy(() => import("@/pages/remove-metadata-from-video"));
+const GeotaggedSample = lazy(() => import("@/pages/geotagged-photos-sample"));
+const PdfMetadataRemover = lazy(() => import("@/pages/pdf-metadata-remover"));
+const AddTimestamp = lazy(() => import("@/pages/add-timestamp-to-photo"));
+const BlogAddLocation = lazy(() => import("@/pages/blog/how-to-add-location-to-a-photo"));
+const BlogGeotaggingApps = lazy(() => import("@/pages/blog/best-geotagging-apps"));
 
 function ScrollToTop() {
   const [location] = useLocation();
@@ -101,6 +110,15 @@ function Router() {
         <Route path="/blog/best-free-photo-geotagging-tools" component={BlogBestTools} />
         <Route path="/blog/how-to-remove-gps-data-from-photos" component={BlogRemoveGps} />
         <Route path="/blog/how-to-fix-wrong-gps-location-on-photos" component={BlogFixWrongGps} />
+        <Route path="/shutter-count-checker" component={ShutterCountChecker} />
+        <Route path="/metadata-remover" component={MetadataRemover} />
+        <Route path="/exif-remover" component={ExifRemover} />
+        <Route path="/remove-metadata-from-video" component={RemoveVideoMetadata} />
+        <Route path="/geotagged-photos-sample" component={GeotaggedSample} />
+        <Route path="/pdf-metadata-remover" component={PdfMetadataRemover} />
+        <Route path="/add-timestamp-to-photo" component={AddTimestamp} />
+        <Route path="/blog/how-to-add-location-to-a-photo" component={BlogAddLocation} />
+        <Route path="/blog/best-geotagging-apps" component={BlogGeotaggingApps} />
         <Route component={NotFound} />
       </Switch>
     </Suspense>

@@ -15,6 +15,7 @@ const FAQS = [
   { q: "Is it safe to geotag photos I post online?", a: "It depends what the location reveals. A holiday landmark is usually fine; your home address, your children's school or a daily routine is not. When in doubt, remove the GPS data before sharing." },
   { q: "Does geotagging photos help local SEO?", a: "Google has not said that photo GPS data is a ranking factor. Treat geotagging as organisation and consistency for your own photo library, not as a ranking tactic." },
   { q: "Can geotags be edited or removed?", a: "Yes, easily. EXIF is editable, which is why a geotag is not proof of where a photo was taken, and why you should check files before sharing them." },
+  { q: "What is a geo tag on a photo?", a: "A geo tag is the location data stored in a photo's metadata: GPS latitude and longitude, usually with altitude and a timestamp. It records where the photo was taken, invisibly, inside the file itself." },
   { q: "Do HEIC photos keep their geotag?", a: "Yes, when the phone writes it. Our tool saves edited HEIC files as JPG, with the GPS included, and your original file is not changed." },
 ];
 
@@ -28,7 +29,7 @@ export default function WhatIsGeotagging() {
       url: "https://freegeotagger.com/what-is-geotagging",
       description: SEO_CONFIG.whatIsGeotagging.description,
       datePublished: "2026-12-09",
-      dateModified: "2026-12-09",
+      dateModified: "2026-12-12",
       author: { "@type": "Person", name: "Jimmy Dickinson", url: "https://freegeotagger.com/about" },
       publisher: { "@type": "Organization", name: "FreeGeoTagger", url: "https://freegeotagger.com" },
     });
@@ -58,13 +59,17 @@ export default function WhatIsGeotagging() {
             <span className="text-foreground">What is geotagging?</span>
           </nav>
           <h1 className="font-display font-bold text-3xl md:text-5xl tracking-tight mb-4">What Is Geotagging?</h1>
-          <p className="text-sm text-muted-foreground mb-8">By Jimmy Dickinson · Published December 9, 2026 · Updated December 9, 2026</p>
+          <p className="text-sm text-muted-foreground mb-8">By Jimmy Dickinson · Published December 9, 2026 · Updated December 12, 2026</p>
           <article className="prose prose-neutral dark:prose-invert max-w-none prose-headings:font-display prose-a:text-primary">
             <p><strong>Geotagging means adding geographic coordinates — latitude and longitude — to a photo's metadata, so software can tell where the photo was taken.</strong> The coordinates are stored inside the image file itself, in the EXIF GPS fields, alongside the camera settings and the date. Nothing visible in the picture changes; the location travels with the file wherever it goes, until something strips it out.</p>
 
             <h2>What does geotag mean?</h2>
             <p>"Geotag" works as both a noun and a verb. As a noun, a geotag is the location data stored in the file: a pair of coordinates, sometimes with altitude and a timestamp. As a verb, to geotag a photo is to write that data into it. "Geo tag", "geo-tagging" and "geotagging" are all the same thing — the spelling varies, the mechanism does not. A photo that already carries coordinates is described as geotagged.</p>
             <p>The idea is older than smartphones. Surveyors, field researchers and journalists have attached positions to images for decades, first in notebooks and filenames, later in structured metadata. What changed is that the camera in your pocket now does it automatically, silently, on almost every photo you take — which is both genuinely useful and, occasionally, a privacy problem.</p>
+
+            <h2>What is a geo tag? Examples</h2>
+            <p>A geo tag is the set of location fields stored inside a photo file. Concretely, a geo tag on a photo taken in New York might contain GPSLatitude 40.7128 with reference "N", GPSLongitude 74.0060 with reference "W", an altitude of 10 metres, and the UTC time of the satellite fix. Nothing in the picture shows these numbers; they sit in the metadata header, and software that reads them can place the photo on a map at that exact spot. Our <Link href="/geotagged-photos-sample">geotagged photos sample</Link> downloads contain real geo tags for five cities, so you can open one and see the fields yourself.</p>
+            <p>Geo tags are not only for photos. Videos carry location in their container metadata, social posts can carry a place label, and map pins, check-ins and property listings all attach coordinates to content. The photo version is the one with privacy consequences, because the coordinates are precise, machine-readable, and copied with every copy of the file. "Geo tag", "geotag" and "geo-tag" are the same thing; the two-word spelling is common in search, the one-word spelling in software.</p>
 
             <h2>How geotagging works</h2>
             <p>Photo files carry a metadata block called EXIF. Inside it, a dedicated GPS section holds tags such as GPSLatitude, GPSLongitude, their hemisphere references (north/south, east/west), GPSAltitude and GPSTimeStamp. When a phone takes a photo with location enabled, it reads its position from GPS satellites, Wi-Fi and mobile networks, then writes those values into the file before you ever see the picture.</p>
@@ -124,6 +129,8 @@ export default function WhatIsGeotagging() {
             <p>Google has not said that photo GPS data is a ranking factor. Treat geotagging as organisation and consistency for your own photo library, not as a ranking tactic. See also <Link href="/blog/what-is-exif-gps-metadata">what is EXIF data?</Link></p>
             <h3>Can geotags be edited or removed?</h3>
             <p>Yes, easily. EXIF is editable, which is why a geotag is not proof of where a photo was taken, and why you should check files before sharing them.</p>
+            <h3>What is a geo tag on a photo?</h3>
+            <p>A geo tag is the location data stored in a photo's metadata: GPS latitude and longitude, usually with altitude and a timestamp. It records where the photo was taken, invisibly, inside the file itself.</p>
             <h3>Do HEIC photos keep their geotag?</h3>
             <p>Yes, when the phone writes it. Our tool saves edited HEIC files as JPG, with the GPS included, and your original file is not changed.</p>
           </article>
