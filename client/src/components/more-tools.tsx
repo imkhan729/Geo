@@ -14,6 +14,13 @@ const TOOLS = [
   { id: "exif_viewer", href: "/exif-viewer", anchor: "View EXIF data and GPS", desc: "See camera, date and location inside a photo." },
   { id: "gps_finder", href: "/gps-finder", anchor: "Find where a photo was taken", desc: "Show a photo's GPS position on a map." },
   { id: "coordinate_converter", href: "/coordinate-converter", anchor: "Convert GPS coordinates", desc: "DMS ⇄ decimal degrees and DDM." },
+  { id: "shutter_count", href: "/shutter-count-checker", anchor: "Check camera shutter count", desc: "Read actuations from an original photo. No upload." },
+  { id: "metadata_remover", href: "/metadata-remover", anchor: "Remove metadata from photos", desc: "Strip EXIF, GPS, XMP and IPTC in bulk." },
+  { id: "exif_remover", href: "/exif-remover", anchor: "Remove EXIF data", desc: "Field-by-field report, verified clean." },
+  { id: "video_metadata", href: "/remove-metadata-from-video", anchor: "Remove metadata from video", desc: "MP4/MOV GPS and dates, no re-encode." },
+  { id: "pdf_metadata", href: "/pdf-metadata-remover", anchor: "Remove PDF metadata", desc: "Blank title, author and XMP in your browser." },
+  { id: "add_timestamp", href: "/add-timestamp-to-photo", anchor: "Add timestamp to photo", desc: "Date-stamp photos from their EXIF date." },
+  { id: "sample_photos", href: "/geotagged-photos-sample", anchor: "Geotagged photos sample", desc: "Free downloads with real GPS EXIF." },
   { id: "gbp_guide", href: "/blog/how-to-geotag-photos-for-google-business-profile", anchor: "Geotag photos for Google Business Profile", desc: "What works, and a bulk workflow." },
 ];
 

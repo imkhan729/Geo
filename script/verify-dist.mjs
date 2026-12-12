@@ -33,6 +33,10 @@ const ROUTES = [
   "/blog/how-to-remove-gps-data-from-photos",
   "/blog/what-is-exif-gps-metadata",
   "/privacy", "/terms", "/cookies", "/disclaimer", "/about", "/contact",
+  "/shutter-count-checker", "/metadata-remover", "/exif-remover",
+  "/remove-metadata-from-video", "/geotagged-photos-sample",
+  "/pdf-metadata-remover", "/add-timestamp-to-photo",
+  "/blog/how-to-add-location-to-a-photo", "/blog/best-geotagging-apps",
 ];
 const seoFile = (r) =>
   r === "/" ? "index.html" : `seo-routes/${r.slice(1).replaceAll("/", "-")}.html`;
@@ -75,6 +79,20 @@ assert(batch.includes("CSV"), "batch CSV content prerendered");
 const home = read("index.html");
 assert(home.includes("More free photo location tools"), "homepage More Tools block prerendered");
 assert(home.includes('href="/remove-gps-from-photo"'), "homepage exact-intent remove link prerendered");
+for (const href of ["/shutter-count-checker", "/metadata-remover", "/exif-remover"]) {
+  assert(home.includes(`href="${href}"`), `homepage links ${href} prerendered`);
+}
+const shutter = read(seoFile("/shutter-count-checker"));
+assert(shutter.includes("Camera Shutter Count Checker"), "shutter H1 prerendered");
+assert(shutter.includes("Canon does not write"), "shutter honest Canon copy prerendered");
+const gpsFinder = read(seoFile("/gps-finder"));
+assert(gpsFinder.includes("Identify the Location from a Photo"), "gps-finder identify-location section prerendered");
+const sample = read(seoFile("/geotagged-photos-sample"));
+assert(sample.includes("40.7128") && sample.includes("geotagged-photos-sample.zip"), "sample page coordinates + ZIP prerendered");
+for (const f of ["samples/geotagged-photos-sample.zip", "samples/sample-geotagged-photo-new-york.jpg"]) {
+  assert(fs.existsSync(path.join(DIST, f)), `${f} shipped`);
+}
+assert(!read(seoFile("/blog/best-geotagging-apps")).includes("<Adsterra"), "no literal ad component tags in prerender");
 
 // Schema parses
 let schemaOk = true;
@@ -88,12 +106,15 @@ assert(schemaOk, "all JSON-LD blocks parse");
 
 // .htaccess: redirects before rewrites, CSP, pillar rewrite, no bulk rewrite
 const ht = read(".htaccess");
-for (const legacy of ["remove-gps", "gps-photo-finder", "blog/how-to-bulk-geotag-photos"]) {
+for (const legacy of ["remove-gps", "gps-photo-finder", "blog/how-to-bulk-geotag-photos", "identify-location-from-photo"]) {
   assert(ht.includes(`RewriteRule ^${legacy}/?$`), `301 for /${legacy}`);
 }
 assert(ht.indexOf("remove-gps/?$") < ht.indexOf("seo-routes/remove-gps-from-photo.html"),
   "redirects come before SEO rewrites");
 assert(ht.includes("seo-routes/what-is-geotagging.html"), "pillar rewrite present");
+for (const route of ["shutter-count-checker", "metadata-remover", "exif-remover", "remove-metadata-from-video", "geotagged-photos-sample", "pdf-metadata-remover", "add-timestamp-to-photo", "blog-how-to-add-location-to-a-photo", "blog-best-geotagging-apps"]) {
+  assert(ht.includes(`seo-routes/${route}.html`), `${route} rewrite present`);
+}
 assert(!ht.includes("seo-routes/blog-how-to-bulk-geotag-photos.html"), "bulk guide rewrite gone");
 assert(ht.includes("script-src 'self' 'unsafe-inline' 'unsafe-eval' https:"), "CSP allows Adsterra hosts");
 

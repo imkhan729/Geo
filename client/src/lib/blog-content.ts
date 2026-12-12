@@ -353,6 +353,61 @@ export const BLOG_EXTRAS: Record<string, BlogExtras> = {
     ],
   },
 
+  "how-to-add-location-to-a-photo": {
+    image: SHOT_UPLOAD,
+    takeaways: [
+      "Adding a location to a photo means writing GPS coordinates into its EXIF metadata — the pixels do not change.",
+      "iPhone and Android camera apps can only tag new photos; neither can add GPS to an existing photo that has none.",
+      "Google Photos and Apple Photos may show an inferred place that is not stored in the file and disappears on export.",
+      "A browser tool can write real EXIF GPS into any JPG, PNG, WebP or HEIC photo with no upload and no account.",
+    ],
+    faqs: [
+      {
+        q: "How do I add a location to a photo that has none?",
+        a: "Open the photo in a geotagging tool, set the position on a map or by address search, and download the result. The coordinates are written into the file's EXIF GPS fields, where photo and map apps can read them.",
+      },
+      {
+        q: "How do I geotag a photo?",
+        a: "Geotagging is adding GPS coordinates to a photo's metadata. Turn on camera location for new photos, or write the coordinates into existing photos afterwards with a tool like FreeGeoTagger — the result is the same EXIF GPS data either way.",
+      },
+      {
+        q: "Can I add a location in Google Photos or Apple Photos?",
+        a: "Only in a limited way. Both can adjust a location a photo already has, and Google Photos can show an inferred place, but neither reliably writes new GPS coordinates into the file itself. Exported copies often lose the location again.",
+      },
+      {
+        q: "Does adding a location reduce photo quality?",
+        a: "No. Only the metadata block changes; the compressed pixel data is copied through untouched. HEIC files are saved as JPG for compatibility, which is stated before download.",
+      },
+    ],
+  },
+
+  "best-geotagging-apps": {
+    image: SHOT_MOBILE,
+    takeaways: [
+      "A geotagging app stamps GPS coordinates onto photos as you take them, or adds them afterwards — those are different jobs and different apps.",
+      "Your phone's built-in camera already geotags for free when location permission is on; a dedicated app earns its place with overlays, offline maps or batch workflows.",
+      "Check what an app does with your photos: on-device processing and no account are worth more than extra filters.",
+      "For photos already taken, a browser tool adds EXIF GPS without installing anything.",
+    ],
+    faqs: [
+      {
+        q: "What is the best free geotagging app?",
+        a: "For most people it is the camera app already on the phone, with location permission turned on — it writes standard EXIF GPS for free. Dedicated GPS camera apps add visible stamps, coordinates overlays and field-work features.",
+      },
+      {
+        q: "Do geotagging apps work offline?",
+        a: "GPS positioning itself works offline; it is map tiles and address search that need data. Apps with downloadable offline maps keep working in the field, and the coordinates are written to the photo either way.",
+      },
+      {
+        q: "Can an app add location to photos I already took?",
+        a: "Some can, but many camera apps only tag new photos. For existing photos, a tool that writes EXIF GPS directly — including browser tools with no install — is usually faster.",
+      },
+      {
+        q: "Is it safe to geotag every photo?",
+        a: "Geotagging is useful for your own archive and risky for public sharing, because anyone with the original file can read the coordinates. Tag freely, then remove GPS from copies you publish.",
+      },
+    ],
+  },
 };
 
 export function extrasFor(slug: string): BlogExtras | undefined {

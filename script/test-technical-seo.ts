@@ -31,9 +31,9 @@ function runTest(name: string, fn: () => void | Promise<void>) {
 
 async function runAllTests() {
   // Test 1: Canonical URLs integrity in SEO_CONFIG
-  await runTest("All 22 canonical routes defined with self-referencing canonical URLs", () => {
+  await runTest("All 31 canonical routes defined with self-referencing canonical URLs", () => {
     const entries = Object.entries(SEO_CONFIG);
-    assert.strictEqual(entries.length, 22, `Expected 22 routes, got ${entries.length}`);
+    assert.strictEqual(entries.length, 31, `Expected 31 routes, got ${entries.length}`);
 
     for (const [key, config] of entries) {
       assert.ok(config.canonical, `Route ${key} missing canonical URL`);
@@ -47,7 +47,7 @@ async function runAllTests() {
   });
 
   // Test 2: SERP Title & Meta Description limits
-  await runTest("All 22 pages have unique titles (50-60 chars) and descriptions (140-160 chars)", () => {
+  await runTest("All 31 pages have unique titles (50-60 chars) and descriptions (140-160 chars)", () => {
     const titles = new Set<string>();
     const descs = new Set<string>();
 
@@ -81,13 +81,13 @@ async function runAllTests() {
   });
 
   // Test 4: sitemap.xml validation
-  await runTest("sitemap.xml includes all 22 canonical URLs with https protocol and no priority/changefreq", () => {
+  await runTest("sitemap.xml includes all 31 canonical URLs with https protocol and no priority/changefreq", () => {
     const sitemapPath = path.resolve("client/public/sitemap.xml");
     assert.ok(fs.existsSync(sitemapPath), "sitemap.xml must exist in client/public");
     const sitemap = fs.readFileSync(sitemapPath, "utf8");
 
     const locMatches = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
-    assert.strictEqual(locMatches.length, 22, `Expected 22 sitemap URLs, got ${locMatches.length}`);
+    assert.strictEqual(locMatches.length, 31, `Expected 31 sitemap URLs, got ${locMatches.length}`);
     assert.ok(!sitemap.includes("<priority>"), "sitemap must not carry priority (Google ignores it)");
     assert.ok(sitemap.includes("<loc>https://freegeotagger.com/what-is-geotagging</loc>"));
     assert.ok(!sitemap.includes("how-to-bulk-geotag-photos"), "merged bulk guide must not be in sitemap");
@@ -150,7 +150,7 @@ async function runAllTests() {
   });
 
   // Test 8: .htaccess redirect & routing rules
-  await runTest(".htaccess enforces HTTPS, non-www, index.html redirect, trailing slash strip, and 21 SEO routes plus legacy 301 redirects", () => {
+  await runTest(".htaccess enforces HTTPS, non-www, index.html redirect, trailing slash strip, and 30 SEO routes plus legacy 301 redirects", () => {
     const htPath = path.resolve("client/public/.htaccess");
     assert.ok(fs.existsSync(htPath), ".htaccess must exist");
     const ht = fs.readFileSync(htPath, "utf8");
@@ -161,7 +161,7 @@ async function runAllTests() {
     assert.ok(ht.includes("RewriteCond %{REQUEST_FILENAME} !-d"), "Must test not directory");
 
     const routesCount = [...ht.matchAll(/RewriteRule \^([^\s]+?)\/\?\$ \/seo-routes\/([^\s]+\.html)/g)].length;
-    assert.strictEqual(routesCount, 21, `Expected 21 subpage rewrites, got ${routesCount}`);
+    assert.strictEqual(routesCount, 30, `Expected 30 subpage rewrites, got ${routesCount}`);
     assert.ok(ht.includes("RewriteRule ^remove-gps/?$"), "legacy /remove-gps 301 present");
     assert.ok(ht.includes("script-src 'self' 'unsafe-inline' 'unsafe-eval' https:"), "CSP allows Adsterra serving hosts");
   });

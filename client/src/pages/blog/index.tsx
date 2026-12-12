@@ -145,6 +145,34 @@ const POSTS: Array<{ slug: string; href?: string; title: string; description: st
     category: "Tools",
     cluster: "privacy",
   },
+  {
+    slug: "how-to-add-location-to-a-photo",
+    title: "How to Add Location to a Photo",
+    description:
+      "A photo with no location can be fixed in under a minute. iPhone, Android and browser methods, and what Google Photos and Apple Photos cannot do.",
+    date: "2026-12-12",
+    dateDisplay: "December 12, 2026",
+    readingTime: "6 min read",
+    icon: MapPin,
+    iconColor: "text-primary",
+    iconBg: "bg-primary/10",
+    category: "How-To",
+    cluster: "workflow",
+  },
+  {
+    slug: "best-geotagging-apps",
+    title: "Best Geotagging Apps for iPhone and Android",
+    description:
+      "When a dedicated GPS camera app earns its place over your phone's built-in camera, and what to check before installing one. No invented ratings.",
+    date: "2026-12-12",
+    dateDisplay: "December 12, 2026",
+    readingTime: "6 min read",
+    icon: Smartphone,
+    iconColor: "text-teal-600",
+    iconBg: "bg-teal-500/10",
+    category: "Apps",
+    cluster: "mobile",
+  },
 ];
 
 const BLOG_FAQS = [

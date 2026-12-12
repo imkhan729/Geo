@@ -5,11 +5,11 @@
        ad-frame URLs are excluded. -->
   <url>
     <loc>https://freegeotagger.com/</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://freegeotagger.com/gps-finder</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://freegeotagger.com/exif-viewer</loc>
@@ -29,7 +29,7 @@
   </url>
   <url>
     <loc>https://freegeotagger.com/what-is-geotagging</loc>
-    <lastmod>2026-12-09</lastmod>
+    <lastmod>2026-12-12</lastmod>
   </url>
   <url>
     <loc>https://freegeotagger.com/blog</loc>
@@ -90,5 +90,41 @@
   <url>
     <loc>https://freegeotagger.com/contact</loc>
     <lastmod>2026-09-12</lastmod>
+  </url>
+  <url>
+    <loc>https://freegeotagger.com/shutter-count-checker</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://freegeotagger.com/metadata-remover</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://freegeotagger.com/exif-remover</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://freegeotagger.com/remove-metadata-from-video</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://freegeotagger.com/geotagged-photos-sample</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://freegeotagger.com/pdf-metadata-remover</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://freegeotagger.com/add-timestamp-to-photo</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://freegeotagger.com/blog/how-to-add-location-to-a-photo</loc>
+    <lastmod>2026-12-12</lastmod>
+  </url>
+  <url>
+    <loc>https://freegeotagger.com/blog/best-geotagging-apps</loc>
+    <lastmod>2026-12-12</lastmod>
   </url>
 </urlset>

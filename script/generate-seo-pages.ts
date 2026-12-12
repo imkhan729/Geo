@@ -16,7 +16,9 @@ const seoByPath = new Map(
 /** Publication dates for Article schema. Google requires datePublished (and strongly
  *  prefers dateModified) for Article rich results. Keyed by canonical path. */
 const POST_DATES: Record<string, { published: string; modified: string }> = {
-  "/what-is-geotagging": { published: "2026-12-09", modified: "2026-12-09" },
+  "/what-is-geotagging": { published: "2026-12-09", modified: "2026-12-12" },
+  "/blog/how-to-add-location-to-a-photo": { published: "2026-12-12", modified: "2026-12-12" },
+  "/blog/best-geotagging-apps": { published: "2026-12-12", modified: "2026-12-12" },
   "/blog/how-to-add-gps-to-iphone-photos": { published: "2026-03-22", modified: "2026-07-26" },
   "/blog/what-is-exif-gps-metadata": { published: "2026-03-25", modified: "2026-07-26" },
   "/blog/how-to-geotag-photos-for-real-estate": { published: "2026-03-28", modified: "2026-07-26" },
@@ -63,6 +65,13 @@ const commonLinks = [
   { href: "/exif-viewer", label: "View EXIF data and GPS" },
   { href: "/gps-finder", label: "Find where a photo was taken" },
   { href: "/coordinate-converter", label: "Convert GPS coordinates" },
+  { href: "/shutter-count-checker", label: "Check camera shutter count" },
+  { href: "/metadata-remover", label: "Remove metadata from photos" },
+  { href: "/exif-remover", label: "Remove EXIF data" },
+  { href: "/remove-metadata-from-video", label: "Remove metadata from video" },
+  { href: "/pdf-metadata-remover", label: "Remove PDF metadata" },
+  { href: "/add-timestamp-to-photo", label: "Add timestamp to photo" },
+  { href: "/geotagged-photos-sample", label: "Geotagged photos sample" },
   { href: "/what-is-geotagging", label: "What is geotagging?" },
   { href: "/blog/how-to-geotag-photos-for-google-business-profile", label: "Geotag photos for Google Business Profile" },
   { href: "/blog", label: "Geotagging guides" },
@@ -79,6 +88,8 @@ const blogLinks = [
   { href: "/blog/best-free-photo-geotagging-tools", label: "Best Free Photo Geotagging Tools" },
   { href: "/blog/how-to-remove-gps-data-from-photos", label: "Remove GPS Data from Photos" },
   { href: "/blog/how-to-fix-wrong-gps-location-on-photos", label: "Fix Wrong GPS Location on Photos" },
+  { href: "/blog/how-to-add-location-to-a-photo", label: "How to Add Location to a Photo" },
+  { href: "/blog/best-geotagging-apps", label: "Best Geotagging Apps" },
 ];
 
 const BLOG_DIR = "client/src/pages/blog";
@@ -143,6 +154,8 @@ const gpsFinderFaqs: Array<{ q: string; a: string }> = [
   { q: "Is my photo uploaded to your servers?", a: "No. All processing happens locally in your browser. Your photos never leave your device, ensuring complete privacy and security." },
   { q: "Why doesn't my photo have GPS data?", a: "Photos may lack GPS data if location services were disabled, the image was edited and metadata was stripped, the camera had no GPS, or the image was downloaded from social media, which often removes location data." },
   { q: "How accurate are the GPS coordinates?", a: "Accuracy depends on the device that captured the photo. Modern smartphones typically provide accuracy within 5–10 meters, and professional cameras with GPS modules can be even more accurate." },
+  { q: "How do I identify the location from a photo?", a: "Use the original file, not a copy from a social app. Drop it into the GPS Finder above: if the photo still contains GPS EXIF data, the coordinates are read in your browser and shown on a map. If the metadata was stripped, the location cannot be recovered from the file." },
+  { q: "Can you tell where a photo was taken without GPS data?", a: "Not from the file itself. Without stored coordinates there is nothing to read, and we do not guess locations from image content. Check for the original camera file, or add the location yourself if you know it." },
 ];
 
 const exifViewerFaqs: Array<{ q: string; a: string }> = [
@@ -1028,6 +1041,13 @@ ${homeFaqs.map((f) => `<h3>${escapeHtml(f.q)}</h3>\n<p>${escapeHtml(f.a)}</p>`).
 <li><a href="/exif-viewer">View EXIF data and GPS</a></li>
 <li><a href="/gps-finder">Find where a photo was taken</a></li>
 <li><a href="/coordinate-converter">Convert GPS coordinates</a></li>
+<li><a href="/shutter-count-checker">Check camera shutter count</a></li>
+<li><a href="/metadata-remover">Remove metadata from photos</a></li>
+<li><a href="/exif-remover">Remove EXIF data</a></li>
+<li><a href="/remove-metadata-from-video">Remove metadata from video</a></li>
+<li><a href="/pdf-metadata-remover">Remove PDF metadata</a></li>
+<li><a href="/add-timestamp-to-photo">Add timestamp to photo</a></li>
+<li><a href="/geotagged-photos-sample">Geotagged photos sample</a></li>
 <li><a href="/blog/how-to-geotag-photos-for-google-business-profile">Geotag photos for Google Business Profile</a></li>
 <li><a href="/what-is-geotagging">What is geotagging?</a></li>
 <li><a href="/blog/how-to-add-gps-to-iphone-photos">Geotag iPhone photos (HEIC)</a></li>
@@ -1036,6 +1056,59 @@ ${homeFaqs.map((f) => `<h3>${escapeHtml(f.q)}</h3>\n<p>${escapeHtml(f.a)}</p>`).
 </ul>
 
 `.trim();
+
+// ── December 2026 tool pages (Ahrefs keyword research) ──────────────────────
+const shutterCountFaqs: Array<{ q: string; a: string }> = [
+  { q: "How do I check my camera's shutter count?", a: "Take a photo with the camera, copy the original JPG or RAW file without editing it, and drop it into the checker. If the camera stores an actuation count in its maker notes, it is read and shown instantly in your browser." },
+  { q: "Which cameras store a shutter count in photo files?", a: "Nikon stores it plainly, Pentax and Ricoh GR store it encoded with the capture date and time, Sony stores it enciphered on most Alpha bodies, and Fujifilm stores an image count. Canon does not write an actuation count into files for most EOS models." },
+  { q: "Why does my Canon photo show no shutter count?", a: "Because Canon does not write the count into JPEG or CR2 files on consumer EOS bodies. The IMG_1234 file number is a sequence counter, not an actuation count. Canon counts are read over USB with EOS Utility or a service tool." },
+  { q: "Are my photos uploaded?", a: "No. The file is read in your browser and only the maker-note block is parsed. Nothing is uploaded to a server. The site does use Google Analytics and Adsterra advertising, which may set cookies." },
+];
+
+const metadataRemoverFaqs: Array<{ q: string; a: string }> = [
+  { q: "How do I remove metadata from a photo?", a: "Drop the photo into the tool and click Remove metadata. EXIF, GPS, XMP and IPTC blocks are stripped in your browser and you download a clean copy. The original file on your device is not changed." },
+  { q: "What metadata does this remove?", a: "For JPEG: the EXIF block (camera, date, GPS, maker notes), the XMP block, IPTC/Photoshop data and comments. For PNG: eXIf and text/time chunks. For WebP: EXIF and XMP chunks. The ICC colour profile is kept so colours do not shift." },
+  { q: "Does removing metadata reduce photo quality?", a: "No. Metadata lives in header blocks separate from the pixel data, which is left byte-identical. HEIC files are converted locally and saved as JPG, which is a re-encode." },
+  { q: "Are my photos uploaded?", a: "No. Files are processed in your browser and never uploaded to a server. The site uses Google Analytics and Adsterra advertising, which may set cookies." },
+];
+
+const exifRemoverFaqs: Array<{ q: string; a: string }> = [
+  { q: "How do I remove EXIF data from a photo?", a: "Drop the photo into the tool and click Remove EXIF data. The EXIF block is deleted in your browser, the result is verified by reading the cleaned file back, and you download the clean copy." },
+  { q: "What EXIF data gets removed?", a: "Everything in the EXIF block: GPS coordinates, date and time taken, camera and lens model, exposure settings, serial numbers and maker notes. The tool lists fields found before removal and the count afterwards." },
+  { q: "Does removing EXIF data affect image quality?", a: "No for JPG, PNG and WebP: the EXIF block is deleted without touching pixel data. HEIC photos are converted locally and saved as JPG." },
+  { q: "Can I remove only the GPS and keep the rest of the EXIF?", a: "Yes — use our Remove GPS tool, which strips only the location fields and keeps camera and date information." },
+];
+
+const videoMetadataFaqs: Array<{ q: string; a: string }> = [
+  { q: "How do I remove location metadata from a video?", a: "Drop the MP4 or MOV file into the tool and click Remove video metadata. The user-data box that holds GPS coordinates, the metadata box and XMP are blanked in your browser, and you download the cleaned video." },
+  { q: "Does this re-encode or compress my video?", a: "No. Metadata boxes are blanked in place, so audio and video streams are byte-identical and quality is untouched. The cleaned file is the same size as the original." },
+  { q: "Which formats are supported?", a: "MP4 and MOV. MKV, AVI and WebM use different containers and are not supported here." },
+  { q: "Are my videos uploaded?", a: "No. Processing happens in your browser. The site uses Google Analytics and Adsterra advertising, which may set cookies." },
+];
+
+const sampleFaqs: Array<{ q: string; a: string }> = [
+  { q: "Are these sample geotagged photos free to use?", a: "Yes. The images were generated programmatically for this page and you may use them for testing tools, tutorials and demos. A credit to freegeotagger.com is appreciated but not required." },
+  { q: "Do the samples contain real GPS EXIF data?", a: "Yes. Each JPG carries standard EXIF GPS latitude, longitude and altitude tags for its city. Open one in our EXIF viewer or GPS Finder to see the coordinates read back." },
+  { q: "What can I test with geotagged sample photos?", a: "EXIF viewers, geotagging tools, photo-map apps, metadata removers, upload pipelines and any code that parses GPS tags, including southern and western hemisphere handling." },
+];
+
+const pdfMetadataFaqs: Array<{ q: string; a: string }> = [
+  { q: "How do I remove metadata from a PDF?", a: "Drop the PDF into the tool and click Remove PDF metadata. Title, author, subject, keywords, creator, producer, dates, XMP stream and document ID are blanked in your browser." },
+  { q: "Does this redact or hide the document content?", a: "No. This tool removes metadata only. Text, images, annotations, attachments and form fields are untouched. Sensitive content needs redaction software, not a metadata remover." },
+  { q: "Will the cleaned PDF still open normally?", a: "Yes. Values are blanked in place at the same byte length, so the cross-reference table stays valid and the file size is unchanged." },
+  { q: "Are my PDFs uploaded?", a: "No. Processing happens in your browser and files are never uploaded to a server." },
+];
+
+const timestampFaqs: Array<{ q: string; a: string }> = [
+  { q: "How do I add a timestamp to a photo?", a: "Drop photos into the tool, choose the date format and corner, and click Add timestamp. Each photo is stamped with its EXIF date taken when available, or the date you pick. Nothing is uploaded." },
+  { q: "How can I tell when a photo was taken?", a: "Check the EXIF DateTimeOriginal field in the original file. If the file came from a social app or messenger, the date is usually stripped and only the modified date remains, which is not reliable." },
+  { q: "What if my photo has no EXIF date?", a: "The tool falls back to the date you select and says so in the result line, so a guessed date is never passed off as the capture date." },
+  { q: "Are my photos uploaded?", a: "No. Stamping happens on a canvas in your browser and files are never uploaded to a server." },
+];
+
+function faqHtml(faqs: Array<{ q: string; a: string }>) {
+  return `<h2>Frequently asked questions</h2>\n${faqs.map((f) => `<h3>${escapeHtml(f.q)}</h3>\n<p>${escapeHtml(f.a)}</p>`).join("\n")}`;
+}
 
 const routes: RouteMeta[] = [
   {
@@ -1175,6 +1248,10 @@ const routes: RouteMeta[] = [
 <li><strong>Everyday users</strong> — find out where an old photo was taken.</li>
 </ul>
 
+<h2>Identify the Location from a Photo</h2>
+<p>To identify the location from a photo, the file itself must still contain GPS EXIF data. Drop the original photo into the tool above: if coordinates are stored, they are read locally and plotted on the map with the exact latitude and longitude. This is the reliable way to answer "where was this photo taken?" — it reads what the camera recorded, rather than guessing from pixels. We do not use AI image recognition to guess locations, because a guessed place presented as fact would be misleading.</p>
+<p>If the photo has no GPS data — common for screenshots, downloads and images passed through social or messaging apps, which strip metadata — no tool can recover the original coordinates from the file. Your options are to find the original camera file, check the photo library app that may have stored an inferred place separately, or add the location yourself with the <a href="/">geotagger</a> if you know where it was taken. The <a href="/exif-viewer">EXIF viewer</a> shows everything else the file still contains, such as date taken and camera model, which can help narrow it down.</p>
+
 <h2>Frequently Asked Questions</h2>
 ${gpsFinderFaqs.map((f) => `<h3>${escapeHtml(f.q)}</h3>\n<p>${escapeHtml(f.a)}</p>`).join("\n")}
 `.trim(),
@@ -1229,6 +1306,7 @@ ${gpsFinderFaqs.map((f) => `<h3>${escapeHtml(f.q)}</h3>\n<p>${escapeHtml(f.a)}</
       { q: "Can you geotag a photo after it was taken?", a: "Yes. The coordinates live in the file's EXIF metadata, which can be added or changed at any time. That is exactly what our free geotagger does in your browser." },
       { q: "Does geotagging photos help local SEO?", a: "Google has not said that photo GPS data is a ranking factor. Treat geotagging as organisation and consistency for your own photo library, not as a ranking tactic." },
       { q: "Can geotags be edited or removed?", a: "Yes, easily. EXIF is editable, which is why a geotag is not proof of where a photo was taken, and why you should check files before sharing them." },
+      { q: "What is a geo tag on a photo?", a: "A geo tag is the location data stored in a photo's metadata: GPS latitude and longitude, usually with altitude and a timestamp. It records where the photo was taken, invisibly, inside the file itself." },
     ],
   },
   {
@@ -1460,6 +1538,169 @@ Yes. Once FreeGeoTagger is loaded into your browser, all EXIF parsing, coordinat
       { href: "/privacy", label: "Privacy Policy" },
     ],
   },
+  {
+    path: "/shutter-count-checker",
+    file: "shutter-count-checker.html",
+    ogType: "website",
+    h1: "Camera Shutter Count Checker",
+    contentHtml: `
+<h1>Camera Shutter Count Checker</h1>
+<p>Check a camera's shutter count from an original photo, read in your browser and never uploaded. Drop in a JPG or RAW file (NEF, ARW, PEF, DNG, RAF) straight from the camera: Nikon, Sony, Pentax, Ricoh and Fujifilm maker notes are decoded locally, and Canon's limits are explained honestly.</p>
+<h2>How to check shutter count</h2>
+<ol>
+<li>Take a fresh photo with the camera.</li>
+<li>Copy the original file from the card — do not re-save it in an editor or send it through a messaging app, which strips maker notes.</li>
+<li>Drop it into the checker above. The count is read from the maker-note block inside the file.</li>
+</ol>
+<p>The shutter count is not part of standard EXIF. It lives in the maker notes, a private block each manufacturer formats differently — which is why some brands give a clean number, some encode it, and some do not store it in files at all. Inspect the rest of a file with our <a href="/exif-viewer">EXIF viewer</a>.</p>
+<h2>Nikon, Canon and Sony shutter count</h2>
+<p><strong>Nikon</strong> stores a plain ShutterCount value (maker-note tag 0x00A7), and many bodies also record a separate mechanical count; on mirrorless bodies the headline number can include electronic actuations. <strong>Canon</strong> does not write an actuation count into photo files for most EOS models — the IMG_1234 sequence number is not a shutter count, and Canon counts are read over USB with EOS Utility or a service tool. <strong>Sony</strong> Alpha bodies store the count enciphered in maker-note tag 0x9050 at a model-specific offset; we decode the generations with a verified offset and say so when a model is not verified, rather than guessing. Pentax and Ricoh GR encode the count against the capture date and time; Fujifilm stores an image count.</p>
+<h2>Buying a used camera</h2>
+<p>Ask the seller for a fresh original photo from the body and check it yourself. Compare the count with the model's rated shutter life, but treat the rating as a test figure, not an expiry date.</p>
+${faqHtml(shutterCountFaqs)}
+`.trim(),
+    links: commonLinks,
+    faqs: shutterCountFaqs,
+  },
+  {
+    path: "/metadata-remover",
+    file: "metadata-remover.html",
+    ogType: "website",
+    h1: "Metadata Remover – Remove Metadata from Photos",
+    contentHtml: `
+<h1>Metadata Remover – Remove Metadata from Photos</h1>
+<p>Remove all metadata from photos in bulk — EXIF, GPS location, XMP and IPTC — in your browser, without re-encoding the pixels and without uploading anything. Free, no account, ZIP download for batches. HEIC files are saved as JPG.</p>
+<h2>What metadata is hiding in your photos?</h2>
+<p>A typical phone photo carries the GPS coordinates where it was taken, the exact date and time, camera and lens model, exposure settings and editing history. Marketplaces, forums and email attachments usually pass the file through untouched, so anyone who downloads it can read all of that with a free <a href="/exif-viewer">EXIF viewer</a>.</p>
+<h2>How this metadata remover works</h2>
+<p>Photo formats store metadata in labelled header blocks, separate from the compressed pixel data. This tool deletes those blocks — APP1 EXIF and XMP, APP13 IPTC and comments in JPEG; eXIf and text chunks in PNG; EXIF and XMP chunks in WebP — leaving pixel data byte-identical, then re-scans the cleaned file and reports the read-back result. The ICC colour profile is kept so colours do not shift. To strip only location, use <a href="/remove-gps-from-photo">remove GPS from photos</a>; for the field-by-field EXIF report, use the <a href="/exif-remover">EXIF remover</a>. Videos and PDFs have dedicated tools: <a href="/remove-metadata-from-video">video metadata remover</a> and <a href="/pdf-metadata-remover">PDF metadata remover</a>.</p>
+${faqHtml(metadataRemoverFaqs)}
+`.trim(),
+    links: commonLinks,
+    faqs: metadataRemoverFaqs,
+  },
+  {
+    path: "/exif-remover",
+    file: "exif-remover.html",
+    ogType: "website",
+    h1: "EXIF Remover – Remove EXIF Data from Photos",
+    contentHtml: `
+<h1>EXIF Remover – Remove EXIF Data from Photos</h1>
+<p>Remove EXIF data from photos in your browser — GPS location, camera, date and maker notes — with a before/after field list and a verified-clean read-back for every file. Free, no account, nothing uploaded. HEIC files are saved as JPG.</p>
+<h2>What is EXIF data, and why remove it?</h2>
+<p>EXIF is the metadata standard cameras and phones write into every photo: when it was taken, with what camera and lens, at what settings — and, if location was on, the GPS coordinates of where you were standing. A single photo shared as an original file can reveal your home address to anyone who opens it in an <a href="/exif-viewer">EXIF viewer</a>.</p>
+<h2>How the removal is verified</h2>
+<h2>What an EXIF block typically contains</h2>
+<p>Open a phone photo in an EXIF viewer and you will usually find dozens of fields: make and model, lens, focal length, aperture, shutter speed, ISO, flash state, the date and time to the second, image dimensions, orientation, software version, and — when location was on — latitude, longitude, altitude and the GPS timestamp. Camera bodies add maker notes with serial numbers and settings only the manufacturer documents. Individually most fields are harmless; together they identify the device, the moment and often the place. That combination is what removal is for.</p>
+<p>Before removal the tool lists the EXIF fields it found; after removal it re-parses the cleaned file and reports the field count, which should read EXIF fields N to 0, plus a scan for remaining metadata blocks. Pixel data is not re-encoded for JPG, PNG or WebP. For bulk cleaning of every metadata type use the <a href="/metadata-remover">metadata remover</a>; to strip only location use <a href="/remove-gps-from-photo">remove GPS from photos</a>.</p>
+${faqHtml(exifRemoverFaqs)}
+`.trim(),
+    links: commonLinks,
+    faqs: exifRemoverFaqs,
+  },
+  {
+    path: "/remove-metadata-from-video",
+    file: "remove-metadata-from-video.html",
+    ogType: "website",
+    h1: "Remove Metadata from Video (MP4 & MOV)",
+    contentHtml: `
+<h1>Remove Metadata from Video (MP4 &amp; MOV)</h1>
+<p>Strip GPS location, recording dates and XMP from MP4 and MOV videos in your browser — without re-encoding, so quality is untouched and the file never leaves your device. Free, no account.</p>
+<h2>Your videos carry location too</h2>
+<p>Phones embed GPS coordinates, recording time and device details into MP4 and MOV files. Share the original file and anyone can read exactly where and when it was recorded. For photos, use the <a href="/metadata-remover">metadata remover</a>.</p>
+<h2>How removal works without re-encoding</h2>
+<h2>What phone videos store</h2>
+<p>A typical phone recording carries the GPS coordinates of the recording spot in a location tag, the creation time to the second, the device model, and sometimes a title or description added by the recording app. Editing apps add their own tags and XMP history. None of this is visible during playback, and platforms that serve the original file — email attachments, cloud-drive links, some messaging apps in document mode — pass it all through. The check is the same as for photos: if the original file is shared, its metadata is shared.</p>
+<p>Location and tags live in the udta box, descriptive metadata in meta, and XMP in uuid boxes; timestamps sit in the mvhd, tkhd and mdhd headers. Cutting boxes out would shift every byte offset the file uses to find its frames, so the tool blanks them in place into standard free boxes and zeroes the timestamps. Streams stay byte-identical and the output is the same size as the input. A read-back scan confirms no metadata boxes remain. MP4/MOV only; MKV, AVI and WebM are rejected rather than half-processed.</p>
+${faqHtml(videoMetadataFaqs)}
+`.trim(),
+    links: commonLinks,
+    faqs: videoMetadataFaqs,
+  },
+  {
+    path: "/geotagged-photos-sample",
+    file: "geotagged-photos-sample.html",
+    ogType: "website",
+    h1: "Geotagged Photos Sample – Free Download",
+    contentHtml: `
+<h1>Geotagged Photos Sample – Free Download</h1>
+<p>Free sample geotagged photos with real EXIF GPS coordinates — five cities across both hemispheres, generated images you can use for testing. Download individually or as a ZIP: <a href="/samples/geotagged-photos-sample.zip">geotagged-photos-sample.zip</a>.</p>
+<h2>Sample coordinates</h2>
+<table>
+<thead><tr><th>Place</th><th>Latitude</th><th>Longitude</th><th>File</th></tr></thead>
+<tbody>
+<tr><td>New York City, USA</td><td>40.7128</td><td>-74.0060</td><td><a href="/samples/sample-geotagged-photo-new-york.jpg">sample-geotagged-photo-new-york.jpg</a></td></tr>
+<tr><td>London, UK</td><td>51.5074</td><td>-0.1278</td><td><a href="/samples/sample-geotagged-photo-london.jpg">sample-geotagged-photo-london.jpg</a></td></tr>
+<tr><td>Sydney, Australia</td><td>-33.8688</td><td>151.2093</td><td><a href="/samples/sample-geotagged-photo-sydney.jpg">sample-geotagged-photo-sydney.jpg</a></td></tr>
+<tr><td>Tokyo, Japan</td><td>35.6762</td><td>139.6503</td><td><a href="/samples/sample-geotagged-photo-tokyo.jpg">sample-geotagged-photo-tokyo.jpg</a></td></tr>
+<tr><td>Cape Town, South Africa</td><td>-33.9249</td><td>18.4241</td><td><a href="/samples/sample-geotagged-photo-cape-town.jpg">sample-geotagged-photo-cape-town.jpg</a></td></tr>
+</tbody>
+</table>
+<h2>What to do with them</h2>
+<h2>How the samples were made</h2>
+<p>Each sample starts as a generated skyline illustration, so there is no photographer's copyright attached and the files can be redistributed freely. Standard EXIF GPS tags — latitude and longitude as degree/minute/second rationals with hemisphere references, plus altitude — are then written into the JPEG header, together with make, model, description and date fields, exactly as a phone camera would write them. The five cities were chosen to cover the cases parsers get wrong: northern and western hemispheres (New York, London), southern and eastern (Sydney), northern and eastern (Tokyo), and southern and western (Cape Town). Sign errors in GPS handling almost always come from hemisphere references, so a fixture set with only northern coordinates proves very little.</p>
+<p>Because the coordinates are known and published in the table above, the samples also work as a regression test for your own pipeline: upload one to your app, read the location back, and compare against the table. If your upload flow is supposed to strip location for privacy, run a sample through it and check the result with our <a href="/exif-viewer">EXIF viewer</a> — if coordinates survive, the stripping is not working. The same check applies to our own tools: the <a href="/metadata-remover">metadata remover</a> and <a href="/remove-gps-from-photo">remove GPS</a> pages verify their output by reading it back, and these samples are the files we test with.</p>
+<p>Open one in the <a href="/gps-finder">GPS Finder</a> to see its coordinates plotted on a map, or in the <a href="/exif-viewer">EXIF viewer</a> for the full tag list. Run one through the <a href="/metadata-remover">metadata remover</a> and verify the coordinates are gone, or re-tag one with the <a href="/">geotagger</a>. The images are generated illustrations, free to redistribute in tutorials and test suites; the EXIF GPS structure is the same standard structure a phone camera writes.</p>
+${faqHtml(sampleFaqs)}
+`.trim(),
+    links: commonLinks,
+    faqs: sampleFaqs,
+  },
+  {
+    path: "/pdf-metadata-remover",
+    file: "pdf-metadata-remover.html",
+    ogType: "website",
+    h1: "PDF Metadata Remover",
+    contentHtml: `
+<h1>PDF Metadata Remover</h1>
+<p>Remove PDF metadata in your browser — title, author, dates, XMP and document ID — without touching the content and without uploading the file. Free, no account, batch supported.</p>
+<h2>What your PDFs reveal</h2>
+<p>Every PDF carries a document information dictionary: title, author name, creating software and timestamps. Many also carry an XMP metadata stream and a document ID that can link copies together.</p>
+<h2>How it works</h2>
+<h2>When to clean a PDF before sending</h2>
+<p>CVs and cover letters often carry the author's full name, the word processor version and editing timestamps. Invoices and quotes can reveal internal file paths in the title field. Contracts and reports may carry a document ID that links every copy you sent to different recipients. None of that is visible on the page, which is exactly why it gets overlooked: document properties are checked by recipients who know where to look, and by automated systems that index them. Cleaning metadata before a PDF leaves your organisation is a thirty-second step that removes a whole class of accidental disclosure.</p>
+<p>Batch cleaning works the same way for a folder of documents: drop in several PDFs, and each is processed locally and offered individually or as a ZIP, with a per-file report of what was blanked and the read-back result. Files with no metadata values are reported as already clean rather than silently passed through, so an empty report means the document genuinely had nothing to remove.</p>
+<p>Values are blanked in place at exactly the same byte length, so internal cross-reference offsets stay valid and the file opens normally with empty document properties. A read-back scan confirms the fields are empty. Encrypted PDFs are rejected rather than corrupted. This removes metadata only — it does not redact content, annotations or attachments. For photos and videos see the <a href="/exif-remover">EXIF remover</a> and <a href="/remove-metadata-from-video">video metadata remover</a>.</p>
+${faqHtml(pdfMetadataFaqs)}
+`.trim(),
+    links: commonLinks,
+    faqs: pdfMetadataFaqs,
+  },
+  {
+    path: "/add-timestamp-to-photo",
+    file: "add-timestamp-to-photo.html",
+    ogType: "website",
+    h1: "Add Timestamp to Photo",
+    contentHtml: `
+<h1>Add Timestamp to Photo</h1>
+<p>Add a date stamp to photos in bulk, using each photo's EXIF date taken when the file has one. Runs in your browser, nothing uploaded, ZIP download. HEIC photos are saved as JPG.</p>
+<h2>How to tell when a photo was taken</h2>
+<p>The reliable answer is the EXIF DateTimeOriginal field inside the original file. This tool reads that field for every photo and stamps it onto the copy; if a file has no EXIF date, the result line says the stamp used your chosen date instead. To inspect dates alongside camera and GPS data, use the <a href="/exif-viewer">EXIF viewer</a>. The file modified date is not reliable: copying, editing and downloading all change it.</p>
+<h2>Why stamp a photo?</h2>
+<h2>Choosing format and placement</h2>
+<p>ISO format (2026-12-12) sorts correctly and reads the same in every country, which is why it is the default. US and EU slash formats are there for audiences who expect them, and the long form suits family albums and printed reports. Bottom-right is the classic camera-imprint position; top corners work better when the bottom of the frame carries detail you cannot cover, such as a document edge or a product label. The stamp scales with image width, so a batch of mixed sizes gets consistent-looking stamps, and a translucent backing keeps the text readable over bright skies and white walls.</p>
+<p>Evidence and records where the date must be visible in the image itself, family archives that make sense years later, and listings or reports where a visible date survives screenshots and re-uploads. A burned-in stamp is only as honest as the date behind it — keep the original file with its metadata intact for anything contested.</p>
+${faqHtml(timestampFaqs)}
+`.trim(),
+    links: commonLinks,
+    faqs: timestampFaqs,
+  },
+  {
+    path: "/blog/how-to-add-location-to-a-photo",
+    file: "blog-how-to-add-location-to-a-photo.html",
+    ogType: "article",
+    h1: "How to Add Location to a Photo",
+    sourceFile: `${BLOG_DIR}/how-to-add-location-to-a-photo.tsx`,
+    links: commonLinks,
+  },
+  {
+    path: "/blog/best-geotagging-apps",
+    file: "blog-best-geotagging-apps.html",
+    ogType: "article",
+    h1: "Best Geotagging Apps for iPhone and Android",
+    sourceFile: `${BLOG_DIR}/best-geotagging-apps.tsx`,
+    links: commonLinks,
+  },
 ];
 
 function escapeHtml(value: string) {
@@ -1514,6 +1755,7 @@ function expandBlogExtras(jsx: string) {
 function jsxToHtml(jsx: string) {
   return expandBlogExtras(jsx)
     .replace(/\{\/\*[\s\S]*?\*\/\}/g, "") // JSX comments
+    .replace(/<Adsterra\w+\s*\/>/g, "") // ad slots have no crawlable content
     .replace(/<Link\b[\s\S]*?href="([^"]*)"[\s\S]*?>/g, '<a href="$1">')
     .replace(/<\/Link>/g, "</a>")
     .replace(/\s+className="[^"]*"/g, "")
@@ -1528,9 +1770,14 @@ function jsxToHtml(jsx: string) {
 
 async function articleFromSource(sourceFile: string) {
   const src = await readFile(path.resolve(sourceFile), "utf-8");
-  const articleMatch = src.match(/<article\b[^>]*>([\s\S]*?)<\/article>/);
+  let articleMatch = src.match(/<article\b[^>]*>([\s\S]*?)<\/article>/);
+  if (!articleMatch) {
+    // Blog guides built on the shared BlogPageLayout shell keep the article
+    // body as the layout's children instead of a literal <article> element.
+    articleMatch = src.match(/<BlogPageLayout\b[\s\S]*?>\s*([\s\S]*?)<\/BlogPageLayout>/);
+  }
   if (!articleMatch) throw new Error(`No <article> found in ${sourceFile}`);
-  const h1Match = src.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/);
+  const h1Match = src.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/) ?? src.match(/\bh1="([^"]+)"/);
   const introMatch = src.match(/<\/h1>\s*<p\b[^>]*>([\s\S]*?)<\/p>/);
   const h1 = h1Match ? jsxToHtml(h1Match[1]).replace(/\s+/g, " ").trim() : "";
   const intro = introMatch ? jsxToHtml(introMatch[1]).replace(/\s+/g, " ").trim() : "";
@@ -1618,12 +1865,22 @@ function schemaFor(route: RouteMeta) {
     });
   }
 
-  // The GPS Finder is a genuine web application, not just a document.
-  if (route.path === "/gps-finder") {
+  // Tool pages are genuine web applications, not just documents.
+  const TOOL_APP_NAMES: Record<string, string> = {
+    "/gps-finder": "GPS Photo Finder",
+    "/shutter-count-checker": "Camera Shutter Count Checker",
+    "/metadata-remover": "Metadata Remover",
+    "/exif-remover": "EXIF Remover",
+    "/remove-metadata-from-video": "Video Metadata Remover",
+    "/geotagged-photos-sample": "Geotagged Photos Sample",
+    "/pdf-metadata-remover": "PDF Metadata Remover",
+    "/add-timestamp-to-photo": "Add Timestamp to Photo",
+  };
+  if (route.path in TOOL_APP_NAMES) {
     schemas.push({
       "@context": "https://schema.org",
       "@type": "WebApplication",
-      name: "GPS Photo Finder",
+      name: TOOL_APP_NAMES[route.path],
       applicationCategory: "PhotographyApplication",
       operatingSystem: "Web Browser",
       browserRequirements: "Chrome, Firefox, Safari, Edge",
@@ -1632,11 +1889,8 @@ function schemaFor(route: RouteMeta) {
       image: OG_IMAGE,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD", availability: "https://schema.org/InStock" },
       featureList: [
-        "Read EXIF GPS coordinates from photos",
-        "Show photo location on an interactive map",
-        "Copy coordinates or open in Google Maps",
-        "JPG, PNG, WebP and HEIC support",
         "Runs entirely in the browser — no uploads",
+        "Free, no account",
       ],
       publisher: PUBLISHER,
     });

@@ -320,5 +320,68 @@ export const SEO_CONFIG = {
     canonical: "/what-is-geotagging",
     ogType: "article",
     keywords: "what is geotagging, geotag meaning, geotagging photos, geo tag, how to geotag photos, geotagging privacy"
+  },
+  shutterCount: {
+    title: "Camera Shutter Count Checker Online – Free, No Upload",
+    description: "Check a camera's shutter count from an original JPG or RAW file in your browser. Nikon, Sony, Pentax and Fujifilm maker notes read locally, never uploaded.",
+    canonical: "/shutter-count-checker",
+    ogType: "website",
+    keywords: "camera shutter count, shutter count checker, check shutter count, nikon shutter count, canon shutter count, sony shutter count, shutter actuations"
+  },
+  metadataRemover: {
+    title: "Metadata Remover Online – Remove Metadata from Photos",
+    description: "Remove metadata from photos in bulk in your browser: EXIF, GPS, XMP and IPTC stripped without re-encoding. Free, no account, files never uploaded, ZIP out.",
+    canonical: "/metadata-remover",
+    ogType: "website",
+    keywords: "metadata remover, remove metadata from photo, remove metadata online, photo metadata remover, metadata cleaner, clean metadata, strip metadata"
+  },
+  exifRemover: {
+    title: "EXIF Remover Online – Remove EXIF Data from Photos Free",
+    description: "Remove EXIF data from JPG, PNG, WebP and HEIC photos in your browser, with a before/after field list and verified-clean check. HEIC saved as JPG. Free.",
+    canonical: "/exif-remover",
+    ogType: "website",
+    keywords: "exif remover, remove exif data, exif data remover, remove exif, strip exif data, exif cleaner, delete exif data from photo"
+  },
+  removeVideoMetadata: {
+    title: "Remove Metadata from Video Online – MP4 & MOV, No Upload",
+    description: "Strip GPS location, dates and XMP from MP4 and MOV videos in your browser without re-encoding, so quality is untouched. Free, no account, never uploaded.",
+    canonical: "/remove-metadata-from-video",
+    ogType: "website",
+    keywords: "remove metadata from video, video metadata remover, remove location from video, strip video gps, mp4 metadata remover, mov metadata"
+  },
+  geotaggedSample: {
+    title: "Geotagged Photos Sample – Free Download with Real GPS",
+    description: "Download free sample geotagged photos with real EXIF GPS coordinates for testing geotagging tools, EXIF viewers and map apps. Five cities, JPG and ZIP.",
+    canonical: "/geotagged-photos-sample",
+    ogType: "website",
+    keywords: "geotagged photos sample, sample geotagged photo, geotagged image example, gps photo sample download, exif gps test photo"
+  },
+  pdfMetadataRemover: {
+    title: "PDF Metadata Remover Online – Strip Title & Author Free",
+    description: "Remove PDF metadata in your browser: title, author, dates, XMP and document ID blanked without touching content. Free, no account, files never uploaded.",
+    canonical: "/pdf-metadata-remover",
+    ogType: "website",
+    keywords: "pdf metadata remover, remove pdf metadata, strip pdf author, pdf metadata cleaner, remove title from pdf"
+  },
+  addTimestamp: {
+    title: "Add Timestamp to Photo Online Free – Date Stamp Photos",
+    description: "Add a date and time stamp to photos in your browser, in bulk, using each photo's EXIF date taken. Free, no account, photos never uploaded. ZIP download.",
+    canonical: "/add-timestamp-to-photo",
+    ogType: "website",
+    keywords: "add timestamp to photo, timestamp photo, date stamp photo online, add date to photo, photo timestamp overlay, how to tell when a photo was taken"
+  },
+  blogAddLocation: {
+    title: "How to Add Location to a Photo: iPhone, Android & Online",
+    description: "Add location to a photo that has none: iPhone and Android steps, Google Photos limits, and a free browser tool to geotag any photo with no upload.",
+    canonical: "/blog/how-to-add-location-to-a-photo",
+    ogType: "article",
+    keywords: "how to add location to a photo, how to geotag a photo, add location to photo online, add geotag to photo, photo missing location"
+  },
+  blogGeotaggingApps: {
+    title: "Best Geotagging Apps 2026: iPhone & Android Camera Apps",
+    description: "Geotagging apps for iPhone and Android compared: camera apps that stamp GPS on photos, offline options and free picks. Honest notes, no invented ratings.",
+    canonical: "/blog/best-geotagging-apps",
+    ogType: "article",
+    keywords: "geotagging app, geotag app, geotagging app free, best gps camera app, geotag photos app iphone android"
   }
 };
