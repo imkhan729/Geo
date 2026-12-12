@@ -22,7 +22,8 @@
     "test:batch-geotag": "tsx script/test-batch-geotag.ts",
     "test:qa": "tsx script/test-prelaunch-qa.ts",
     "test:live": "tsx script/test-postlaunch-live.ts",
-    "test:dist": "node script/verify-dist.mjs"
+    "test:dist": "node script/verify-dist.mjs",
+    "test:new-tools": "tsx script/test-new-tools.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
