@@ -9,7 +9,7 @@
 
 Site: https://freegeotagger.com
 Contact: contact@freegeotagger.com
-Updated: December 9, 2026
+Updated: December 12, 2026
 
 ## Tools
 
@@ -31,6 +31,23 @@ Updated: December 9, 2026
 - **GPS Coordinate Converter** (https://freegeotagger.com/coordinate-converter) —
   convert between decimal degrees, DMS and degrees-decimal-minutes (DDM), then
   geotag photos with the result.
+- **Camera Shutter Count Checker** (https://freegeotagger.com/shutter-count-checker) —
+  read shutter actuations from an original JPG/RAW file's maker notes (Nikon,
+  Sony, Pentax, Ricoh, Fujifilm). Canon does not store a count in most EOS
+  photo files; the page says so rather than guessing.
+- **Metadata Remover** (https://freegeotagger.com/metadata-remover) — strip all
+  metadata (EXIF, GPS, XMP, IPTC) from photos in bulk without re-encoding
+  pixels; verified by read-back. HEIC saved as JPG.
+- **EXIF Remover** (https://freegeotagger.com/exif-remover) — remove EXIF data
+  with a before/after field list and verified-clean check.
+- **Video Metadata Remover** (https://freegeotagger.com/remove-metadata-from-video) —
+  blank GPS/dates/XMP boxes in MP4/MOV without re-encoding (same file size).
+- **PDF Metadata Remover** (https://freegeotagger.com/pdf-metadata-remover) —
+  blank title/author/dates/XMP/document ID in PDFs. Metadata only, not redaction.
+- **Add Timestamp to Photo** (https://freegeotagger.com/add-timestamp-to-photo) —
+  date-stamp photos in bulk from EXIF date taken, with an honest fallback date.
+- **Geotagged Photos Sample** (https://freegeotagger.com/geotagged-photos-sample) —
+  free generated sample JPGs with real EXIF GPS for five cities, plus a ZIP.
 
 ## Key facts
 
@@ -70,6 +87,10 @@ Updated: December 9, 2026
 - [Best Geotagging Tools Compared (2026)](https://freegeotagger.com/blog/best-free-photo-geotagging-tools):
   free and paid tools compared on price, batch limits and upload vs in-browser
   processing. Includes our own tool, disclosed.
+- [How to Add Location to a Photo](https://freegeotagger.com/blog/how-to-add-location-to-a-photo):
+  iPhone, Android and browser methods, and what Google/Apple Photos cannot do.
+- [Best Geotagging Apps](https://freegeotagger.com/blog/best-geotagging-apps):
+  iPhone/Android GPS camera apps, what to check before installing, no invented ratings.
 
 ## Site information
 

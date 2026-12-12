@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+
+  <!-- Progressive enhancement: mark that JS is active before the body paints, so the
+       prerendered SEO fallback is hidden from real users (no content flash / layout shift).
+       The fallback stays in the raw HTML for crawlers; React renders the real UI on top. -->
+  <script>document.documentElement.className += ' js';</script>
+  <style>
+    /* Reserve viewport height so React mounting into #root causes no layout shift (CLS). */
+    #root { min-height: 100vh; }
+    /* Hide the crawlable prerendered content once JS runs; React replaces #root on mount. */
+    .js #static-seo-content { display: none !important; }
+  </style>
+
+  <title>Best Geotagging Apps 2026: iPhone &amp; Android Camera Apps</title>
+  <meta name="description" content="Geotagging apps for iPhone and Android compared: camera apps that stamp GPS on photos, offline options and free picks. Honest notes, no invented ratings." />
+  <meta name="keywords" content="geotagging app, geotag app, geotagging app free, best gps camera app, geotag photos app iphone android" />
+  <meta name="author" content="FreeGeoTagger" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="rating" content="general" />
+  <meta name="revisit-after" content="7 days" />
+  <meta name="msvalidate.01" content="E0D90E8F27DE42939B95E0528659FECA" />
+
+  <link rel="canonical" href="https://freegeotagger.com/blog/best-geotagging-apps" />
+
+  <!-- Google Consent Mode v2 defaults (must run before ad/analytics scripts) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'wait_for_update': 500
+    });
+    // Apply a previously saved choice immediately so returning visitors aren't re-gated.
+    try {
+      if (localStorage.getItem('fgt-cookie-consent') === 'accepted') {
+        gtag('consent', 'update', {
+          'ad_storage': 'granted',
+          'ad_user_data': 'granted',
+          'ad_personalization': 'granted',
+          'analytics_storage': 'granted'
+        });
+      }
+    } catch (e) { /* localStorage unavailable */ }
+  </script>
+
+  <!-- Google tag (gtag.js) — Google Analytics 4. Loaded after the consent defaults above so
+       measurement respects Consent Mode v2. dataLayer/gtag are already defined by that block. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BWMMC6PP63"></script>
+  <script>
+    gtag('js', new Date());
+    // Sends the page_view for the initial load. Because this is a SPA, subsequent
+    // client-side route changes send their own page_view (client/src/lib/analytics.ts).
+    gtag('config', 'G-BWMMC6PP63', { send_page_view: false }); // SPA sends page_view per route (lib/analytics.ts)
+  </script>
+
+  <!-- Open Graph -->
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Best Geotagging Apps 2026: iPhone &amp; Android Camera Apps" />
+  <meta property="og:description" content="Geotagging apps for iPhone and Android compared: camera apps that stamp GPS on photos, offline options and free picks. Honest notes, no invented ratings." />
+  <meta property="og:url" content="https://freegeotagger.com/blog/best-geotagging-apps" />
+  <meta property="og:site_name" content="FreeGeoTagger" />
+  <meta property="og:image" content="https://freegeotagger.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="FreeGeoTagger – Free browser-based photo geotagging tool" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@freegeotagger" />
+  <meta name="twitter:creator" content="@freegeotagger" />
+  <meta name="twitter:title" content="Best Geotagging Apps 2026: iPhone &amp; Android Camera Apps" />
+  <meta name="twitter:description" content="Geotagging apps for iPhone and Android compared: camera apps that stamp GPS on photos, offline options and free picks. Honest notes, no invented ratings." />
+  <meta name="twitter:image" content="https://freegeotagger.com/og-image.png" />
+  <meta name="twitter:image:alt" content="FreeGeoTagger – Free browser-based photo geotagging tool" />
+
+  <!-- PWA / App -->
+  <meta name="application-name" content="FreeGeoTagger" />
+  <meta name="apple-mobile-web-app-title" content="FreeGeoTagger" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#2D6A4F" />
+  <meta name="msapplication-TileColor" content="#2D6A4F" />
+
+  <!-- Icons -->
+  <link rel="icon" type="image/png" href="/favicon.png?v=2" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+
+  <!-- DNS prefetch for map tiles -->
+  <link rel="dns-prefetch" href="https://tile.openstreetmap.org" />
+  <link rel="dns-prefetch" href="https://nominatim.openstreetmap.org" />
+
+  <!-- Structured Data: SoftwareApplication -->
+  <!-- Structured Data: WebPage -->
+  <!-- Structured Data: Organization -->
+  <!-- Structured Data: HowTo -->
+  <!-- Structured Data: WebSite (Site name and Google Search discovery) -->
+  <script type="module" crossorigin src="/assets/index-BClQmegb.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CPoh-HOp.css">
+  <script type="application/ld+json" data-schema="static-blog-best-geotagging-apps.html-0">{"@context":"https://schema.org","@type":"Article","headline":"Best Geotagging Apps for iPhone and Android","name":"Best Geotagging Apps for iPhone and Android","url":"https://freegeotagger.com/blog/best-geotagging-apps","description":"Geotagging apps for iPhone and Android compared: camera apps that stamp GPS on photos, offline options and free picks. Honest notes, no invented ratings.","image":{"@type":"ImageObject","url":"https://freegeotagger.com/screenshots/geotag-tool-mobile.jpg","width":430,"height":760,"caption":"The same tool on a phone — it runs in Safari and Chrome for mobile with no app install."},"datePublished":"2026-12-12","dateModified":"2026-12-12","author":{"@type":"Person","name":"Jimmy Dickinson","url":"https://freegeotagger.com/about"},"publisher":{"@type":"Organization","name":"FreeGeoTagger","url":"https://freegeotagger.com","logo":{"@type":"ImageObject","url":"https://freegeotagger.com/favicon.png","width":289,"height":289}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://freegeotagger.com/blog/best-geotagging-apps"},"inLanguage":"en-US","isPartOf":{"@type":"WebSite","name":"FreeGeoTagger","url":"https://freegeotagger.com"},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".key-takeaways","h1"]},"abstract":"A geotagging app stamps GPS coordinates onto photos as you take them, or adds them afterwards — those are different jobs and different apps. Your phone's built-in camera already geotags for free when location permission is on; a dedicated app earns its place with overlays, offline maps or batch workflows. Check what an app does with your photos: on-device processing and no account are worth more than extra filters. For photos already taken, a browser tool adds EXIF GPS without installing anything."}</script>
+  <script type="application/ld+json" data-schema="static-blog-best-geotagging-apps.html-1">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freegeotagger.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://freegeotagger.com/blog"},{"@type":"ListItem","position":3,"name":"Best Geotagging Apps for iPhone and Android","item":"https://freegeotagger.com/blog/best-geotagging-apps"}]}</script>
+  <script type="application/ld+json" data-schema="static-blog-best-geotagging-apps.html-2">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the best free geotagging app?","acceptedAnswer":{"@type":"Answer","text":"For most people it is the camera app already on the phone, with location permission turned on — it writes standard EXIF GPS for free. Dedicated GPS camera apps add visible stamps, coordinates overlays and field-work features."}},{"@type":"Question","name":"Do geotagging apps work offline?","acceptedAnswer":{"@type":"Answer","text":"GPS positioning itself works offline; it is map tiles and address search that need data. Apps with downloadable offline maps keep working in the field, and the coordinates are written to the photo either way."}},{"@type":"Question","name":"Can an app add location to photos I already took?","acceptedAnswer":{"@type":"Answer","text":"Some can, but many camera apps only tag new photos. For existing photos, a tool that writes EXIF GPS directly — including browser tools with no install — is usually faster."}},{"@type":"Question","name":"Is it safe to geotag every photo?","acceptedAnswer":{"@type":"Answer","text":"Geotagging is useful for your own archive and risky for public sharing, because anyone with the original file can read the coordinates. Tag freely, then remove GPS from copies you publish."}}]}</script>
+</head>
+
+<body>
+  <div id="root">
+<main id="static-seo-content" style="max-width: 820px; margin: 40px auto; padding: 0 20px; font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; line-height: 1.65;">
+<h1>Best Geotagging Apps for iPhone and Android</h1>
+<p class="byline"><span>By <span rel="author">Jimmy Dickinson</span></span> &middot; <span>Published <time datetime="2026-12-12">December 12, 2026</time></span></p>
+<p>
+        A geotagging app does one of two jobs: it stamps GPS coordinates onto photos <em>as you take them</em> (a GPS camera app), or it adds coordinates to photos <em>you already have</em>. Those are different tools, and confusing them is why many people install an app and still cannot fix the photo in front of them. This page covers phone apps; for web and desktop tools, see our <a href="/blog/best-free-photo-geotagging-tools">best geotagging tools comparison</a>.
+      </p>
+
+      <figure>
+<img src="/screenshots/geotag-tool-mobile.jpg" alt="FreeGeoTagger running in a mobile browser, showing the photo drop area sized for a phone screen." width="430" height="760" loading="lazy" decoding="async" />
+<figcaption>The same tool on a phone — it runs in Safari and Chrome for mobile with no app install.</figcaption>
+</figure>
+      <aside class="key-takeaways">
+<h2>Key takeaways</h2>
+<ul>
+<li>A geotagging app stamps GPS coordinates onto photos as you take them, or adds them afterwards — those are different jobs and different apps.</li>
+<li>Your phone's built-in camera already geotags for free when location permission is on; a dedicated app earns its place with overlays, offline maps or batch workflows.</li>
+<li>Check what an app does with your photos: on-device processing and no account are worth more than extra filters.</li>
+<li>For photos already taken, a browser tool adds EXIF GPS without installing anything.</li>
+</ul>
+</aside>
+
+      <h2>Start with the camera already on your phone</h2>
+      <p>
+        The built-in Camera app on iPhone and Android writes standard EXIF GPS into every photo when location permission is on — free, no account, no watermark, and the coordinates are exactly what photo libraries and map apps expect. For holiday snaps and everyday archiving, that is genuinely the best geotagging app, because it is already there and already trusted. Our <a href="/blog/how-to-add-gps-to-iphone-photos">iPhone guide</a> and <a href="/blog/how-to-geotag-photos-android">Android guide</a> show the permission settings.
+      </p>
+      <p>
+        A dedicated app earns its place when you need something the stock camera does not do:
+      </p>
+      <ul>
+        <li><strong>Visible stamps</strong> — coordinates, address, date and a map thumbnail burned into the image for site inspections, deliveries and field reports.</li>
+        <li><strong>Offline maps</strong> — downloadable map areas for work beyond mobile coverage. GPS itself works offline; map tiles and address lookup are what need data.</li>
+        <li><strong>Field workflows</strong> — project folders, notes, compass bearing, altitude and export bundles for construction, surveying and insurance work.</li>
+        <li><strong>Batch editing</strong> — applying one location to many existing photos, which stock gallery apps mostly cannot do.</li>
+      </ul>
+
+      <h2>What to check before installing a geotagging app</h2>
+      <ul>
+        <li><strong>Where do photos go?</strong> Prefer apps that process on-device. An app that uploads every photo to its server for stamping is a privacy decision, not just a feature.</li>
+        <li><strong>EXIF or just a stamp?</strong> A visible overlay is not metadata. Check whether the app also writes real EXIF GPS, or your photo library will not place the photo on a map. Verify with an <a href="/exif-viewer">EXIF viewer</a>.</li>
+        <li><strong>Free tier honesty</strong> — watermarks, daily caps and branded stamps are common. Decide whether the paid tier is worth it before a work trip depends on it; prices change often, so check the store listing rather than trusting any roundup, including this one.</li>
+        <li><strong>Permissions</strong> — a camera app needs camera and location. Contacts, call logs and accessibility access are not needed to geotag a photo.</li>
+        <li><strong>Export</strong> — originals out, in standard JPG with EXIF intact, not locked inside the app's cloud.</li>
+      </ul>
+
+      <h2>Free geotagging app vs browser tool</h2>
+      <p>
+        If the photos already exist — from a camera without GPS, a scan, or a messaging app that stripped the location — you may not need an app at all. A browser tool writes EXIF GPS into existing photos with nothing to install: drop the photo into our <a href="/">free geotagger</a>, pin the location, download. For many photos at once, <a href="/batch-geotag-photos">bulk geotagging</a> returns a ZIP. Processing happens on your device, and HEIC files are saved as JPG.
+      </p>
+
+      <h2>The privacy side of geotagging apps</h2>
+      <p>
+        An app that tags everything also tags home. Keep geotagged originals for your archive, and strip location from copies you publish with <a href="/remove-gps-from-photo">remove GPS from photos</a>. Remember that social apps strip EXIF on upload, but email, cloud links and marketplaces usually serve the original file — coordinates included.
+      </p>
+<nav aria-label="Related pages"><ul>
+<li><a href="/">Geotag photos online free</a></li>
+<li><a href="/remove-gps-from-photo">Remove GPS from photos</a></li>
+<li><a href="/batch-geotag-photos">Bulk geotag photos</a></li>
+<li><a href="/exif-viewer">View EXIF data and GPS</a></li>
+<li><a href="/gps-finder">Find where a photo was taken</a></li>
+<li><a href="/coordinate-converter">Convert GPS coordinates</a></li>
+<li><a href="/shutter-count-checker">Check camera shutter count</a></li>
+<li><a href="/metadata-remover">Remove metadata from photos</a></li>
+<li><a href="/exif-remover">Remove EXIF data</a></li>
+<li><a href="/remove-metadata-from-video">Remove metadata from video</a></li>
+<li><a href="/pdf-metadata-remover">Remove PDF metadata</a></li>
+<li><a href="/add-timestamp-to-photo">Add timestamp to photo</a></li>
+<li><a href="/geotagged-photos-sample">Geotagged photos sample</a></li>
+<li><a href="/what-is-geotagging">What is geotagging?</a></li>
+<li><a href="/blog/how-to-geotag-photos-for-google-business-profile">Geotag photos for Google Business Profile</a></li>
+<li><a href="/blog">Geotagging guides</a></li>
+<li><a href="/about">About FreeGeoTagger</a></li>
+<li><a href="/contact">Contact</a></li>
+<li><a href="/blog/how-to-add-gps-to-iphone-photos">How to Geotag Photos on iPhone</a></li>
+<li><a href="/blog/how-to-geotag-photos-android">How to Geotag Photos on Android</a></li>
+<li><a href="/blog/what-is-exif-gps-metadata">What Is EXIF GPS Metadata</a></li>
+</ul></nav>
+</main>
+  </div>
+</body>
+
+</html>

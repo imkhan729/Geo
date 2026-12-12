@@ -104,8 +104,8 @@
   <!-- Structured Data: Organization -->
   <!-- Structured Data: HowTo -->
   <!-- Structured Data: WebSite (Site name and Google Search discovery) -->
-  <script type="module" crossorigin src="/assets/index-Cx_-ZDOk.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-BJD70tmI.css">
+  <script type="module" crossorigin src="/assets/index-BClQmegb.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CPoh-HOp.css">
   <script type="application/ld+json" data-schema="static-blog-what-is-exif-gps-metadata.html-0">{"@context":"https://schema.org","@type":"Article","headline":"What Is EXIF Data?","name":"What Is EXIF Data?","url":"https://freegeotagger.com/blog/what-is-exif-gps-metadata","description":"EXIF is the hidden data inside a photo: camera, settings, date taken and often GPS location. What it stores, how to view it and how to remove it.","image":{"@type":"ImageObject","url":"https://freegeotagger.com/diagrams/exif-gps-structure.png","width":1200,"height":760,"caption":"Diagram: GPS fields live in the APP1 segment's GPS sub-IFD, separate from the compressed pixel data — which is why editing them costs no image quality."},"datePublished":"2026-03-25","dateModified":"2026-07-26","author":{"@type":"Person","name":"Jimmy Dickinson","url":"https://freegeotagger.com/about"},"publisher":{"@type":"Organization","name":"FreeGeoTagger","url":"https://freegeotagger.com","logo":{"@type":"ImageObject","url":"https://freegeotagger.com/favicon.png","width":289,"height":289}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://freegeotagger.com/blog/what-is-exif-gps-metadata"},"inLanguage":"en-US","isPartOf":{"@type":"WebSite","name":"FreeGeoTagger","url":"https://freegeotagger.com"},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".key-takeaways","h1"]},"abstract":"EXIF stands for Exchangeable Image File Format, a standard for storing metadata inside image files. GPS data lives in a dedicated GPS sub-IFD inside the JPEG's APP1 segment, referenced from IFD0 by tag 0x8825. Only four fields are strictly required to place a photo on a map: GPSLatitude, GPSLatitudeRef, GPSLongitude and GPSLongitudeRef. Coordinates are stored as RATIONAL pairs of 32-bit integers in degrees, minutes and seconds — most software converts to and from decimal degrees for you. Because metadata sits separately from the compressed pixel data, editing GPS fields cannot degrade image quality."}</script>
   <script type="application/ld+json" data-schema="static-blog-what-is-exif-gps-metadata.html-1">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freegeotagger.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://freegeotagger.com/blog"},{"@type":"ListItem","position":3,"name":"What Is EXIF Data?","item":"https://freegeotagger.com/blog/what-is-exif-gps-metadata"}]}</script>
   <script type="application/ld+json" data-schema="static-blog-what-is-exif-gps-metadata.html-2">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is EXIF GPS metadata?","acceptedAnswer":{"@type":"Answer","text":"EXIF GPS metadata is location information embedded inside a photo file, including latitude, longitude and optionally altitude, timestamp and compass direction. Apps such as Google Photos, Apple Photos and Lightroom read it to place photos on a map."}},{"@type":"Question","name":"Where exactly is GPS data stored in a JPEG?","acceptedAnswer":{"@type":"Answer","text":"In the APP1 segment, which holds a TIFF-structured block. IFD0 carries camera details and references a GPS sub-IFD by tag 0x8825; the GPS fields live in that sub-directory, entirely separate from the compressed image data."}},{"@type":"Question","name":"Which image formats support EXIF GPS?","acceptedAnswer":{"@type":"Answer","text":"JPEG and TIFF have full native support. HEIC stores location in a compatible metadata block, WebP uses an Exif chunk, and PNG uses an eXIf chunk. RAW formats such as DNG, CR2, NEF and ARW also support GPS fields."}},{"@type":"Question","name":"How are latitude and longitude actually encoded?","acceptedAnswer":{"@type":"Answer","text":"As three RATIONAL values — degrees, minutes and seconds — each a pair of 32-bit integers forming a fraction. A separate reference field records the hemisphere (N/S, E/W), because the numeric values themselves are unsigned."}},{"@type":"Question","name":"Can I add EXIF GPS data to a photo that has none?","acceptedAnswer":{"@type":"Answer","text":"Yes. Any JPEG, PNG, WebP or HEIC file can have GPS fields written into it after the fact. The pixel data is unaffected, so there is no quality cost to adding or correcting coordinates."}},{"@type":"Question","name":"Does editing EXIF data change how the photo looks?","acceptedAnswer":{"@type":"Answer","text":"No. Metadata and pixel data occupy different parts of the file. A tool that only rewrites the metadata segment leaves the image bytes identical, which is why there is no visible change and no generation loss."}}]}</script>
@@ -135,8 +135,6 @@
 <li>Because metadata sits separately from the compressed pixel data, editing GPS fields cannot degrade image quality.</li>
 </ul>
 </aside>
-
-            <AdsterraRectangle />
 
             <p>
               EXIF GPS metadata is what makes Google Photos organize your images on a world map, lets Apple Photos show "Taken near Paris," and allows platforms like Flickr to cluster photos by location. It's also something you can add to any photo after the fact — which is exactly what <a href="/">FreeGeoTagger</a> does.
@@ -294,6 +292,13 @@
 <li><a href="/exif-viewer">View EXIF data and GPS</a></li>
 <li><a href="/gps-finder">Find where a photo was taken</a></li>
 <li><a href="/coordinate-converter">Convert GPS coordinates</a></li>
+<li><a href="/shutter-count-checker">Check camera shutter count</a></li>
+<li><a href="/metadata-remover">Remove metadata from photos</a></li>
+<li><a href="/exif-remover">Remove EXIF data</a></li>
+<li><a href="/remove-metadata-from-video">Remove metadata from video</a></li>
+<li><a href="/pdf-metadata-remover">Remove PDF metadata</a></li>
+<li><a href="/add-timestamp-to-photo">Add timestamp to photo</a></li>
+<li><a href="/geotagged-photos-sample">Geotagged photos sample</a></li>
 <li><a href="/what-is-geotagging">What is geotagging?</a></li>
 <li><a href="/blog/how-to-geotag-photos-for-google-business-profile">Geotag photos for Google Business Profile</a></li>
 <li><a href="/blog">Geotagging guides</a></li>

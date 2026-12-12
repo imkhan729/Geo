@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+
+  <!-- Progressive enhancement: mark that JS is active before the body paints, so the
+       prerendered SEO fallback is hidden from real users (no content flash / layout shift).
+       The fallback stays in the raw HTML for crawlers; React renders the real UI on top. -->
+  <script>document.documentElement.className += ' js';</script>
+  <style>
+    /* Reserve viewport height so React mounting into #root causes no layout shift (CLS). */
+    #root { min-height: 100vh; }
+    /* Hide the crawlable prerendered content once JS runs; React replaces #root on mount. */
+    .js #static-seo-content { display: none !important; }
+  </style>
+
+  <title>EXIF Remover Online – Remove EXIF Data from Photos Free</title>
+  <meta name="description" content="Remove EXIF data from JPG, PNG, WebP and HEIC photos in your browser, with a before/after field list and verified-clean check. HEIC saved as JPG. Free." />
+  <meta name="keywords" content="exif remover, remove exif data, exif data remover, remove exif, strip exif data, exif cleaner, delete exif data from photo" />
+  <meta name="author" content="FreeGeoTagger" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="rating" content="general" />
+  <meta name="revisit-after" content="7 days" />
+  <meta name="msvalidate.01" content="E0D90E8F27DE42939B95E0528659FECA" />
+
+  <link rel="canonical" href="https://freegeotagger.com/exif-remover" />
+
+  <!-- Google Consent Mode v2 defaults (must run before ad/analytics scripts) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'wait_for_update': 500
+    });
+    // Apply a previously saved choice immediately so returning visitors aren't re-gated.
+    try {
+      if (localStorage.getItem('fgt-cookie-consent') === 'accepted') {
+        gtag('consent', 'update', {
+          'ad_storage': 'granted',
+          'ad_user_data': 'granted',
+          'ad_personalization': 'granted',
+          'analytics_storage': 'granted'
+        });
+      }
+    } catch (e) { /* localStorage unavailable */ }
+  </script>
+
+  <!-- Google tag (gtag.js) — Google Analytics 4. Loaded after the consent defaults above so
+       measurement respects Consent Mode v2. dataLayer/gtag are already defined by that block. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BWMMC6PP63"></script>
+  <script>
+    gtag('js', new Date());
+    // Sends the page_view for the initial load. Because this is a SPA, subsequent
+    // client-side route changes send their own page_view (client/src/lib/analytics.ts).
+    gtag('config', 'G-BWMMC6PP63', { send_page_view: false }); // SPA sends page_view per route (lib/analytics.ts)
+  </script>
+
+  <!-- Open Graph -->
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="EXIF Remover Online – Remove EXIF Data from Photos Free" />
+  <meta property="og:description" content="Remove EXIF data from JPG, PNG, WebP and HEIC photos in your browser, with a before/after field list and verified-clean check. HEIC saved as JPG. Free." />
+  <meta property="og:url" content="https://freegeotagger.com/exif-remover" />
+  <meta property="og:site_name" content="FreeGeoTagger" />
+  <meta property="og:image" content="https://freegeotagger.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="FreeGeoTagger – Free browser-based photo geotagging tool" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@freegeotagger" />
+  <meta name="twitter:creator" content="@freegeotagger" />
+  <meta name="twitter:title" content="EXIF Remover Online – Remove EXIF Data from Photos Free" />
+  <meta name="twitter:description" content="Remove EXIF data from JPG, PNG, WebP and HEIC photos in your browser, with a before/after field list and verified-clean check. HEIC saved as JPG. Free." />
+  <meta name="twitter:image" content="https://freegeotagger.com/og-image.png" />
+  <meta name="twitter:image:alt" content="FreeGeoTagger – Free browser-based photo geotagging tool" />
+
+  <!-- PWA / App -->
+  <meta name="application-name" content="FreeGeoTagger" />
+  <meta name="apple-mobile-web-app-title" content="FreeGeoTagger" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#2D6A4F" />
+  <meta name="msapplication-TileColor" content="#2D6A4F" />
+
+  <!-- Icons -->
+  <link rel="icon" type="image/png" href="/favicon.png?v=2" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+
+  <!-- DNS prefetch for map tiles -->
+  <link rel="dns-prefetch" href="https://tile.openstreetmap.org" />
+  <link rel="dns-prefetch" href="https://nominatim.openstreetmap.org" />
+
+  <!-- Structured Data: SoftwareApplication -->
+  <!-- Structured Data: WebPage -->
+  <!-- Structured Data: Organization -->
+  <!-- Structured Data: HowTo -->
+  <!-- Structured Data: WebSite (Site name and Google Search discovery) -->
+  <script type="module" crossorigin src="/assets/index-BClQmegb.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CPoh-HOp.css">
+  <script type="application/ld+json" data-schema="static-exif-remover.html-0">{"@context":"https://schema.org","@type":"WebPage","name":"EXIF Remover – Remove EXIF Data from Photos","url":"https://freegeotagger.com/exif-remover","description":"Remove EXIF data from JPG, PNG, WebP and HEIC photos in your browser, with a before/after field list and verified-clean check. HEIC saved as JPG. Free.","inLanguage":"en-US","isPartOf":{"@type":"WebSite","name":"FreeGeoTagger","url":"https://freegeotagger.com"},"publisher":{"@type":"Organization","name":"FreeGeoTagger","url":"https://freegeotagger.com","logo":{"@type":"ImageObject","url":"https://freegeotagger.com/favicon.png","width":289,"height":289}}}</script>
+  <script type="application/ld+json" data-schema="static-exif-remover.html-1">{"@context":"https://schema.org","@type":"WebApplication","name":"EXIF Remover","applicationCategory":"PhotographyApplication","operatingSystem":"Web Browser","browserRequirements":"Chrome, Firefox, Safari, Edge","url":"https://freegeotagger.com/exif-remover","description":"Remove EXIF data from JPG, PNG, WebP and HEIC photos in your browser, with a before/after field list and verified-clean check. HEIC saved as JPG. Free.","image":"https://freegeotagger.com/og-image.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"},"featureList":["Runs entirely in the browser — no uploads","Free, no account"],"publisher":{"@type":"Organization","name":"FreeGeoTagger","url":"https://freegeotagger.com","logo":{"@type":"ImageObject","url":"https://freegeotagger.com/favicon.png","width":289,"height":289}}}</script>
+  <script type="application/ld+json" data-schema="static-exif-remover.html-2">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freegeotagger.com/"},{"@type":"ListItem","position":2,"name":"EXIF Remover – Remove EXIF Data from Photos","item":"https://freegeotagger.com/exif-remover"}]}</script>
+  <script type="application/ld+json" data-schema="static-exif-remover.html-3">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I remove EXIF data from a photo?","acceptedAnswer":{"@type":"Answer","text":"Drop the photo into the tool and click Remove EXIF data. The EXIF block is deleted in your browser, the result is verified by reading the cleaned file back, and you download the clean copy."}},{"@type":"Question","name":"What EXIF data gets removed?","acceptedAnswer":{"@type":"Answer","text":"Everything in the EXIF block: GPS coordinates, date and time taken, camera and lens model, exposure settings, serial numbers and maker notes. The tool lists fields found before removal and the count afterwards."}},{"@type":"Question","name":"Does removing EXIF data affect image quality?","acceptedAnswer":{"@type":"Answer","text":"No for JPG, PNG and WebP: the EXIF block is deleted without touching pixel data. HEIC photos are converted locally and saved as JPG."}},{"@type":"Question","name":"Can I remove only the GPS and keep the rest of the EXIF?","acceptedAnswer":{"@type":"Answer","text":"Yes — use our Remove GPS tool, which strips only the location fields and keeps camera and date information."}}]}</script>
+</head>
+
+<body>
+  <div id="root">
+<main id="static-seo-content" style="max-width: 820px; margin: 40px auto; padding: 0 20px; font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; line-height: 1.65;">
+<h1>EXIF Remover – Remove EXIF Data from Photos</h1>
+<p>Remove EXIF data from photos in your browser — GPS location, camera, date and maker notes — with a before/after field list and a verified-clean read-back for every file. Free, no account, nothing uploaded. HEIC files are saved as JPG.</p>
+<h2>What is EXIF data, and why remove it?</h2>
+<p>EXIF is the metadata standard cameras and phones write into every photo: when it was taken, with what camera and lens, at what settings — and, if location was on, the GPS coordinates of where you were standing. A single photo shared as an original file can reveal your home address to anyone who opens it in an <a href="/exif-viewer">EXIF viewer</a>.</p>
+<h2>How the removal is verified</h2>
+<h2>What an EXIF block typically contains</h2>
+<p>Open a phone photo in an EXIF viewer and you will usually find dozens of fields: make and model, lens, focal length, aperture, shutter speed, ISO, flash state, the date and time to the second, image dimensions, orientation, software version, and — when location was on — latitude, longitude, altitude and the GPS timestamp. Camera bodies add maker notes with serial numbers and settings only the manufacturer documents. Individually most fields are harmless; together they identify the device, the moment and often the place. That combination is what removal is for.</p>
+<p>Before removal the tool lists the EXIF fields it found; after removal it re-parses the cleaned file and reports the field count, which should read EXIF fields N to 0, plus a scan for remaining metadata blocks. Pixel data is not re-encoded for JPG, PNG or WebP. For bulk cleaning of every metadata type use the <a href="/metadata-remover">metadata remover</a>; to strip only location use <a href="/remove-gps-from-photo">remove GPS from photos</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I remove EXIF data from a photo?</h3>
+<p>Drop the photo into the tool and click Remove EXIF data. The EXIF block is deleted in your browser, the result is verified by reading the cleaned file back, and you download the clean copy.</p>
+<h3>What EXIF data gets removed?</h3>
+<p>Everything in the EXIF block: GPS coordinates, date and time taken, camera and lens model, exposure settings, serial numbers and maker notes. The tool lists fields found before removal and the count afterwards.</p>
+<h3>Does removing EXIF data affect image quality?</h3>
+<p>No for JPG, PNG and WebP: the EXIF block is deleted without touching pixel data. HEIC photos are converted locally and saved as JPG.</p>
+<h3>Can I remove only the GPS and keep the rest of the EXIF?</h3>
+<p>Yes — use our Remove GPS tool, which strips only the location fields and keeps camera and date information.</p>
+<nav aria-label="Related pages"><ul>
+<li><a href="/">Geotag photos online free</a></li>
+<li><a href="/remove-gps-from-photo">Remove GPS from photos</a></li>
+<li><a href="/batch-geotag-photos">Bulk geotag photos</a></li>
+<li><a href="/exif-viewer">View EXIF data and GPS</a></li>
+<li><a href="/gps-finder">Find where a photo was taken</a></li>
+<li><a href="/coordinate-converter">Convert GPS coordinates</a></li>
+<li><a href="/shutter-count-checker">Check camera shutter count</a></li>
+<li><a href="/metadata-remover">Remove metadata from photos</a></li>
+<li><a href="/exif-remover">Remove EXIF data</a></li>
+<li><a href="/remove-metadata-from-video">Remove metadata from video</a></li>
+<li><a href="/pdf-metadata-remover">Remove PDF metadata</a></li>
+<li><a href="/add-timestamp-to-photo">Add timestamp to photo</a></li>
+<li><a href="/geotagged-photos-sample">Geotagged photos sample</a></li>
+<li><a href="/what-is-geotagging">What is geotagging?</a></li>
+<li><a href="/blog/how-to-geotag-photos-for-google-business-profile">Geotag photos for Google Business Profile</a></li>
+<li><a href="/blog">Geotagging guides</a></li>
+<li><a href="/about">About FreeGeoTagger</a></li>
+<li><a href="/contact">Contact</a></li>
+</ul></nav>
+</main>
+  </div>
+</body>
+
+</html>

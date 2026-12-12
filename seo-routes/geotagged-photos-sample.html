@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+
+  <!-- Progressive enhancement: mark that JS is active before the body paints, so the
+       prerendered SEO fallback is hidden from real users (no content flash / layout shift).
+       The fallback stays in the raw HTML for crawlers; React renders the real UI on top. -->
+  <script>document.documentElement.className += ' js';</script>
+  <style>
+    /* Reserve viewport height so React mounting into #root causes no layout shift (CLS). */
+    #root { min-height: 100vh; }
+    /* Hide the crawlable prerendered content once JS runs; React replaces #root on mount. */
+    .js #static-seo-content { display: none !important; }
+  </style>
+
+  <title>Geotagged Photos Sample – Free Download with Real GPS</title>
+  <meta name="description" content="Download free sample geotagged photos with real EXIF GPS coordinates for testing geotagging tools, EXIF viewers and map apps. Five cities, JPG and ZIP." />
+  <meta name="keywords" content="geotagged photos sample, sample geotagged photo, geotagged image example, gps photo sample download, exif gps test photo" />
+  <meta name="author" content="FreeGeoTagger" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="rating" content="general" />
+  <meta name="revisit-after" content="7 days" />
+  <meta name="msvalidate.01" content="E0D90E8F27DE42939B95E0528659FECA" />
+
+  <link rel="canonical" href="https://freegeotagger.com/geotagged-photos-sample" />
+
+  <!-- Google Consent Mode v2 defaults (must run before ad/analytics scripts) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'wait_for_update': 500
+    });
+    // Apply a previously saved choice immediately so returning visitors aren't re-gated.
+    try {
+      if (localStorage.getItem('fgt-cookie-consent') === 'accepted') {
+        gtag('consent', 'update', {
+          'ad_storage': 'granted',
+          'ad_user_data': 'granted',
+          'ad_personalization': 'granted',
+          'analytics_storage': 'granted'
+        });
+      }
+    } catch (e) { /* localStorage unavailable */ }
+  </script>
+
+  <!-- Google tag (gtag.js) — Google Analytics 4. Loaded after the consent defaults above so
+       measurement respects Consent Mode v2. dataLayer/gtag are already defined by that block. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BWMMC6PP63"></script>
+  <script>
+    gtag('js', new Date());
+    // Sends the page_view for the initial load. Because this is a SPA, subsequent
+    // client-side route changes send their own page_view (client/src/lib/analytics.ts).
+    gtag('config', 'G-BWMMC6PP63', { send_page_view: false }); // SPA sends page_view per route (lib/analytics.ts)
+  </script>
+
+  <!-- Open Graph -->
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Geotagged Photos Sample – Free Download with Real GPS" />
+  <meta property="og:description" content="Download free sample geotagged photos with real EXIF GPS coordinates for testing geotagging tools, EXIF viewers and map apps. Five cities, JPG and ZIP." />
+  <meta property="og:url" content="https://freegeotagger.com/geotagged-photos-sample" />
+  <meta property="og:site_name" content="FreeGeoTagger" />
+  <meta property="og:image" content="https://freegeotagger.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="FreeGeoTagger – Free browser-based photo geotagging tool" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@freegeotagger" />
+  <meta name="twitter:creator" content="@freegeotagger" />
+  <meta name="twitter:title" content="Geotagged Photos Sample – Free Download with Real GPS" />
+  <meta name="twitter:description" content="Download free sample geotagged photos with real EXIF GPS coordinates for testing geotagging tools, EXIF viewers and map apps. Five cities, JPG and ZIP." />
+  <meta name="twitter:image" content="https://freegeotagger.com/og-image.png" />
+  <meta name="twitter:image:alt" content="FreeGeoTagger – Free browser-based photo geotagging tool" />
+
+  <!-- PWA / App -->
+  <meta name="application-name" content="FreeGeoTagger" />
+  <meta name="apple-mobile-web-app-title" content="FreeGeoTagger" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#2D6A4F" />
+  <meta name="msapplication-TileColor" content="#2D6A4F" />
+
+  <!-- Icons -->
+  <link rel="icon" type="image/png" href="/favicon.png?v=2" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+
+  <!-- DNS prefetch for map tiles -->
+  <link rel="dns-prefetch" href="https://tile.openstreetmap.org" />
+  <link rel="dns-prefetch" href="https://nominatim.openstreetmap.org" />
+
+  <!-- Structured Data: SoftwareApplication -->
+  <!-- Structured Data: WebPage -->
+  <!-- Structured Data: Organization -->
+  <!-- Structured Data: HowTo -->
+  <!-- Structured Data: WebSite (Site name and Google Search discovery) -->
+  <script type="module" crossorigin src="/assets/index-BClQmegb.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CPoh-HOp.css">
+  <script type="application/ld+json" data-schema="static-geotagged-photos-sample.html-0">{"@context":"https://schema.org","@type":"WebPage","name":"Geotagged Photos Sample – Free Download","url":"https://freegeotagger.com/geotagged-photos-sample","description":"Download free sample geotagged photos with real EXIF GPS coordinates for testing geotagging tools, EXIF viewers and map apps. Five cities, JPG and ZIP.","inLanguage":"en-US","isPartOf":{"@type":"WebSite","name":"FreeGeoTagger","url":"https://freegeotagger.com"},"publisher":{"@type":"Organization","name":"FreeGeoTagger","url":"https://freegeotagger.com","logo":{"@type":"ImageObject","url":"https://freegeotagger.com/favicon.png","width":289,"height":289}}}</script>
+  <script type="application/ld+json" data-schema="static-geotagged-photos-sample.html-1">{"@context":"https://schema.org","@type":"WebApplication","name":"Geotagged Photos Sample","applicationCategory":"PhotographyApplication","operatingSystem":"Web Browser","browserRequirements":"Chrome, Firefox, Safari, Edge","url":"https://freegeotagger.com/geotagged-photos-sample","description":"Download free sample geotagged photos with real EXIF GPS coordinates for testing geotagging tools, EXIF viewers and map apps. Five cities, JPG and ZIP.","image":"https://freegeotagger.com/og-image.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"},"featureList":["Runs entirely in the browser — no uploads","Free, no account"],"publisher":{"@type":"Organization","name":"FreeGeoTagger","url":"https://freegeotagger.com","logo":{"@type":"ImageObject","url":"https://freegeotagger.com/favicon.png","width":289,"height":289}}}</script>
+  <script type="application/ld+json" data-schema="static-geotagged-photos-sample.html-2">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freegeotagger.com/"},{"@type":"ListItem","position":2,"name":"Geotagged Photos Sample – Free Download","item":"https://freegeotagger.com/geotagged-photos-sample"}]}</script>
+  <script type="application/ld+json" data-schema="static-geotagged-photos-sample.html-3">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Are these sample geotagged photos free to use?","acceptedAnswer":{"@type":"Answer","text":"Yes. The images were generated programmatically for this page and you may use them for testing tools, tutorials and demos. A credit to freegeotagger.com is appreciated but not required."}},{"@type":"Question","name":"Do the samples contain real GPS EXIF data?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each JPG carries standard EXIF GPS latitude, longitude and altitude tags for its city. Open one in our EXIF viewer or GPS Finder to see the coordinates read back."}},{"@type":"Question","name":"What can I test with geotagged sample photos?","acceptedAnswer":{"@type":"Answer","text":"EXIF viewers, geotagging tools, photo-map apps, metadata removers, upload pipelines and any code that parses GPS tags, including southern and western hemisphere handling."}}]}</script>
+</head>
+
+<body>
+  <div id="root">
+<main id="static-seo-content" style="max-width: 820px; margin: 40px auto; padding: 0 20px; font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; line-height: 1.65;">
+<h1>Geotagged Photos Sample – Free Download</h1>
+<p>Free sample geotagged photos with real EXIF GPS coordinates — five cities across both hemispheres, generated images you can use for testing. Download individually or as a ZIP: <a href="/samples/geotagged-photos-sample.zip">geotagged-photos-sample.zip</a>.</p>
+<h2>Sample coordinates</h2>
+<table>
+<thead><tr><th>Place</th><th>Latitude</th><th>Longitude</th><th>File</th></tr></thead>
+<tbody>
+<tr><td>New York City, USA</td><td>40.7128</td><td>-74.0060</td><td><a href="/samples/sample-geotagged-photo-new-york.jpg">sample-geotagged-photo-new-york.jpg</a></td></tr>
+<tr><td>London, UK</td><td>51.5074</td><td>-0.1278</td><td><a href="/samples/sample-geotagged-photo-london.jpg">sample-geotagged-photo-london.jpg</a></td></tr>
+<tr><td>Sydney, Australia</td><td>-33.8688</td><td>151.2093</td><td><a href="/samples/sample-geotagged-photo-sydney.jpg">sample-geotagged-photo-sydney.jpg</a></td></tr>
+<tr><td>Tokyo, Japan</td><td>35.6762</td><td>139.6503</td><td><a href="/samples/sample-geotagged-photo-tokyo.jpg">sample-geotagged-photo-tokyo.jpg</a></td></tr>
+<tr><td>Cape Town, South Africa</td><td>-33.9249</td><td>18.4241</td><td><a href="/samples/sample-geotagged-photo-cape-town.jpg">sample-geotagged-photo-cape-town.jpg</a></td></tr>
+</tbody>
+</table>
+<h2>What to do with them</h2>
+<h2>How the samples were made</h2>
+<p>Each sample starts as a generated skyline illustration, so there is no photographer's copyright attached and the files can be redistributed freely. Standard EXIF GPS tags — latitude and longitude as degree/minute/second rationals with hemisphere references, plus altitude — are then written into the JPEG header, together with make, model, description and date fields, exactly as a phone camera would write them. The five cities were chosen to cover the cases parsers get wrong: northern and western hemispheres (New York, London), southern and eastern (Sydney), northern and eastern (Tokyo), and southern and western (Cape Town). Sign errors in GPS handling almost always come from hemisphere references, so a fixture set with only northern coordinates proves very little.</p>
+<p>Because the coordinates are known and published in the table above, the samples also work as a regression test for your own pipeline: upload one to your app, read the location back, and compare against the table. If your upload flow is supposed to strip location for privacy, run a sample through it and check the result with our <a href="/exif-viewer">EXIF viewer</a> — if coordinates survive, the stripping is not working. The same check applies to our own tools: the <a href="/metadata-remover">metadata remover</a> and <a href="/remove-gps-from-photo">remove GPS</a> pages verify their output by reading it back, and these samples are the files we test with.</p>
+<p>Open one in the <a href="/gps-finder">GPS Finder</a> to see its coordinates plotted on a map, or in the <a href="/exif-viewer">EXIF viewer</a> for the full tag list. Run one through the <a href="/metadata-remover">metadata remover</a> and verify the coordinates are gone, or re-tag one with the <a href="/">geotagger</a>. The images are generated illustrations, free to redistribute in tutorials and test suites; the EXIF GPS structure is the same standard structure a phone camera writes.</p>
+<h2>Frequently asked questions</h2>
+<h3>Are these sample geotagged photos free to use?</h3>
+<p>Yes. The images were generated programmatically for this page and you may use them for testing tools, tutorials and demos. A credit to freegeotagger.com is appreciated but not required.</p>
+<h3>Do the samples contain real GPS EXIF data?</h3>
+<p>Yes. Each JPG carries standard EXIF GPS latitude, longitude and altitude tags for its city. Open one in our EXIF viewer or GPS Finder to see the coordinates read back.</p>
+<h3>What can I test with geotagged sample photos?</h3>
+<p>EXIF viewers, geotagging tools, photo-map apps, metadata removers, upload pipelines and any code that parses GPS tags, including southern and western hemisphere handling.</p>
+<nav aria-label="Related pages"><ul>
+<li><a href="/">Geotag photos online free</a></li>
+<li><a href="/remove-gps-from-photo">Remove GPS from photos</a></li>
+<li><a href="/batch-geotag-photos">Bulk geotag photos</a></li>
+<li><a href="/exif-viewer">View EXIF data and GPS</a></li>
+<li><a href="/gps-finder">Find where a photo was taken</a></li>
+<li><a href="/coordinate-converter">Convert GPS coordinates</a></li>
+<li><a href="/shutter-count-checker">Check camera shutter count</a></li>
+<li><a href="/metadata-remover">Remove metadata from photos</a></li>
+<li><a href="/exif-remover">Remove EXIF data</a></li>
+<li><a href="/remove-metadata-from-video">Remove metadata from video</a></li>
+<li><a href="/pdf-metadata-remover">Remove PDF metadata</a></li>
+<li><a href="/add-timestamp-to-photo">Add timestamp to photo</a></li>
+<li><a href="/geotagged-photos-sample">Geotagged photos sample</a></li>
+<li><a href="/what-is-geotagging">What is geotagging?</a></li>
+<li><a href="/blog/how-to-geotag-photos-for-google-business-profile">Geotag photos for Google Business Profile</a></li>
+<li><a href="/blog">Geotagging guides</a></li>
+<li><a href="/about">About FreeGeoTagger</a></li>
+<li><a href="/contact">Contact</a></li>
+</ul></nav>
+</main>
+  </div>
+</body>
+
+</html>

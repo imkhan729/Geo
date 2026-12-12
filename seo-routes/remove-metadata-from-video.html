@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5" />
+
+  <!-- Progressive enhancement: mark that JS is active before the body paints, so the
+       prerendered SEO fallback is hidden from real users (no content flash / layout shift).
+       The fallback stays in the raw HTML for crawlers; React renders the real UI on top. -->
+  <script>document.documentElement.className += ' js';</script>
+  <style>
+    /* Reserve viewport height so React mounting into #root causes no layout shift (CLS). */
+    #root { min-height: 100vh; }
+    /* Hide the crawlable prerendered content once JS runs; React replaces #root on mount. */
+    .js #static-seo-content { display: none !important; }
+  </style>
+
+  <title>Remove Metadata from Video Online – MP4 &amp; MOV, No Upload</title>
+  <meta name="description" content="Strip GPS location, dates and XMP from MP4 and MOV videos in your browser without re-encoding, so quality is untouched. Free, no account, never uploaded." />
+  <meta name="keywords" content="remove metadata from video, video metadata remover, remove location from video, strip video gps, mp4 metadata remover, mov metadata" />
+  <meta name="author" content="FreeGeoTagger" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="rating" content="general" />
+  <meta name="revisit-after" content="7 days" />
+  <meta name="msvalidate.01" content="E0D90E8F27DE42939B95E0528659FECA" />
+
+  <link rel="canonical" href="https://freegeotagger.com/remove-metadata-from-video" />
+
+  <!-- Google Consent Mode v2 defaults (must run before ad/analytics scripts) -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'denied',
+      'wait_for_update': 500
+    });
+    // Apply a previously saved choice immediately so returning visitors aren't re-gated.
+    try {
+      if (localStorage.getItem('fgt-cookie-consent') === 'accepted') {
+        gtag('consent', 'update', {
+          'ad_storage': 'granted',
+          'ad_user_data': 'granted',
+          'ad_personalization': 'granted',
+          'analytics_storage': 'granted'
+        });
+      }
+    } catch (e) { /* localStorage unavailable */ }
+  </script>
+
+  <!-- Google tag (gtag.js) — Google Analytics 4. Loaded after the consent defaults above so
+       measurement respects Consent Mode v2. dataLayer/gtag are already defined by that block. -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BWMMC6PP63"></script>
+  <script>
+    gtag('js', new Date());
+    // Sends the page_view for the initial load. Because this is a SPA, subsequent
+    // client-side route changes send their own page_view (client/src/lib/analytics.ts).
+    gtag('config', 'G-BWMMC6PP63', { send_page_view: false }); // SPA sends page_view per route (lib/analytics.ts)
+  </script>
+
+  <!-- Open Graph -->
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Remove Metadata from Video Online – MP4 &amp; MOV, No Upload" />
+  <meta property="og:description" content="Strip GPS location, dates and XMP from MP4 and MOV videos in your browser without re-encoding, so quality is untouched. Free, no account, never uploaded." />
+  <meta property="og:url" content="https://freegeotagger.com/remove-metadata-from-video" />
+  <meta property="og:site_name" content="FreeGeoTagger" />
+  <meta property="og:image" content="https://freegeotagger.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="FreeGeoTagger – Free browser-based photo geotagging tool" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@freegeotagger" />
+  <meta name="twitter:creator" content="@freegeotagger" />
+  <meta name="twitter:title" content="Remove Metadata from Video Online – MP4 &amp; MOV, No Upload" />
+  <meta name="twitter:description" content="Strip GPS location, dates and XMP from MP4 and MOV videos in your browser without re-encoding, so quality is untouched. Free, no account, never uploaded." />
+  <meta name="twitter:image" content="https://freegeotagger.com/og-image.png" />
+  <meta name="twitter:image:alt" content="FreeGeoTagger – Free browser-based photo geotagging tool" />
+
+  <!-- PWA / App -->
+  <meta name="application-name" content="FreeGeoTagger" />
+  <meta name="apple-mobile-web-app-title" content="FreeGeoTagger" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#2D6A4F" />
+  <meta name="msapplication-TileColor" content="#2D6A4F" />
+
+  <!-- Icons -->
+  <link rel="icon" type="image/png" href="/favicon.png?v=2" />
+  <link rel="apple-touch-icon" href="/favicon.png" />
+
+  <!-- DNS prefetch for map tiles -->
+  <link rel="dns-prefetch" href="https://tile.openstreetmap.org" />
+  <link rel="dns-prefetch" href="https://nominatim.openstreetmap.org" />
+
+  <!-- Structured Data: SoftwareApplication -->
+  <!-- Structured Data: WebPage -->
+  <!-- Structured Data: Organization -->
+  <!-- Structured Data: HowTo -->
+  <!-- Structured Data: WebSite (Site name and Google Search discovery) -->
+  <script type="module" crossorigin src="/assets/index-BClQmegb.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CPoh-HOp.css">
+  <script type="application/ld+json" data-schema="static-remove-metadata-from-video.html-0">{"@context":"https://schema.org","@type":"WebPage","name":"Remove Metadata from Video (MP4 & MOV)","url":"https://freegeotagger.com/remove-metadata-from-video","description":"Strip GPS location, dates and XMP from MP4 and MOV videos in your browser without re-encoding, so quality is untouched. Free, no account, never uploaded.","inLanguage":"en-US","isPartOf":{"@type":"WebSite","name":"FreeGeoTagger","url":"https://freegeotagger.com"},"publisher":{"@type":"Organization","name":"FreeGeoTagger","url":"https://freegeotagger.com","logo":{"@type":"ImageObject","url":"https://freegeotagger.com/favicon.png","width":289,"height":289}}}</script>
+  <script type="application/ld+json" data-schema="static-remove-metadata-from-video.html-1">{"@context":"https://schema.org","@type":"WebApplication","name":"Video Metadata Remover","applicationCategory":"PhotographyApplication","operatingSystem":"Web Browser","browserRequirements":"Chrome, Firefox, Safari, Edge","url":"https://freegeotagger.com/remove-metadata-from-video","description":"Strip GPS location, dates and XMP from MP4 and MOV videos in your browser without re-encoding, so quality is untouched. Free, no account, never uploaded.","image":"https://freegeotagger.com/og-image.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","availability":"https://schema.org/InStock"},"featureList":["Runs entirely in the browser — no uploads","Free, no account"],"publisher":{"@type":"Organization","name":"FreeGeoTagger","url":"https://freegeotagger.com","logo":{"@type":"ImageObject","url":"https://freegeotagger.com/favicon.png","width":289,"height":289}}}</script>
+  <script type="application/ld+json" data-schema="static-remove-metadata-from-video.html-2">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freegeotagger.com/"},{"@type":"ListItem","position":2,"name":"Remove Metadata from Video (MP4 & MOV)","item":"https://freegeotagger.com/remove-metadata-from-video"}]}</script>
+  <script type="application/ld+json" data-schema="static-remove-metadata-from-video.html-3">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I remove location metadata from a video?","acceptedAnswer":{"@type":"Answer","text":"Drop the MP4 or MOV file into the tool and click Remove video metadata. The user-data box that holds GPS coordinates, the metadata box and XMP are blanked in your browser, and you download the cleaned video."}},{"@type":"Question","name":"Does this re-encode or compress my video?","acceptedAnswer":{"@type":"Answer","text":"No. Metadata boxes are blanked in place, so audio and video streams are byte-identical and quality is untouched. The cleaned file is the same size as the original."}},{"@type":"Question","name":"Which formats are supported?","acceptedAnswer":{"@type":"Answer","text":"MP4 and MOV. MKV, AVI and WebM use different containers and are not supported here."}},{"@type":"Question","name":"Are my videos uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Processing happens in your browser. The site uses Google Analytics and Adsterra advertising, which may set cookies."}}]}</script>
+</head>
+
+<body>
+  <div id="root">
+<main id="static-seo-content" style="max-width: 820px; margin: 40px auto; padding: 0 20px; font-family: system-ui, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif; line-height: 1.65;">
+<h1>Remove Metadata from Video (MP4 &amp; MOV)</h1>
+<p>Strip GPS location, recording dates and XMP from MP4 and MOV videos in your browser — without re-encoding, so quality is untouched and the file never leaves your device. Free, no account.</p>
+<h2>Your videos carry location too</h2>
+<p>Phones embed GPS coordinates, recording time and device details into MP4 and MOV files. Share the original file and anyone can read exactly where and when it was recorded. For photos, use the <a href="/metadata-remover">metadata remover</a>.</p>
+<h2>How removal works without re-encoding</h2>
+<h2>What phone videos store</h2>
+<p>A typical phone recording carries the GPS coordinates of the recording spot in a location tag, the creation time to the second, the device model, and sometimes a title or description added by the recording app. Editing apps add their own tags and XMP history. None of this is visible during playback, and platforms that serve the original file — email attachments, cloud-drive links, some messaging apps in document mode — pass it all through. The check is the same as for photos: if the original file is shared, its metadata is shared.</p>
+<p>Location and tags live in the udta box, descriptive metadata in meta, and XMP in uuid boxes; timestamps sit in the mvhd, tkhd and mdhd headers. Cutting boxes out would shift every byte offset the file uses to find its frames, so the tool blanks them in place into standard free boxes and zeroes the timestamps. Streams stay byte-identical and the output is the same size as the input. A read-back scan confirms no metadata boxes remain. MP4/MOV only; MKV, AVI and WebM are rejected rather than half-processed.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I remove location metadata from a video?</h3>
+<p>Drop the MP4 or MOV file into the tool and click Remove video metadata. The user-data box that holds GPS coordinates, the metadata box and XMP are blanked in your browser, and you download the cleaned video.</p>
+<h3>Does this re-encode or compress my video?</h3>
+<p>No. Metadata boxes are blanked in place, so audio and video streams are byte-identical and quality is untouched. The cleaned file is the same size as the original.</p>
+<h3>Which formats are supported?</h3>
+<p>MP4 and MOV. MKV, AVI and WebM use different containers and are not supported here.</p>
+<h3>Are my videos uploaded?</h3>
+<p>No. Processing happens in your browser. The site uses Google Analytics and Adsterra advertising, which may set cookies.</p>
+<nav aria-label="Related pages"><ul>
+<li><a href="/">Geotag photos online free</a></li>
+<li><a href="/remove-gps-from-photo">Remove GPS from photos</a></li>
+<li><a href="/batch-geotag-photos">Bulk geotag photos</a></li>
+<li><a href="/exif-viewer">View EXIF data and GPS</a></li>
+<li><a href="/gps-finder">Find where a photo was taken</a></li>
+<li><a href="/coordinate-converter">Convert GPS coordinates</a></li>
+<li><a href="/shutter-count-checker">Check camera shutter count</a></li>
+<li><a href="/metadata-remover">Remove metadata from photos</a></li>
+<li><a href="/exif-remover">Remove EXIF data</a></li>
+<li><a href="/remove-metadata-from-video">Remove metadata from video</a></li>
+<li><a href="/pdf-metadata-remover">Remove PDF metadata</a></li>
+<li><a href="/add-timestamp-to-photo">Add timestamp to photo</a></li>
+<li><a href="/geotagged-photos-sample">Geotagged photos sample</a></li>
+<li><a href="/what-is-geotagging">What is geotagging?</a></li>
+<li><a href="/blog/how-to-geotag-photos-for-google-business-profile">Geotag photos for Google Business Profile</a></li>
+<li><a href="/blog">Geotagging guides</a></li>
+<li><a href="/about">About FreeGeoTagger</a></li>
+<li><a href="/contact">Contact</a></li>
+</ul></nav>
+</main>
+  </div>
+</body>
+
+</html>

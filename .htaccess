@@ -36,6 +36,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^blog/how-to-add-gps-to-android-photos/?$ https://%{HTTP_HOST}/blog/how-to-geotag-photos-android [R=301,L]
   RewriteRule ^blog/geotag-photos-for-google-business-profile/?$ https://%{HTTP_HOST}/blog/how-to-geotag-photos-for-google-business-profile [R=301,L]
   RewriteRule ^blog/fix-wrong-gps-location-in-photos/?$ https://%{HTTP_HOST}/blog/how-to-fix-wrong-gps-location-on-photos [R=301,L]
+  RewriteRule ^identify-location-from-photo/?$ https://%{HTTP_HOST}/gps-finder [R=301,L]
 
   # Static SEO route pages for crawlers and direct requests.
   RewriteRule ^gps-finder/?$ /seo-routes/gps-finder.html [L]
@@ -59,6 +60,15 @@ ErrorDocument 404 /404.html
   RewriteRule ^disclaimer/?$ /seo-routes/disclaimer.html [L]
   RewriteRule ^about/?$ /seo-routes/about.html [L]
   RewriteRule ^contact/?$ /seo-routes/contact.html [L]
+  RewriteRule ^shutter-count-checker/?$ /seo-routes/shutter-count-checker.html [L]
+  RewriteRule ^metadata-remover/?$ /seo-routes/metadata-remover.html [L]
+  RewriteRule ^exif-remover/?$ /seo-routes/exif-remover.html [L]
+  RewriteRule ^remove-metadata-from-video/?$ /seo-routes/remove-metadata-from-video.html [L]
+  RewriteRule ^geotagged-photos-sample/?$ /seo-routes/geotagged-photos-sample.html [L]
+  RewriteRule ^pdf-metadata-remover/?$ /seo-routes/pdf-metadata-remover.html [L]
+  RewriteRule ^add-timestamp-to-photo/?$ /seo-routes/add-timestamp-to-photo.html [L]
+  RewriteRule ^blog/how-to-add-location-to-a-photo/?$ /seo-routes/blog-how-to-add-location-to-a-photo.html [L]
+  RewriteRule ^blog/best-geotagging-apps/?$ /seo-routes/blog-best-geotagging-apps.html [L]
 
   RewriteRule ^index\.html$ - [L]
   RewriteRule ^ads\.txt$ - [L]
