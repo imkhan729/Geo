@@ -39,8 +39,8 @@ export default function GeotaggedPhotosSample() {
                     {sample.latitude.toFixed(4)}, {sample.longitude.toFixed(4)} · {sample.altitude} m
                   </span>
                   <a
-                    href={`/samples/${sample.file}`}
-                    download
+                    href={`/samples/${sample.file}.txt`}
+                    download={sample.file}
                     onClick={() => trackEvent("sample_download", { sample: sample.file })}
                     className="inline-block mt-2 font-semibold text-primary underline-offset-2 hover:underline"
                   >

@@ -46,6 +46,10 @@ for (const sample of SAMPLES) {
   const out = piexif.insert(piexif.dump(exif), dataUrl);
   const bytes = Buffer.from(out.split(",")[1], "base64");
   fs.writeFileSync(filePath, bytes);
+  // Hostinger CDN image optimization strips EXIF from served JPGs, so the
+  // individual downloads use a .txt copy (saved as .jpg via the download
+  // attribute) which the CDN passes through untouched.
+  fs.writeFileSync(filePath + ".txt", bytes);
   zip.file(sample.file, bytes);
   console.log(`${sample.file}: GPS ${sample.latitude}, ${sample.longitude} (${bytes.length} bytes)`);
 }

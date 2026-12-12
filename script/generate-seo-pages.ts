@@ -1629,11 +1629,11 @@ ${faqHtml(videoMetadataFaqs)}
 <table>
 <thead><tr><th>Place</th><th>Latitude</th><th>Longitude</th><th>File</th></tr></thead>
 <tbody>
-<tr><td>New York City, USA</td><td>40.7128</td><td>-74.0060</td><td><a href="/samples/sample-geotagged-photo-new-york.jpg">sample-geotagged-photo-new-york.jpg</a></td></tr>
-<tr><td>London, UK</td><td>51.5074</td><td>-0.1278</td><td><a href="/samples/sample-geotagged-photo-london.jpg">sample-geotagged-photo-london.jpg</a></td></tr>
-<tr><td>Sydney, Australia</td><td>-33.8688</td><td>151.2093</td><td><a href="/samples/sample-geotagged-photo-sydney.jpg">sample-geotagged-photo-sydney.jpg</a></td></tr>
-<tr><td>Tokyo, Japan</td><td>35.6762</td><td>139.6503</td><td><a href="/samples/sample-geotagged-photo-tokyo.jpg">sample-geotagged-photo-tokyo.jpg</a></td></tr>
-<tr><td>Cape Town, South Africa</td><td>-33.9249</td><td>18.4241</td><td><a href="/samples/sample-geotagged-photo-cape-town.jpg">sample-geotagged-photo-cape-town.jpg</a></td></tr>
+<tr><td>New York City, USA</td><td>40.7128</td><td>-74.0060</td><td><a href="/samples/sample-geotagged-photo-new-york.jpg.txt" download="sample-geotagged-photo-new-york.jpg">sample-geotagged-photo-new-york.jpg</a></td></tr>
+<tr><td>London, UK</td><td>51.5074</td><td>-0.1278</td><td><a href="/samples/sample-geotagged-photo-london.jpg.txt" download="sample-geotagged-photo-london.jpg">sample-geotagged-photo-london.jpg</a></td></tr>
+<tr><td>Sydney, Australia</td><td>-33.8688</td><td>151.2093</td><td><a href="/samples/sample-geotagged-photo-sydney.jpg.txt" download="sample-geotagged-photo-sydney.jpg">sample-geotagged-photo-sydney.jpg</a></td></tr>
+<tr><td>Tokyo, Japan</td><td>35.6762</td><td>139.6503</td><td><a href="/samples/sample-geotagged-photo-tokyo.jpg.txt" download="sample-geotagged-photo-tokyo.jpg">sample-geotagged-photo-tokyo.jpg</a></td></tr>
+<tr><td>Cape Town, South Africa</td><td>-33.9249</td><td>18.4241</td><td><a href="/samples/sample-geotagged-photo-cape-town.jpg.txt" download="sample-geotagged-photo-cape-town.jpg">sample-geotagged-photo-cape-town.jpg</a></td></tr>
 </tbody>
 </table>
 <h2>What to do with them</h2>
