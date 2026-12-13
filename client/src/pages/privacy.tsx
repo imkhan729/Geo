@@ -121,7 +121,6 @@ export default function Privacy() {
           </p>
 
           <ul>
-            <li><strong>Your cookie choice</strong> — so the consent banner does not reappear on every visit.</li>
             <li><strong>Your theme preference</strong> — whether you chose light or dark mode.</li>
           </ul>
 
@@ -150,13 +149,13 @@ export default function Privacy() {
           <h2>Advertising and personalisation</h2>
 
           <p>
-            Advertising is what makes it possible to offer these tools free, with no account and no daily cap (up to 20 MB per photo). Adsterra may use cookies to select, measure and cap ads. In the EEA and UK you can decline advertising cookies using our consent banner and no ad slots will render — the tools work identically either way.
+            Advertising is what makes it possible to offer these tools free, with no account and no daily cap (up to 20 MB per photo). Adsterra may use cookies to select, measure and cap ads. We do not show a cookie consent banner; analytics and advertising load directly, and you can block or delete cookies in your browser settings — the tools work identically either way.
           </p>
 
           <h2>Your rights</h2>
 
           <p>
-            If you are in the European Economic Area or the UK, the GDPR gives you the right to access, correct, delete, restrict, port and object to processing of your personal data, and to withdraw consent at any time. Our lawful bases are consent for analytics and advertising cookies, and legitimate interests for basic security logging.
+            If you are in the European Economic Area or the UK, the GDPR gives you the right to access, correct, delete, restrict, port and object to processing of your personal data, and to withdraw consent at any time. Our lawful bases are legitimate interests for analytics, advertising and basic security logging.
           </p>
 
           <p>
@@ -164,7 +163,7 @@ export default function Privacy() {
           </p>
 
           <p>
-            In practice we hold very little about you, because the tools require no account and your photos never reach us. To exercise any right, email <a href="mailto:contact@freegeotagger.com">contact@freegeotagger.com</a>. You may also withdraw cookie consent yourself at any time by clearing your browser's site data for freegeotagger.com.
+            In practice we hold very little about you, because the tools require no account and your photos never reach us. To exercise any right, email <a href="mailto:contact@freegeotagger.com">contact@freegeotagger.com</a>. You may block or delete cookies yourself at any time through your browser settings or by clearing site data for freegeotagger.com.
           </p>
 
           <h2>Pro waitlist emails</h2>
@@ -200,7 +199,7 @@ export default function Privacy() {
           <h2>Changes to this policy</h2>
 
           <p>
-            If we change how data is handled, we will update this page and revise the "last updated" date above. Material changes affecting consent will be reflected in the consent banner.
+            If we change how data is handled, we will update this page and revise the "last updated" date above. Material changes will be reflected on this page.
           </p>
 
           <h2>Contact us</h2>

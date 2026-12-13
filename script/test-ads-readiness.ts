@@ -4,7 +4,7 @@
  * The old suite asserted a dead AdSense system. This one asserts the serving
  * model that replaced it: same-origin ad-frames, CSP that allows Adsterra
  * hosts, no Social Bar, popunder only on blog articles once/24h, EEA/UK
- * consent gating, zero AdSense remnants, and no ads inside tool components.
+ * no consent banner/gating, zero AdSense remnants, and no ads inside tool components.
  */
 import fs from "fs";
 import path from "path";
@@ -59,9 +59,9 @@ assert(ad.includes('fill === "filled"'), "Advertisement label only when filled")
 assert(ad.includes("insertBefore(script, container)"), "native script inserted with container present");
 assert(ad.includes('pathname.startsWith("/blog/")'), "popunder blog-articles only");
 assert(ad.includes("24 * 60 * 60 * 1000"), "popunder max once per 24h");
-assert(ad.includes("adsAllowed()"), "slots respect consent gating");
-const consent = read("client/src/lib/consent.ts");
-assert(consent.includes("Europe\\/"), "EEA/UK timezone consent detection");
+assert(!fs.existsSync(path.resolve("client/src/components/cookie-consent.tsx")), "no cookie consent banner component");
+assert(!read("client/index.html").includes("gtag('consent'"), "no Consent Mode defaults in index.html — GA loads directly");
+assert(read("client/src/lib/consent.ts").includes("return true"), "adsAllowed() always true (no consent gate)");
 const indexHtml = read("client/index.html");
 assert(!/social|popunder/i.test(indexHtml), "no Social Bar/popunder tags in index.html");
 

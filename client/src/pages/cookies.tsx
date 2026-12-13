@@ -76,11 +76,10 @@ export default function Cookies() {
           <h2>What FreeGeoTagger stores directly</h2>
 
           <p>
-            Two values, both strictly functional, both in local storage:
+            One value, strictly functional, in local storage:
           </p>
 
           <ul>
-            <li><strong>Your cookie choice.</strong> Records whether you accepted or declined non-essential cookies, so the consent banner does not reappear on every page view. Without it we would have to ask you again constantly.</li>
             <li><strong>Your theme preference.</strong> Records whether you selected light or dark mode, so the site does not flip back every time you navigate.</li>
           </ul>
 
@@ -106,18 +105,10 @@ export default function Cookies() {
             We use Google Analytics to understand which pages and guides people actually find useful, and to spot pages that are broken or slow. It records page views, approximate region, device and browser type, and how visitors arrived. It never receives your photos or the coordinates you pin.
           </p>
 
-          <h2>Consent: how it works in the EEA, UK and elsewhere</h2>
+          <h2>No cookie banner</h2>
 
           <p>
-            FreeGeoTagger implements <strong>Google Consent Mode v2</strong> for analytics: consent signals start as <em>denied</em> and are updated only if you press Accept. For advertising, visitors in the EEA and UK (detected by browser timezone) get ad slots only after pressing Accept; declining means no ad slots render at all. Outside those regions, ads may load without waiting for the banner.
-          </p>
-
-          <p>
-            The practical effect: pressing <strong>Decline</strong> keeps analytics consent denied and, in the EEA and UK, stops ad slots from loading. Pressing <strong>Accept</strong> updates the signals to <em>granted</em>.
-          </p>
-
-          <p>
-            Declining costs you nothing. The geotagging tool and the <Link href="/gps-finder">GPS Finder</Link> work identically either way, because they never depended on cookies in the first place.
+            FreeGeoTagger does not show a cookie consent banner. Google Analytics and Adsterra advertising load directly when you visit, and they may set the third-party cookies described above. The geotagging tool and the <Link href="/gps-finder">GPS Finder</Link> never depended on cookies in the first place, so blocking cookies in your browser does not break them.
           </p>
 
           <h2>Map services and what they receive</h2>
@@ -137,33 +128,32 @@ export default function Cookies() {
           </p>
 
           <ul>
-            <li><strong>Our consent banner.</strong> Choose Decline to withhold advertising and analytics consent.</li>
-            <li><strong>Clear site data.</strong> Clearing cookies and site data for freegeotagger.com removes your stored consent choice and theme preference, and resets consent to denied. The banner will then appear again.</li>
+            <li><strong>Clear site data.</strong> Clearing cookies and site data for freegeotagger.com removes third-party cookies and your theme preference.</li>
             <li><strong>Browser settings.</strong> Chrome, Firefox, Safari and Edge all let you block or delete cookies generally, or block third-party cookies specifically. Look for Privacy and Security in your browser's settings.</li>
             <li><strong>Adsterra.</strong> See Adsterra's own privacy policy for how it uses cookies and how to opt out of personalised advertising.</li>
             <li><strong>Private browsing.</strong> An incognito or private window discards cookies and local storage when you close it.</li>
           </ul>
 
           <p>
-            Blocking cookies entirely will not break the geotagging tools. It may mean the consent banner reappears on each visit and your theme choice is not remembered, because the values that record those preferences are themselves the thing being cleared.
+            Blocking cookies entirely will not break the geotagging tools. It may mean your theme choice is not remembered, because the value that records that preference is itself the thing being cleared.
           </p>
 
           <h2>Do Not Track</h2>
 
           <p>
-            There is still no agreed industry standard for how sites should respond to browser Do Not Track headers, so we do not rely on them. Our consent banner is the mechanism that actually governs whether non-essential storage is used, and it applies regardless of your DNT setting.
+            There is still no agreed industry standard for how sites should respond to browser Do Not Track headers, so we do not rely on them. Use your browser's cookie controls if you want to block or delete cookies.
           </p>
 
           <h2>Changes to this policy</h2>
 
           <p>
-            If we add, remove or change a cookie or a third-party service, we will update this page and revise the date above. Where a change affects consent, it will be reflected in the consent banner.
+            If we add, remove or change a cookie or a third-party service, we will update this page and revise the date above.
           </p>
 
           <h2>Contact</h2>
 
           <p>
-            Questions about cookies or consent on this site: <a href="mailto:contact@freegeotagger.com">contact@freegeotagger.com</a>. See also our <Link href="/privacy">Privacy Policy</Link> and <Link href="/terms">Terms of Service</Link>.
+            Questions about cookies on this site: <a href="mailto:contact@freegeotagger.com">contact@freegeotagger.com</a>. See also our <Link href="/privacy">Privacy Policy</Link> and <Link href="/terms">Terms of Service</Link>.
           </p>
         </article>
       </main>

@@ -161,9 +161,6 @@ async function runAllTests() {
     const headerContent = fs.readFileSync(headerFile, "utf8");
     assert.ok(headerContent.includes("min-h-[44px] min-w-[44px]"), "Mobile nav toggle must be at least 44x44px");
 
-    const cookieFile = path.join(rootDir, "client/src/components/cookie-consent.tsx");
-    const cookieContent = fs.readFileSync(cookieFile, "utf8");
-    assert.ok(cookieContent.includes("min-h-[44px]"), "Cookie buttons must be at least 44px high");
   });
 
   // Test 11: Cross-browser iOS Safari auto-zoom prevention

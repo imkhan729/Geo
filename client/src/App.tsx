@@ -6,10 +6,6 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AdsterraPopunder } from "@/components/adsterra";
 
-const CookieConsent = lazy(() =>
-  import("@/components/cookie-consent").then((m) => ({ default: m.CookieConsent }))
-);
-
 const Toaster = lazy(() =>
   import("@/components/ui/toaster").then((m) => ({ default: m.Toaster }))
 );
@@ -136,7 +132,6 @@ function App() {
         <Router />
         <Suspense fallback={null}>
           <Toaster />
-          <CookieConsent />
         </Suspense>
       </QueryClientProvider>
     </ThemeProvider>

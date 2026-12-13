@@ -277,7 +277,7 @@ export default function Contact() {
             <li><Link href="/about">About FreeGeoTagger</Link> — Learn about our founding mission, engineering principles, and browser-native philosophy.</li>
             <li><Link href="/privacy">Privacy Policy</Link> — Transparent breakdown of our Zero-Upload Invariant, cookie policies, and data processing practices.</li>
             <li><Link href="/terms">Terms of Service</Link> — Clear, plain-language usage terms for individuals and commercial organizations.</li>
-            <li><Link href="/cookies">Cookie Policy</Link> — Comprehensive disclosure of cookie usage, consent management, and advertising privacy controls.</li>
+            <li><Link href="/cookies">Cookie Policy</Link> — Comprehensive disclosure of cookie usage and advertising privacy controls.</li>
           </ul>
 
         </article>

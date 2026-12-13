@@ -297,8 +297,7 @@ export default function About() {
 
           <p>
             FreeGeoTagger is supported through non-intrusive, privacy-respecting online advertising. Our advertising partners
-            do not have access to your uploaded photos, metadata, or geographic coordinates. Advertising scripts are strictly
-            gated by consent for EEA and UK visitors. For detailed information on our data practices,
+            do not have access to your uploaded photos, metadata, or geographic coordinates. For detailed information on our data practices,
             please review our <Link href="/privacy">Privacy Policy</Link> and <Link href="/cookies">Cookie Policy</Link>.
           </p>
 

@@ -225,10 +225,10 @@ export const SEO_CONFIG = {
   },
   cookies: {
     title: "Cookie Policy – Cookies, Consent and How to Opt Out",
-    description: "Which cookies FreeGeoTagger uses for analytics and Adsterra ads, how consent works for EEA and UK visitors, and how to control cookies in your browser.",
+    description: "Which cookies FreeGeoTagger uses for Google Analytics and Adsterra ads, what each does, and how to block or delete cookies in your browser settings.",
     canonical: "/cookies",
     ogType: "article",
-    keywords: "freegeotagger cookie policy, consent mode v2, advertising cookies, analytics cookies control"
+    keywords: "freegeotagger cookie policy, advertising cookies, analytics cookies control"
   },
   disclaimer: {
     title: "Disclaimer – Accuracy, Limits and Editorial Disclosures",
