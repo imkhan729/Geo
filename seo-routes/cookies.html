@@ -17,8 +17,8 @@
   </style>
 
   <title>Cookie Policy – Cookies, Consent and How to Opt Out</title>
-  <meta name="description" content="Which cookies FreeGeoTagger uses for analytics and Adsterra ads, how consent works for EEA and UK visitors, and how to control cookies in your browser." />
-  <meta name="keywords" content="freegeotagger cookie policy, consent mode v2, advertising cookies, analytics cookies control" />
+  <meta name="description" content="Which cookies FreeGeoTagger uses for Google Analytics and Adsterra ads, what each does, and how to block or delete cookies in your browser settings." />
+  <meta name="keywords" content="freegeotagger cookie policy, advertising cookies, analytics cookies control" />
   <meta name="author" content="FreeGeoTagger" />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="rating" content="general" />
@@ -27,34 +27,11 @@
 
   <link rel="canonical" href="https://freegeotagger.com/cookies" />
 
-  <!-- Google Consent Mode v2 defaults (must run before ad/analytics scripts) -->
+  <!-- Google tag (gtag.js) — Google Analytics 4, loads directly (no consent banner). -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BWMMC6PP63"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
-    gtag('consent', 'default', {
-      'ad_storage': 'denied',
-      'ad_user_data': 'denied',
-      'ad_personalization': 'denied',
-      'analytics_storage': 'denied',
-      'wait_for_update': 500
-    });
-    // Apply a previously saved choice immediately so returning visitors aren't re-gated.
-    try {
-      if (localStorage.getItem('fgt-cookie-consent') === 'accepted') {
-        gtag('consent', 'update', {
-          'ad_storage': 'granted',
-          'ad_user_data': 'granted',
-          'ad_personalization': 'granted',
-          'analytics_storage': 'granted'
-        });
-      }
-    } catch (e) { /* localStorage unavailable */ }
-  </script>
-
-  <!-- Google tag (gtag.js) — Google Analytics 4. Loaded after the consent defaults above so
-       measurement respects Consent Mode v2. dataLayer/gtag are already defined by that block. -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BWMMC6PP63"></script>
-  <script>
     gtag('js', new Date());
     // Sends the page_view for the initial load. Because this is a SPA, subsequent
     // client-side route changes send their own page_view (client/src/lib/analytics.ts).
@@ -65,7 +42,7 @@
   <meta property="og:locale" content="en_US" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Cookie Policy – Cookies, Consent and How to Opt Out" />
-  <meta property="og:description" content="Which cookies FreeGeoTagger uses for analytics and Adsterra ads, how consent works for EEA and UK visitors, and how to control cookies in your browser." />
+  <meta property="og:description" content="Which cookies FreeGeoTagger uses for Google Analytics and Adsterra ads, what each does, and how to block or delete cookies in your browser settings." />
   <meta property="og:url" content="https://freegeotagger.com/cookies" />
   <meta property="og:site_name" content="FreeGeoTagger" />
   <meta property="og:image" content="https://freegeotagger.com/og-image.png" />
@@ -78,7 +55,7 @@
   <meta name="twitter:site" content="@freegeotagger" />
   <meta name="twitter:creator" content="@freegeotagger" />
   <meta name="twitter:title" content="Cookie Policy – Cookies, Consent and How to Opt Out" />
-  <meta name="twitter:description" content="Which cookies FreeGeoTagger uses for analytics and Adsterra ads, how consent works for EEA and UK visitors, and how to control cookies in your browser." />
+  <meta name="twitter:description" content="Which cookies FreeGeoTagger uses for Google Analytics and Adsterra ads, what each does, and how to block or delete cookies in your browser settings." />
   <meta name="twitter:image" content="https://freegeotagger.com/og-image.png" />
   <meta name="twitter:image:alt" content="FreeGeoTagger – Free browser-based photo geotagging tool" />
 
@@ -104,9 +81,9 @@
   <!-- Structured Data: Organization -->
   <!-- Structured Data: HowTo -->
   <!-- Structured Data: WebSite (Site name and Google Search discovery) -->
-  <script type="module" crossorigin src="/assets/index-BDy66tmB.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-CPoh-HOp.css">
-  <script type="application/ld+json" data-schema="static-cookies.html-0">{"@context":"https://schema.org","@type":"WebPage","name":"Cookie Policy","url":"https://freegeotagger.com/cookies","description":"Which cookies FreeGeoTagger uses for analytics and Adsterra ads, how consent works for EEA and UK visitors, and how to control cookies in your browser.","inLanguage":"en-US","isPartOf":{"@type":"WebSite","name":"FreeGeoTagger","url":"https://freegeotagger.com"},"publisher":{"@type":"Organization","name":"FreeGeoTagger","url":"https://freegeotagger.com","logo":{"@type":"ImageObject","url":"https://freegeotagger.com/favicon.png","width":289,"height":289}}}</script>
+  <script type="module" crossorigin src="/assets/index-BT76pGyc.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-Cx9fHkLq.css">
+  <script type="application/ld+json" data-schema="static-cookies.html-0">{"@context":"https://schema.org","@type":"WebPage","name":"Cookie Policy","url":"https://freegeotagger.com/cookies","description":"Which cookies FreeGeoTagger uses for Google Analytics and Adsterra ads, what each does, and how to block or delete cookies in your browser settings.","inLanguage":"en-US","isPartOf":{"@type":"WebSite","name":"FreeGeoTagger","url":"https://freegeotagger.com"},"publisher":{"@type":"Organization","name":"FreeGeoTagger","url":"https://freegeotagger.com","logo":{"@type":"ImageObject","url":"https://freegeotagger.com/favicon.png","width":289,"height":289}}}</script>
   <script type="application/ld+json" data-schema="static-cookies.html-1">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freegeotagger.com/"},{"@type":"ListItem","position":2,"name":"Cookie Policy","item":"https://freegeotagger.com/cookies"}]}</script>
 </head>
 
@@ -133,11 +110,10 @@
           <h2>What FreeGeoTagger stores directly</h2>
 
           <p>
-            Two values, both strictly functional, both in local storage:
+            One value, strictly functional, in local storage:
           </p>
 
           <ul>
-            <li><strong>Your cookie choice.</strong> Records whether you accepted or declined non-essential cookies, so the consent banner does not reappear on every page view. Without it we would have to ask you again constantly.</li>
             <li><strong>Your theme preference.</strong> Records whether you selected light or dark mode, so the site does not flip back every time you navigate.</li>
           </ul>
 
@@ -163,18 +139,10 @@
             We use Google Analytics to understand which pages and guides people actually find useful, and to spot pages that are broken or slow. It records page views, approximate region, device and browser type, and how visitors arrived. It never receives your photos or the coordinates you pin.
           </p>
 
-          <h2>Consent: how it works in the EEA, UK and elsewhere</h2>
+          <h2>No cookie banner</h2>
 
           <p>
-            FreeGeoTagger implements <strong>Google Consent Mode v2</strong> for analytics: consent signals start as <em>denied</em> and are updated only if you press Accept. For advertising, visitors in the EEA and UK (detected by browser timezone) get ad slots only after pressing Accept; declining means no ad slots render at all. Outside those regions, ads may load without waiting for the banner.
-          </p>
-
-          <p>
-            The practical effect: pressing <strong>Decline</strong> keeps analytics consent denied and, in the EEA and UK, stops ad slots from loading. Pressing <strong>Accept</strong> updates the signals to <em>granted</em>.
-          </p>
-
-          <p>
-            Declining costs you nothing. The geotagging tool and the <a href="/gps-finder">GPS Finder</a> work identically either way, because they never depended on cookies in the first place.
+            FreeGeoTagger does not show a cookie consent banner. Google Analytics and Adsterra advertising load directly when you visit, and they may set the third-party cookies described above. The geotagging tool and the <a href="/gps-finder">GPS Finder</a> never depended on cookies in the first place, so blocking cookies in your browser does not break them.
           </p>
 
           <h2>Map services and what they receive</h2>
@@ -194,33 +162,32 @@
           </p>
 
           <ul>
-            <li><strong>Our consent banner.</strong> Choose Decline to withhold advertising and analytics consent.</li>
-            <li><strong>Clear site data.</strong> Clearing cookies and site data for freegeotagger.com removes your stored consent choice and theme preference, and resets consent to denied. The banner will then appear again.</li>
+            <li><strong>Clear site data.</strong> Clearing cookies and site data for freegeotagger.com removes third-party cookies and your theme preference.</li>
             <li><strong>Browser settings.</strong> Chrome, Firefox, Safari and Edge all let you block or delete cookies generally, or block third-party cookies specifically. Look for Privacy and Security in your browser's settings.</li>
             <li><strong>Adsterra.</strong> See Adsterra's own privacy policy for how it uses cookies and how to opt out of personalised advertising.</li>
             <li><strong>Private browsing.</strong> An incognito or private window discards cookies and local storage when you close it.</li>
           </ul>
 
           <p>
-            Blocking cookies entirely will not break the geotagging tools. It may mean the consent banner reappears on each visit and your theme choice is not remembered, because the values that record those preferences are themselves the thing being cleared.
+            Blocking cookies entirely will not break the geotagging tools. It may mean your theme choice is not remembered, because the value that records that preference is itself the thing being cleared.
           </p>
 
           <h2>Do Not Track</h2>
 
           <p>
-            There is still no agreed industry standard for how sites should respond to browser Do Not Track headers, so we do not rely on them. Our consent banner is the mechanism that actually governs whether non-essential storage is used, and it applies regardless of your DNT setting.
+            There is still no agreed industry standard for how sites should respond to browser Do Not Track headers, so we do not rely on them. Use your browser's cookie controls if you want to block or delete cookies.
           </p>
 
           <h2>Changes to this policy</h2>
 
           <p>
-            If we add, remove or change a cookie or a third-party service, we will update this page and revise the date above. Where a change affects consent, it will be reflected in the consent banner.
+            If we add, remove or change a cookie or a third-party service, we will update this page and revise the date above.
           </p>
 
           <h2>Contact</h2>
 
           <p>
-            Questions about cookies or consent on this site: <a href="mailto:contact@freegeotagger.com">contact@freegeotagger.com</a>. See also our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms of Service</a>.
+            Questions about cookies on this site: <a href="mailto:contact@freegeotagger.com">contact@freegeotagger.com</a>. See also our <a href="/privacy">Privacy Policy</a> and <a href="/terms">Terms of Service</a>.
           </p>
 <nav aria-label="Related pages"><ul>
 <li><a href="/">Geotag photos online free</a></li>

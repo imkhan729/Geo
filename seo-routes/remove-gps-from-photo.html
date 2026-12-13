@@ -27,34 +27,11 @@
 
   <link rel="canonical" href="https://freegeotagger.com/remove-gps-from-photo" />
 
-  <!-- Google Consent Mode v2 defaults (must run before ad/analytics scripts) -->
+  <!-- Google tag (gtag.js) — Google Analytics 4, loads directly (no consent banner). -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BWMMC6PP63"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
-    gtag('consent', 'default', {
-      'ad_storage': 'denied',
-      'ad_user_data': 'denied',
-      'ad_personalization': 'denied',
-      'analytics_storage': 'denied',
-      'wait_for_update': 500
-    });
-    // Apply a previously saved choice immediately so returning visitors aren't re-gated.
-    try {
-      if (localStorage.getItem('fgt-cookie-consent') === 'accepted') {
-        gtag('consent', 'update', {
-          'ad_storage': 'granted',
-          'ad_user_data': 'granted',
-          'ad_personalization': 'granted',
-          'analytics_storage': 'granted'
-        });
-      }
-    } catch (e) { /* localStorage unavailable */ }
-  </script>
-
-  <!-- Google tag (gtag.js) — Google Analytics 4. Loaded after the consent defaults above so
-       measurement respects Consent Mode v2. dataLayer/gtag are already defined by that block. -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BWMMC6PP63"></script>
-  <script>
     gtag('js', new Date());
     // Sends the page_view for the initial load. Because this is a SPA, subsequent
     // client-side route changes send their own page_view (client/src/lib/analytics.ts).
@@ -104,8 +81,8 @@
   <!-- Structured Data: Organization -->
   <!-- Structured Data: HowTo -->
   <!-- Structured Data: WebSite (Site name and Google Search discovery) -->
-  <script type="module" crossorigin src="/assets/index-BDy66tmB.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-CPoh-HOp.css">
+  <script type="module" crossorigin src="/assets/index-BT76pGyc.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-Cx9fHkLq.css">
   <script type="application/ld+json" data-schema="static-remove-gps-from-photo.html-0">{"@context":"https://schema.org","@type":"WebPage","name":"Remove GPS Location from Photos","url":"https://freegeotagger.com/remove-gps-from-photo","description":"Strip GPS coordinates from a JPG, PNG, WebP or HEIC photo in your browser, or strip all metadata instead. Never uploaded; HEIC files are saved as JPG.","inLanguage":"en-US","isPartOf":{"@type":"WebSite","name":"FreeGeoTagger","url":"https://freegeotagger.com"},"publisher":{"@type":"Organization","name":"FreeGeoTagger","url":"https://freegeotagger.com","logo":{"@type":"ImageObject","url":"https://freegeotagger.com/favicon.png","width":289,"height":289}}}</script>
   <script type="application/ld+json" data-schema="static-remove-gps-from-photo.html-1">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freegeotagger.com/"},{"@type":"ListItem","position":2,"name":"Remove GPS Location from Photos","item":"https://freegeotagger.com/remove-gps-from-photo"}]}</script>
   <script type="application/ld+json" data-schema="static-remove-gps-from-photo.html-2">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does removing GPS data reduce the visual quality of my photo?","acceptedAnswer":{"@type":"Answer","text":"No. When using 'Remove GPS Only', FreeGeoTagger specifically clears the GPS Image File Directory (IFD) inside the EXIF header while leaving pixel data untouched. In 'Strip All Metadata' mode, standard high-quality re-encoding preserves full optical fidelity."}},{"@type":"Question","name":"What is the difference between removing GPS and stripping all metadata?","acceptedAnswer":{"@type":"Answer","text":"Removing GPS specifically strips location coordinates, altitude, and satellite timestamps while keeping camera settings (aperture, shutter speed, ISO, lens). Stripping all metadata removes everything, including camera model and capture dates, for maximum anonymity."}},{"@type":"Question","name":"Are my photos uploaded to your server when removing GPS?","acceptedAnswer":{"@type":"Answer","text":"No. All file reading, EXIF table parsing, GPS stripping, and binary verification occur 100% in your local browser memory using JavaScript and Web APIs. Your images are never transmitted over the network."}},{"@type":"Question","name":"Can I remove GPS from iPhone HEIC photos?","acceptedAnswer":{"@type":"Answer","text":"Yes. FreeGeoTagger converts HEIC photos to standard JPEG directly in your browser, removes the GPS coordinates, and allows you to download a clean, universally compatible JPEG."}},{"@type":"Question","name":"How do I know the GPS data is actually gone?","acceptedAnswer":{"@type":"Answer","text":"FreeGeoTagger performs an automated post-removal binary verification check on the output file before presenting the download. The tool inspects the freshly generated buffer to guarantee zero GPS tags remain."}},{"@type":"Question","name":"Can I add new GPS coordinates after removing old ones?","acceptedAnswer":{"@type":"Answer","text":"Yes. If your photo had wrong coordinates, you can use our free Geotag Photos tool to embed accurate coordinates or search any location worldwide."}}]}</script>

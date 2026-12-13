@@ -27,34 +27,11 @@
 
   <link rel="canonical" href="https://freegeotagger.com/blog/best-geotagging-apps" />
 
-  <!-- Google Consent Mode v2 defaults (must run before ad/analytics scripts) -->
+  <!-- Google tag (gtag.js) — Google Analytics 4, loads directly (no consent banner). -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BWMMC6PP63"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
-    gtag('consent', 'default', {
-      'ad_storage': 'denied',
-      'ad_user_data': 'denied',
-      'ad_personalization': 'denied',
-      'analytics_storage': 'denied',
-      'wait_for_update': 500
-    });
-    // Apply a previously saved choice immediately so returning visitors aren't re-gated.
-    try {
-      if (localStorage.getItem('fgt-cookie-consent') === 'accepted') {
-        gtag('consent', 'update', {
-          'ad_storage': 'granted',
-          'ad_user_data': 'granted',
-          'ad_personalization': 'granted',
-          'analytics_storage': 'granted'
-        });
-      }
-    } catch (e) { /* localStorage unavailable */ }
-  </script>
-
-  <!-- Google tag (gtag.js) — Google Analytics 4. Loaded after the consent defaults above so
-       measurement respects Consent Mode v2. dataLayer/gtag are already defined by that block. -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BWMMC6PP63"></script>
-  <script>
     gtag('js', new Date());
     // Sends the page_view for the initial load. Because this is a SPA, subsequent
     // client-side route changes send their own page_view (client/src/lib/analytics.ts).
@@ -104,8 +81,8 @@
   <!-- Structured Data: Organization -->
   <!-- Structured Data: HowTo -->
   <!-- Structured Data: WebSite (Site name and Google Search discovery) -->
-  <script type="module" crossorigin src="/assets/index-BDy66tmB.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-CPoh-HOp.css">
+  <script type="module" crossorigin src="/assets/index-BT76pGyc.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-Cx9fHkLq.css">
   <script type="application/ld+json" data-schema="static-blog-best-geotagging-apps.html-0">{"@context":"https://schema.org","@type":"Article","headline":"Best Geotagging Apps for iPhone and Android","name":"Best Geotagging Apps for iPhone and Android","url":"https://freegeotagger.com/blog/best-geotagging-apps","description":"Geotagging apps for iPhone and Android compared: camera apps that stamp GPS on photos, offline options and free picks. Honest notes, no invented ratings.","image":{"@type":"ImageObject","url":"https://freegeotagger.com/screenshots/geotag-tool-mobile.jpg","width":430,"height":760,"caption":"The same tool on a phone — it runs in Safari and Chrome for mobile with no app install."},"datePublished":"2026-12-12","dateModified":"2026-12-12","author":{"@type":"Person","name":"Jimmy Dickinson","url":"https://freegeotagger.com/about"},"publisher":{"@type":"Organization","name":"FreeGeoTagger","url":"https://freegeotagger.com","logo":{"@type":"ImageObject","url":"https://freegeotagger.com/favicon.png","width":289,"height":289}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://freegeotagger.com/blog/best-geotagging-apps"},"inLanguage":"en-US","isPartOf":{"@type":"WebSite","name":"FreeGeoTagger","url":"https://freegeotagger.com"},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".key-takeaways","h1"]},"abstract":"A geotagging app stamps GPS coordinates onto photos as you take them, or adds them afterwards — those are different jobs and different apps. Your phone's built-in camera already geotags for free when location permission is on; a dedicated app earns its place with overlays, offline maps or batch workflows. Check what an app does with your photos: on-device processing and no account are worth more than extra filters. For photos already taken, a browser tool adds EXIF GPS without installing anything."}</script>
   <script type="application/ld+json" data-schema="static-blog-best-geotagging-apps.html-1">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freegeotagger.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://freegeotagger.com/blog"},{"@type":"ListItem","position":3,"name":"Best Geotagging Apps for iPhone and Android","item":"https://freegeotagger.com/blog/best-geotagging-apps"}]}</script>
   <script type="application/ld+json" data-schema="static-blog-best-geotagging-apps.html-2">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the best free geotagging app?","acceptedAnswer":{"@type":"Answer","text":"For most people it is the camera app already on the phone, with location permission turned on — it writes standard EXIF GPS for free. Dedicated GPS camera apps add visible stamps, coordinates overlays and field-work features."}},{"@type":"Question","name":"Do geotagging apps work offline?","acceptedAnswer":{"@type":"Answer","text":"GPS positioning itself works offline; it is map tiles and address search that need data. Apps with downloadable offline maps keep working in the field, and the coordinates are written to the photo either way."}},{"@type":"Question","name":"Can an app add location to photos I already took?","acceptedAnswer":{"@type":"Answer","text":"Some can, but many camera apps only tag new photos. For existing photos, a tool that writes EXIF GPS directly — including browser tools with no install — is usually faster."}},{"@type":"Question","name":"Is it safe to geotag every photo?","acceptedAnswer":{"@type":"Answer","text":"Geotagging is useful for your own archive and risky for public sharing, because anyone with the original file can read the coordinates. Tag freely, then remove GPS from copies you publish."}}]}</script>

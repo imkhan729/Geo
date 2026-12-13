@@ -27,34 +27,11 @@
 
   <link rel="canonical" href="https://freegeotagger.com/blog/how-to-geotag-photos-for-google-business-profile" />
 
-  <!-- Google Consent Mode v2 defaults (must run before ad/analytics scripts) -->
+  <!-- Google tag (gtag.js) — Google Analytics 4, loads directly (no consent banner). -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BWMMC6PP63"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
-    gtag('consent', 'default', {
-      'ad_storage': 'denied',
-      'ad_user_data': 'denied',
-      'ad_personalization': 'denied',
-      'analytics_storage': 'denied',
-      'wait_for_update': 500
-    });
-    // Apply a previously saved choice immediately so returning visitors aren't re-gated.
-    try {
-      if (localStorage.getItem('fgt-cookie-consent') === 'accepted') {
-        gtag('consent', 'update', {
-          'ad_storage': 'granted',
-          'ad_user_data': 'granted',
-          'ad_personalization': 'granted',
-          'analytics_storage': 'granted'
-        });
-      }
-    } catch (e) { /* localStorage unavailable */ }
-  </script>
-
-  <!-- Google tag (gtag.js) — Google Analytics 4. Loaded after the consent defaults above so
-       measurement respects Consent Mode v2. dataLayer/gtag are already defined by that block. -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BWMMC6PP63"></script>
-  <script>
     gtag('js', new Date());
     // Sends the page_view for the initial load. Because this is a SPA, subsequent
     // client-side route changes send their own page_view (client/src/lib/analytics.ts).
@@ -104,8 +81,8 @@
   <!-- Structured Data: Organization -->
   <!-- Structured Data: HowTo -->
   <!-- Structured Data: WebSite (Site name and Google Search discovery) -->
-  <script type="module" crossorigin src="/assets/index-BDy66tmB.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-CPoh-HOp.css">
+  <script type="module" crossorigin src="/assets/index-BT76pGyc.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-Cx9fHkLq.css">
   <script type="application/ld+json" data-schema="static-blog-how-to-geotag-photos-for-google-business-profile.html-0">{"@context":"https://schema.org","@type":"Article","headline":"Geotagging Photos for Google Business Profile","name":"Geotagging Photos for Google Business Profile","url":"https://freegeotagger.com/blog/how-to-geotag-photos-for-google-business-profile","description":"What geotagging can and can't do for a Google Business Profile, plus a free way to add GPS to business photos in bulk. Honest guide, no ranking promises.","image":{"@type":"ImageObject","url":"https://freegeotagger.com/screenshots/geotag-tool-upload.jpg","width":1200,"height":733,"caption":"The FreeGeoTagger upload step. Files are read in the browser — nothing is uploaded to a server."},"datePublished":"2026-04-01","dateModified":"2026-12-09","author":{"@type":"Person","name":"Jimmy Dickinson","url":"https://freegeotagger.com/about"},"publisher":{"@type":"Organization","name":"FreeGeoTagger","url":"https://freegeotagger.com","logo":{"@type":"ImageObject","url":"https://freegeotagger.com/favicon.png","width":289,"height":289}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://freegeotagger.com/blog/how-to-geotag-photos-for-google-business-profile"},"inLanguage":"en-US","isPartOf":{"@type":"WebSite","name":"FreeGeoTagger","url":"https://freegeotagger.com"},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".key-takeaways","h1"]},"abstract":"Geotagging business photos before upload adds a consistent, accurate location signal to your own image library. Google has stated that photo EXIF data is not a direct local ranking factor, so treat geotagging as accuracy and record-keeping rather than a ranking trick. Use your real business coordinates. Fabricating locations to appear in areas you do not serve risks your profile. The durable local SEO wins remain a complete profile, correct categories, genuine reviews and real photos of your actual premises."}</script>
   <script type="application/ld+json" data-schema="static-blog-how-to-geotag-photos-for-google-business-profile.html-1">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freegeotagger.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://freegeotagger.com/blog"},{"@type":"ListItem","position":3,"name":"Geotagging Photos for Google Business Profile","item":"https://freegeotagger.com/blog/how-to-geotag-photos-for-google-business-profile"}]}</script>
   <script type="application/ld+json" data-schema="static-blog-how-to-geotag-photos-for-google-business-profile.html-2">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does geotagging photos help Google Business Profile rankings?","acceptedAnswer":{"@type":"Answer","text":"Not directly. Google has indicated that photo EXIF data is not a local ranking factor, and uploads are typically re-encoded. Geotag for accurate records and consistency, not as a ranking shortcut."}},{"@type":"Question","name":"Should I still geotag business photos?","acceptedAnswer":{"@type":"Answer","text":"Yes, for your own library. Coordinate-tagged masters let you prove where a photo was taken, organise images by location across multiple sites, and keep consistent metadata wherever you publish them."}},{"@type":"Question","name":"Does Google keep the EXIF data I upload?","acceptedAnswer":{"@type":"Answer","text":"Usually not. Platforms commonly strip or rewrite metadata when they process and resize uploads, so do not assume your coordinates survive. Keep your geotagged originals."}},{"@type":"Question","name":"Are my photos uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Geotagging runs in your browser; your photos never leave your device. The site uses analytics and ads, which may set cookies — see the privacy policy."}},{"@type":"Question","name":"Why are HEIC files saved as JPG?","acceptedAnswer":{"@type":"Answer","text":"Many apps still cannot open HEIC. The tool converts to JPG in your browser and writes the GPS into the JPG. Your original HEIC file is unchanged."}},{"@type":"Question","name":"Is it risky to fake photo locations?","acceptedAnswer":{"@type":"Answer","text":"Yes. Misrepresenting where your business operates conflicts with Google's guidelines and can affect your profile. Only tag photos with locations where you genuinely took them."}}]}</script>

@@ -27,34 +27,11 @@
 
   <link rel="canonical" href="https://freegeotagger.com/blog/how-to-remove-gps-data-from-photos" />
 
-  <!-- Google Consent Mode v2 defaults (must run before ad/analytics scripts) -->
+  <!-- Google tag (gtag.js) — Google Analytics 4, loads directly (no consent banner). -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BWMMC6PP63"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
-    gtag('consent', 'default', {
-      'ad_storage': 'denied',
-      'ad_user_data': 'denied',
-      'ad_personalization': 'denied',
-      'analytics_storage': 'denied',
-      'wait_for_update': 500
-    });
-    // Apply a previously saved choice immediately so returning visitors aren't re-gated.
-    try {
-      if (localStorage.getItem('fgt-cookie-consent') === 'accepted') {
-        gtag('consent', 'update', {
-          'ad_storage': 'granted',
-          'ad_user_data': 'granted',
-          'ad_personalization': 'granted',
-          'analytics_storage': 'granted'
-        });
-      }
-    } catch (e) { /* localStorage unavailable */ }
-  </script>
-
-  <!-- Google tag (gtag.js) — Google Analytics 4. Loaded after the consent defaults above so
-       measurement respects Consent Mode v2. dataLayer/gtag are already defined by that block. -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BWMMC6PP63"></script>
-  <script>
     gtag('js', new Date());
     // Sends the page_view for the initial load. Because this is a SPA, subsequent
     // client-side route changes send their own page_view (client/src/lib/analytics.ts).
@@ -104,8 +81,8 @@
   <!-- Structured Data: Organization -->
   <!-- Structured Data: HowTo -->
   <!-- Structured Data: WebSite (Site name and Google Search discovery) -->
-  <script type="module" crossorigin src="/assets/index-BDy66tmB.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-CPoh-HOp.css">
+  <script type="module" crossorigin src="/assets/index-BT76pGyc.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-Cx9fHkLq.css">
   <script type="application/ld+json" data-schema="static-blog-how-to-remove-gps-data-from-photos.html-0">{"@context":"https://schema.org","@type":"Article","headline":"How to Remove Location Data from Photos","name":"How to Remove Location Data from Photos","url":"https://freegeotagger.com/blog/how-to-remove-gps-data-from-photos","description":"Turn off location tags, strip GPS from existing photos on iPhone, Android, Windows and Mac, and check a file before you share it. Free, step by step.","image":{"@type":"ImageObject","url":"https://freegeotagger.com/screenshots/gps-finder-tool.jpg","width":1200,"height":733,"caption":"GPS Finder reads the location already stored in a photo, so you can check what a file reveals."},"datePublished":"2026-07-08","dateModified":"2026-07-26","author":{"@type":"Person","name":"Jimmy Dickinson","url":"https://freegeotagger.com/about"},"publisher":{"@type":"Organization","name":"FreeGeoTagger","url":"https://freegeotagger.com","logo":{"@type":"ImageObject","url":"https://freegeotagger.com/favicon.png","width":289,"height":289}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://freegeotagger.com/blog/how-to-remove-gps-data-from-photos"},"inLanguage":"en-US","isPartOf":{"@type":"WebSite","name":"FreeGeoTagger","url":"https://freegeotagger.com"},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".key-takeaways","h1"]},"abstract":"A photo taken at home and posted publicly can reveal your home address through its EXIF GPS coordinates. Most large social platforms strip metadata on upload, but direct file shares, email attachments and cloud links usually do not. Check before you assume: read the photo's existing GPS data first, rather than trusting that a platform removed it. On iOS use Options in the share sheet to exclude location; on Android and Windows you can remove location from the file's details or properties. Removing GPS metadata does not alter image quality, because only the metadata block changes."}</script>
   <script type="application/ld+json" data-schema="static-blog-how-to-remove-gps-data-from-photos.html-1">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freegeotagger.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://freegeotagger.com/blog"},{"@type":"ListItem","position":3,"name":"How to Remove Location Data from Photos","item":"https://freegeotagger.com/blog/how-to-remove-gps-data-from-photos"}]}</script>
   <script type="application/ld+json" data-schema="static-blog-how-to-remove-gps-data-from-photos.html-2">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I remove GPS location data from a photo?","acceptedAnswer":{"@type":"Answer","text":"First check what the photo contains using a GPS reader, then strip it. On iPhone use the share sheet's Options and turn off Location; on Windows use File Properties and Remove Properties; on Android use the photo's details panel."}},{"@type":"Question","name":"Do social media platforms remove photo location data?","acceptedAnswer":{"@type":"Answer","text":"Major platforms including Instagram, Facebook and X generally strip EXIF metadata when processing uploads. Direct file transfers, email attachments, messaging apps that send originals, and cloud storage links often preserve it."}},{"@type":"Question","name":"How can I check whether a photo contains GPS data?","acceptedAnswer":{"@type":"Answer","text":"Open it in a GPS reader such as FreeGeoTagger's GPS Finder, which extracts the EXIF coordinates locally and shows the location on a map. On Windows you can also check Properties, then Details."}},{"@type":"Question","name":"Does removing GPS data damage the photo?","acceptedAnswer":{"@type":"Answer","text":"No. Only the metadata section is rewritten and the compressed pixel data is untouched, so the image is visually identical with no re-compression."}},{"@type":"Question","name":"Should I remove location from every photo I share?","acceptedAnswer":{"@type":"Answer","text":"Consider it for photos taken at home, at a child's school, or anywhere you would not publish the address. Location data is genuinely useful for organising your own archive, so the decision is about what you publish, not what you keep."}}]}</script>

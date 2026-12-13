@@ -5,7 +5,6 @@
 > and are never uploaded to a server. No account and no daily cap; up to 20 MB
 > per photo on the single-photo tools, HEIC photos are saved as JPG. The site
 > uses Google Analytics and Adsterra advertising, which may set cookies; in the
-> EEA and UK ad slots load only after the visitor accepts cookies.
 
 Site: https://freegeotagger.com
 Contact: contact@freegeotagger.com

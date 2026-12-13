@@ -27,34 +27,11 @@
 
   <link rel="canonical" href="https://freegeotagger.com/blog/how-to-fix-wrong-gps-location-on-photos" />
 
-  <!-- Google Consent Mode v2 defaults (must run before ad/analytics scripts) -->
+  <!-- Google tag (gtag.js) — Google Analytics 4, loads directly (no consent banner). -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BWMMC6PP63"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
-    gtag('consent', 'default', {
-      'ad_storage': 'denied',
-      'ad_user_data': 'denied',
-      'ad_personalization': 'denied',
-      'analytics_storage': 'denied',
-      'wait_for_update': 500
-    });
-    // Apply a previously saved choice immediately so returning visitors aren't re-gated.
-    try {
-      if (localStorage.getItem('fgt-cookie-consent') === 'accepted') {
-        gtag('consent', 'update', {
-          'ad_storage': 'granted',
-          'ad_user_data': 'granted',
-          'ad_personalization': 'granted',
-          'analytics_storage': 'granted'
-        });
-      }
-    } catch (e) { /* localStorage unavailable */ }
-  </script>
-
-  <!-- Google tag (gtag.js) — Google Analytics 4. Loaded after the consent defaults above so
-       measurement respects Consent Mode v2. dataLayer/gtag are already defined by that block. -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BWMMC6PP63"></script>
-  <script>
     gtag('js', new Date());
     // Sends the page_view for the initial load. Because this is a SPA, subsequent
     // client-side route changes send their own page_view (client/src/lib/analytics.ts).
@@ -104,8 +81,8 @@
   <!-- Structured Data: Organization -->
   <!-- Structured Data: HowTo -->
   <!-- Structured Data: WebSite (Site name and Google Search discovery) -->
-  <script type="module" crossorigin src="/assets/index-BDy66tmB.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-CPoh-HOp.css">
+  <script type="module" crossorigin src="/assets/index-BT76pGyc.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-Cx9fHkLq.css">
   <script type="application/ld+json" data-schema="static-blog-how-to-fix-wrong-gps-location-on-photos.html-0">{"@context":"https://schema.org","@type":"Article","headline":"How to Fix a Wrong GPS Location on a Photo","name":"How to Fix a Wrong GPS Location on a Photo","url":"https://freegeotagger.com/blog/how-to-fix-wrong-gps-location-on-photos","description":"Photo pinned to the wrong place? See why photo GPS goes wrong and how to correct the coordinates in your browser, free, with no upload and no account.","image":{"@type":"ImageObject","url":"https://freegeotagger.com/screenshots/gps-finder-tool.jpg","width":1200,"height":733,"caption":"GPS Finder reads the location already stored in a photo, so you can check what a file reveals."},"datePublished":"2026-07-10","dateModified":"2026-07-26","author":{"@type":"Person","name":"Jimmy Dickinson","url":"https://freegeotagger.com/about"},"publisher":{"@type":"Organization","name":"FreeGeoTagger","url":"https://freegeotagger.com","logo":{"@type":"ImageObject","url":"https://freegeotagger.com/favicon.png","width":289,"height":289}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://freegeotagger.com/blog/how-to-fix-wrong-gps-location-on-photos"},"inLanguage":"en-US","isPartOf":{"@type":"WebSite","name":"FreeGeoTagger","url":"https://freegeotagger.com"},"speakable":{"@type":"SpeakableSpecification","cssSelector":[".key-takeaways","h1"]},"abstract":"Wrong photo coordinates usually come from a weak GPS fix indoors, a stale cached position, an incorrect device clock, or metadata rewritten by an editing app. Correcting the location means overwriting the existing GPS fields, not deleting and re-adding the photo. Verify the stored coordinates first so you know whether the file is wrong or only the viewing app is guessing. Google Photos and Apple Photos may keep showing a cached place name until they re-read the file, so re-import after correcting. Overwriting coordinates costs no image quality, since only the metadata block changes."}</script>
   <script type="application/ld+json" data-schema="static-blog-how-to-fix-wrong-gps-location-on-photos.html-1">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freegeotagger.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://freegeotagger.com/blog"},{"@type":"ListItem","position":3,"name":"How to Fix a Wrong GPS Location on a Photo","item":"https://freegeotagger.com/blog/how-to-fix-wrong-gps-location-on-photos"}]}</script>
   <script type="application/ld+json" data-schema="static-blog-how-to-fix-wrong-gps-location-on-photos.html-2">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I fix the wrong GPS location on a photo?","acceptedAnswer":{"@type":"Answer","text":"Open the photo in FreeGeoTagger, set the correct position on the map or by address, and download it. The new coordinates overwrite the existing EXIF GPS fields, leaving the image itself unchanged."}},{"@type":"Question","name":"Why is my photo's location wrong in the first place?","acceptedAnswer":{"@type":"Answer","text":"Common causes are a poor satellite fix indoors or between tall buildings, the phone reusing a cached position from a previous location, an incorrect device clock misaligning a GPS track, or an editing app rewriting metadata."}},{"@type":"Question","name":"Why does Google Photos still show the old location after I fixed it?","acceptedAnswer":{"@type":"Answer","text":"Because it caches the place it previously derived from the file. Re-upload or re-import the corrected photo so the library re-reads the EXIF data, and remove the stale copy."}},{"@type":"Question","name":"Can I change a photo's location without losing quality?","acceptedAnswer":{"@type":"Answer","text":"Yes. Editing GPS fields rewrites only the metadata segment. The compressed pixel data is copied through byte-for-byte, so there is no re-encoding and no visible change."}}]}</script>

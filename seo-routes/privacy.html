@@ -27,34 +27,11 @@
 
   <link rel="canonical" href="https://freegeotagger.com/privacy" />
 
-  <!-- Google Consent Mode v2 defaults (must run before ad/analytics scripts) -->
+  <!-- Google tag (gtag.js) — Google Analytics 4, loads directly (no consent banner). -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BWMMC6PP63"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
-    gtag('consent', 'default', {
-      'ad_storage': 'denied',
-      'ad_user_data': 'denied',
-      'ad_personalization': 'denied',
-      'analytics_storage': 'denied',
-      'wait_for_update': 500
-    });
-    // Apply a previously saved choice immediately so returning visitors aren't re-gated.
-    try {
-      if (localStorage.getItem('fgt-cookie-consent') === 'accepted') {
-        gtag('consent', 'update', {
-          'ad_storage': 'granted',
-          'ad_user_data': 'granted',
-          'ad_personalization': 'granted',
-          'analytics_storage': 'granted'
-        });
-      }
-    } catch (e) { /* localStorage unavailable */ }
-  </script>
-
-  <!-- Google tag (gtag.js) — Google Analytics 4. Loaded after the consent defaults above so
-       measurement respects Consent Mode v2. dataLayer/gtag are already defined by that block. -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BWMMC6PP63"></script>
-  <script>
     gtag('js', new Date());
     // Sends the page_view for the initial load. Because this is a SPA, subsequent
     // client-side route changes send their own page_view (client/src/lib/analytics.ts).
@@ -104,8 +81,8 @@
   <!-- Structured Data: Organization -->
   <!-- Structured Data: HowTo -->
   <!-- Structured Data: WebSite (Site name and Google Search discovery) -->
-  <script type="module" crossorigin src="/assets/index-BDy66tmB.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-CPoh-HOp.css">
+  <script type="module" crossorigin src="/assets/index-BT76pGyc.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-Cx9fHkLq.css">
   <script type="application/ld+json" data-schema="static-privacy.html-0">{"@context":"https://schema.org","@type":"WebPage","name":"Privacy Policy","url":"https://freegeotagger.com/privacy","description":"How FreeGeoTagger handles your data: photos processed locally in your browser, cookie use, advertising partners, and your GDPR and CCPA rights.","inLanguage":"en-US","isPartOf":{"@type":"WebSite","name":"FreeGeoTagger","url":"https://freegeotagger.com"},"publisher":{"@type":"Organization","name":"FreeGeoTagger","url":"https://freegeotagger.com","logo":{"@type":"ImageObject","url":"https://freegeotagger.com/favicon.png","width":289,"height":289}}}</script>
   <script type="application/ld+json" data-schema="static-privacy.html-1">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://freegeotagger.com/"},{"@type":"ListItem","position":2,"name":"Privacy Policy","item":"https://freegeotagger.com/privacy"}]}</script>
 </head>
@@ -178,7 +155,6 @@
           </p>
 
           <ul>
-            <li><strong>Your cookie choice</strong> — so the consent banner does not reappear on every visit.</li>
             <li><strong>Your theme preference</strong> — whether you chose light or dark mode.</li>
           </ul>
 
@@ -207,13 +183,13 @@
           <h2>Advertising and personalisation</h2>
 
           <p>
-            Advertising is what makes it possible to offer these tools free, with no account and no daily cap (up to 20 MB per photo). Adsterra may use cookies to select, measure and cap ads. In the EEA and UK you can decline advertising cookies using our consent banner and no ad slots will render — the tools work identically either way.
+            Advertising is what makes it possible to offer these tools free, with no account and no daily cap (up to 20 MB per photo). Adsterra may use cookies to select, measure and cap ads. We do not show a cookie consent banner; analytics and advertising load directly, and you can block or delete cookies in your browser settings — the tools work identically either way.
           </p>
 
           <h2>Your rights</h2>
 
           <p>
-            If you are in the European Economic Area or the UK, the GDPR gives you the right to access, correct, delete, restrict, port and object to processing of your personal data, and to withdraw consent at any time. Our lawful bases are consent for analytics and advertising cookies, and legitimate interests for basic security logging.
+            If you are in the European Economic Area or the UK, the GDPR gives you the right to access, correct, delete, restrict, port and object to processing of your personal data, and to withdraw consent at any time. Our lawful bases are legitimate interests for analytics, advertising and basic security logging.
           </p>
 
           <p>
@@ -221,7 +197,7 @@
           </p>
 
           <p>
-            In practice we hold very little about you, because the tools require no account and your photos never reach us. To exercise any right, email <a href="mailto:contact@freegeotagger.com">contact@freegeotagger.com</a>. You may also withdraw cookie consent yourself at any time by clearing your browser's site data for freegeotagger.com.
+            In practice we hold very little about you, because the tools require no account and your photos never reach us. To exercise any right, email <a href="mailto:contact@freegeotagger.com">contact@freegeotagger.com</a>. You may block or delete cookies yourself at any time through your browser settings or by clearing site data for freegeotagger.com.
           </p>
 
           <h2>Pro waitlist emails</h2>
@@ -257,7 +233,7 @@
           <h2>Changes to this policy</h2>
 
           <p>
-            If we change how data is handled, we will update this page and revise the "last updated" date above. Material changes affecting consent will be reflected in the consent banner.
+            If we change how data is handled, we will update this page and revise the "last updated" date above. Material changes will be reflected on this page.
           </p>
 
           <h2>Contact us</h2>
